@@ -10,6 +10,8 @@ const router = createRouter({
             children: [
                 {
                     path: '/',
+
+                    
                     name: 'dashboard',
                     component: () => import('@/views/Dashboard.vue')
                 },

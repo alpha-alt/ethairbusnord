@@ -1,4 +1,5 @@
 <script setup>
+
 import { useLayout } from '@/layout/composables/layout';
 import { ref, computed } from 'vue';
 import AppConfig from '@/layout/AppConfig.vue';
@@ -14,6 +15,8 @@ const logoUrl = computed(() => {
 </script>
 
 <template>
+    <h1>{{ this.test }}</h1>
+    <Button @click="this.$router.push('/')" label="test" class="w-full p-3 text-xl"></Button>
     <div class="surface-ground flex align-items-center justify-content-center min-h-screen min-w-screen overflow-hidden">
         <div class="flex flex-column align-items-center justify-content-center">
             <img :src="logoUrl" alt="Sakai logo" class="mb-5 w-6rem flex-shrink-0" />
@@ -39,7 +42,8 @@ const logoUrl = computed(() => {
                             </div>
                             <a class="font-medium no-underline ml-2 text-right cursor-pointer" style="color: var(--primary-color)">Forgot password?</a>
                         </div>
-                        <Button label="Sign In" class="w-full p-3 text-xl"></Button>
+                        <Button @click="this.$router.push('/')" label="Sign In" class="w-full p-3 text-xl"></Button>
+                        <Button @click="this.click()" label="test" class="w-full p-3 text-xl"></Button>
                     </div>
                 </div>
             </div>
@@ -47,6 +51,48 @@ const logoUrl = computed(() => {
     </div>
     <AppConfig simple />
 </template>
+
+<script>
+
+import db from './firebase.js'
+import { collection,getDocs,doc,getDoc,addDoc,updateDoc, query, where, onSnapshot,setDoc} from "firebase/firestore";
+
+
+
+export default {
+
+created (){
+
+
+},
+methods :{
+
+async click(){
+    const docRef = doc(db, "data", "firstdata");
+const docSnap = await getDoc(docRef);
+
+if (docSnap.exists()) {
+  this.test=docSnap.data().name
+} else {
+  // docSnap.data() will be undefined in this case
+  console.log("No such document!");
+}
+}
+
+},
+data(){
+
+    return{
+
+        test:"I love programming"
+    }
+}
+
+
+}
+
+</script>
+
 
 <style scoped>
 .pi-eye {
