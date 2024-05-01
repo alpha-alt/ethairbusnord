@@ -16,7 +16,23 @@ const logoUrl = computed(() => {
 
 <template>
     <h1>{{ this.test }}</h1>
+    <h1>{{ this.fruits_return() }}</h1>
+    <div class="col-12 md:col-6">
+        <div class="col-12 mb-2 lg:col-4 lg:mb-0">
+                        <InputText v-model="search" type="text" placeholder="Default"></InputText>
+                    </div>
+                    </div>
+
+                    <div v-for="blog in filteredBlogs">
+<h1>{{ blog }}</h1>
+
+                    </div>
+
+                   
+  
     <Button @click="this.$router.push('/')" label="test" class="w-full p-3 text-xl"></Button>
+   <a href="http://etmxi.ethiopianairlines.com/maintenix/web/inventory/InventoryDetails.jsp?aReturnToPage=%2Fmaintenix%3A56dc20e447b5f7d59dacb5ee27aa9aff&aInventory=%7BDES%7DCMQkAKAEABHABcqQiQQAIExBp%2BRHqs%2FhgFr%2FbA7HyR8%3D&aTab=Open.OpenChecks" target="_blank">click me </a>
+     <Button @click="this.$router.push('/')" label="test" class="w-full p-3 text-xl"></Button>
     <div class="surface-ground flex align-items-center justify-content-center min-h-screen min-w-screen overflow-hidden">
         <div class="flex flex-column align-items-center justify-content-center">
             <img :src="logoUrl" alt="Sakai logo" class="mb-5 w-6rem flex-shrink-0" />
@@ -65,6 +81,16 @@ created (){
 
 
 },
+
+computed:{
+
+filteredBlogs:function(){
+
+    return this.fruits.filter((blog)=>{
+        return blog.match(this.search)
+    })
+}
+},
 methods :{
 
 async click(){
@@ -77,6 +103,10 @@ if (docSnap.exists()) {
   // docSnap.data() will be undefined in this case
   console.log("No such document!");
 }
+},
+fruits_return(){
+
+    
 }
 
 },
@@ -84,7 +114,9 @@ data(){
 
     return{
 
-        test:"I love programming"
+        test:"I love programming",
+        fruits:["love","apple","banana"],
+        search:""
     }
 }
 

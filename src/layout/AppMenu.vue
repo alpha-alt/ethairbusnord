@@ -11,6 +11,7 @@ const model = ref([
     {
         label: 'UI Components',
         items: [
+        
             { label: 'Form Layout', icon: 'pi pi-fw pi-id-card', to: '/uikit/formlayout' },
             { label: 'Input', icon: 'pi pi-fw pi-check-square', to: '/uikit/input' },
             { label: 'Float Label', icon: 'pi pi-fw pi-bookmark', to: '/uikit/floatlabel' },
@@ -93,7 +94,18 @@ const model = ref([
                 label: 'Empty',
                 icon: 'pi pi-fw pi-circle-off',
                 to: '/pages/empty'
-            }
+            },
+            {
+                label: 'Main control',
+                icon: 'pi pi-fw pi-circle-off',
+                to: '/pages/maincontrol'
+            },
+             {
+                label: 'Manual',
+                icon: 'pi pi-fw pi-circle-off',
+                to: '/pages/manual'
+            },
+
         ]
     },
     {

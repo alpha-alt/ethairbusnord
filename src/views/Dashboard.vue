@@ -118,7 +118,7 @@ watch(
     
     <div class="grid">
         
-        <div  @click="this.$router.push('/auth/login')" class="col-12 lg:col-6 xl:col-3">
+        <div  @click="this.$router.push('')" class="col-12 lg:col-6 xl:col-12">
             <div class="card mb-0">
                 <div class="flex justify-content-between mb-3">
                     <div>
@@ -132,7 +132,7 @@ watch(
                 <span class="text-green-500 font-medium">24 new </span>
                 <span class="text-500">since last visit</span>
             <br/>
-                <button>click me</button>
+               
             </div>
         </div>
        
