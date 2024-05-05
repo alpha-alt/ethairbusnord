@@ -10,6 +10,8 @@
                 <Textarea v-model="input1"  placeholder="head title" :autoResize="true" rows="1" cols="30" />
    
    <br/>
+   <Textarea v-model="input6"  placeholder="mma title" :autoResize="true" rows="1" cols="30" />
+                <br/>
                 <Textarea v-model="input2"  placeholder="discription" :autoResize="true" rows="1" cols="30" />
                 <br/>
                 <Textarea v-model="input3"  placeholder="amm link" :autoResize="true" rows="1" cols="30" />
@@ -17,9 +19,19 @@
                 <Textarea v-model="input4"  placeholder="mipdlink" :autoResize="true" rows="1" cols="30" />
                 <br/>
                 <Textarea v-model="input5"  placeholder="sd link" :autoResize="true" rows="1" cols="30" />
+                <Textarea v-model="input7"  placeholder="specificid" :autoResize="true" rows="1" cols="30" />
    
                 <br/>
                 <Button @click="adddata()" label="send" raised class="mb-2 mr-2" />
+                <Button @click="getdoc()" label="getdoc" raised class="mb-2 mr-2" />
+                <Button @click="clear()" label="clear" raised class="mb-2 mr-2" />
+                <Button @click="createdocument()" label="createdocument" raised class="mb-2 mr-2" />
+                <br/>
+                <h1>warning and caution</h1>
+                <Textarea v-model="warning1"  placeholder="warning 1" :autoResize="true" rows="5" cols="30" />
+                <br/> <Textarea v-model="warning2"  placeholder="warning 2" :autoResize="true" rows="5" cols="30" />
+                <br/> <Textarea v-model="warning3"  placeholder="warning 3" :autoResize="true" rows="5" cols="30" />
+                <br/>
                 <p> {{ this.holderstatus }}</p>
                     <Toast/>
             </div>
@@ -58,8 +70,78 @@ if (docSnap.exists()) {
    
     methods :{
     
+        clear(){
+
+this.arrayhead="";
+this.input1="";
+this.input2="";
+this.input3="";
+this.input4="";
+this.input5="";
+this.input6="";
+this.input7="";
+
+
+
+
+        },
+    async createdocument(){
+        this.holderstatus="";
+
+        try {
+
+
+   
+        
     
+        // Set the "capital" field of the city 'DC'
+        await setDoc(doc(db, "data/mmacontents/list", this.arrayhead), {
+warning1:this.warning1,
+warning2:this.warning2,
+warning3:this.warning3,
+});
+      this.holderstatus="it works "
+
+            
+        } catch (error) {
+            this.holderstatus=error
+        }
+
+    },
+    async getdoc(){
+        this.holderstatus="";
+
+ 
+
+try {
+
+    const docRef = doc(db, "data", "majorholder");
+const docSnap = await getDoc(docRef);
+
+if (docSnap.exists() && parseInt(this.arrayhead)) {
+  console.log("Document data: fff", docSnap.data()[parseInt(this.arrayhead)]);
+  this.input1=docSnap.data()[parseInt(this.arrayhead)][0];
+  this.input6=docSnap.data()[parseInt(this.arrayhead)][1];
+  this.input2=docSnap.data()[parseInt(this.arrayhead)][2];
+  this.input3=docSnap.data()[parseInt(this.arrayhead)][3];
+  this.input4=docSnap.data()[parseInt(this.arrayhead)][4];
+  this.input5=docSnap.data()[parseInt(this.arrayhead)][5];
+  this.input7=docSnap.data()[parseInt(this.arrayhead)][6];
+
+} else {
+  // docSnap.data() will be undefined in this case
+  console.log("No such document!");
+}
+
+    this.holderstatus="clicked"
     
+} catch (error) {
+    
+    this.holderstatus=this.error
+}
+
+
+    },
         
     
     async adddata(){
@@ -71,7 +153,7 @@ if (docSnap.exists()) {
     
         // Set the "capital" field of the city 'DC'
         await updateDoc(washingtonRef, {
-           [this.arrayhead]:[this.input1,this.input2,this.input3,this.input4,this.input5]
+           [this.arrayhead]:[this.input1,this.input6,this.input2,this.input3,this.input4,this.input5,this.input7]
         });
         await updateDoc(washingtonRef, {
            lastdata:this.arrayhead
@@ -102,6 +184,10 @@ if (docSnap.exists()) {
             input3:"",
             input4:"",
             input5:"",
+            input6:"",
+            warning1:"",
+            warning2:"",
+            warning3:"",
             arrayhead:"",
             test:[],
             fruits:[{name:"love",age:"23"},{name:"dung",age:"24"},{name:"bang",age:"26"}],

@@ -26,6 +26,11 @@ const router = createRouter({
                     component: () => import('@/views/pages/maincontrol.vue')
                 },
                 {
+                    path: '/pages/detailmma/:id',
+                    name: 'detailmma',
+                    component: () => import('@/views/pages/detailmma.vue')
+                },
+                {
                     path: '/pages/manual',
                     name: 'manual',
                     component: () => import('@/views/pages/manual.vue')

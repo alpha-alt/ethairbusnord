@@ -2,20 +2,26 @@
 
 <div class="col-12 mb-2 lg:col-4 lg:mb-0">
     
-<h1>{{  Object.keys(filteredBlogs).length }} result </h1>
+<h1 >{{  Object.keys(filteredBlogs).length }} result </h1>
                         <InputText v-model="search" type="text" placeholder="Search">2</InputText>
                     </div>
                     
-
-                    <div  @click="this.$router.push('')"  v-for="blog in filteredBlogs" class="col-12 lg:col-6 xl:col-12">
+                   
+                     
+                    <div @click="this.$router.push('')"  v-for="blog in filteredBlogs" class="col-12 lg:col-6 xl:col-12">
            
-                        <div class="card mb-0">
+                        <div   class="card mb-0">
                 <div class="flex justify-content-between mb-3">
                     <div>
+                        <div>
+
+                            
+                        </div>
+                       <h3 > <span class="block text-500 font-medium mb-3">{{ blog.ammtitle }}</span> </h3>
                         <span class="block text-500 font-medium mb-3">{{ blog.name }}</span>
                         <div class="text-900 font-medium text-xl">{{ blog.abbrivation }}</div>
                     </div>
-                    <Button label="MORE" severity="primary"  raised class="mb-2 mr-2" />
+                   
                 </div>
                 <a :href= blog.amm target="_blank"> <Button label="AMM"  severity="danger"  raised class="mb-2 mr-2" /> </a>
                 
@@ -23,6 +29,10 @@
                 
                 <a :href= blog.sd target="_blank"><Button label="SD"  severity="info"  raised class="mb-2 mr-2" /> </a>
                 
+                <RouterLink :to="`/pages/detailmma/${blog.specificid}`" target="_blank">
+                    <Button label="MORE" severity="primary"  raised class="mb-2 mr-2" />
+
+                </RouterLink>
               
             <br/>
                
@@ -45,12 +55,53 @@ this.click()
 computed:{
 
 filteredBlogs:function(){
-   
+
+    let finalsearch=[];
+    let finalsearcharray=["aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc"];
+    finalsearch=this.search.split(" ") 
+    console.log("finalsearch is "+finalsearch)
+    for( var i=0;  i<finalsearch.length; i++){
+
+    finalsearcharray[i]=finalsearch[i]
+    }
+   console.log(finalsearcharray[0])
+   console.log(finalsearcharray[1])
+   console.log(finalsearcharray[2])
+   if(finalsearcharray[0]==""){
     return this.finalholderarray.filter((blog)=>{
         
         
-        return blog.name.match(this.search.toLowerCase())
-    })
+        console.log("if is triggered " + finalsearcharray[0].toLowerCase())
+        
+        return blog.name.match("") 
+          
+        })
+   }else if(finalsearcharray[0]!="" && finalsearcharray[1]=="aaabbbccc"){
+    return this.finalholderarray.filter((blog)=>{
+        
+        
+        console.log("else is triggered " + finalsearcharray[0].toLowerCase())
+        
+        return blog.name.match(finalsearcharray[0].toLowerCase()) 
+          
+        })
+   }
+   else if(finalsearcharray[1]!="aaabbbccc"){
+    return this.finalholderarray.filter((blog)=>{
+        
+        
+        console.log("else is triggered " + finalsearcharray[0].toLowerCase())
+        
+        return blog.name.match(finalsearcharray[0].toLowerCase()) && blog.name.match(finalsearcharray[1].toLowerCase())
+          
+        })
+   }
+   
+     
+
+
+
+    
 },
 
 
@@ -64,7 +115,7 @@ const docSnap = await getDoc(docRef);
 if (docSnap.exists()) {
   this.test=docSnap.data()
  
-  console.log("success")
+  console.log("success" +this.test)
   this.manupulatedata()
 } else {
   // docSnap.data() will be undefined in this case
@@ -80,7 +131,7 @@ manupulatedata(){
     while ( i <= size) {
         console.log("called again")
     console.log(this.test[i][4]);
-    this.finalholderarray.push({name:this.test[i][0],abbrivation:this.test[i][1],amm:this.test[i][2],mipd:this.test[i][3],sd:this.test[i][4]})
+    this.finalholderarray.push({name:this.test[i][0],ammtitle:this.test[i][1],abbrivation:this.test[i][2],amm:this.test[i][3],mipd:this.test[i][4],sd:this.test[i][5],specificid:this.test[i][6]})
     i++;
 }
 },
@@ -107,7 +158,7 @@ fruits_return(){
 data(){
 
     return{
-
+        do:"/pages/detailmma/"+ 3,
         test:[],
         fruits:[{name:"love",age:"23"},{name:"dung",age:"24"},{name:"bang",age:"26"}],
         fruits2:{love:{name:"love",age:"23"},you:{name:"dung",age:"24"},very:{name:"bang",age:"26"}},
@@ -123,3 +174,39 @@ data(){
 
 
 </script>
+
+<style scoped>
+.example {
+ 
+ border:1px solid black;
+ background-color: white;
+ font-size: 72%;
+ padding: 2%;
+}
+#example{
+
+ 
+ background-color: white;
+ font-size: 92%;
+ padding-left: 2%;
+ padding-right: 2%;
+ padding-top:1%;
+ padding-bottom:1%;
+ border-radius: 5px;
+ width:95%;
+ margin-left: 2%;
+ border: 1.7px solid #e2e8f0;
+}
+#button{
+    size: 1%;
+    float:right;
+}
+button{
+ 
+    size: 2%;
+
+}
+.clear{
+    clear:both;
+}
+</style>
