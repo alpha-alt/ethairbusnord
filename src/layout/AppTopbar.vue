@@ -2,16 +2,44 @@
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
 import { useLayout } from '@/layout/composables/layout';
 import { useRouter } from 'vue-router';
+    
+import db from './firebase.js'
+import { collection,getDocs,doc,getDoc,addDoc,updateDoc, query, where, onSnapshot,setDoc} from "firebase/firestore";
+
 
 const { layoutConfig, onMenuToggle } = useLayout();
 
 const outsideClickListener = ref(null);
 const topbarMenuActive = ref(false);
 const router = useRouter();
+const headvalue=ref("");
+async function love(){
 
+
+    try{
+    const washingtonRef = doc(db, "data", "aircraft");
+    const docSnap = await getDoc(washingtonRef);
+
+if (docSnap.exists()) {
+headvalue.value=docSnap.data().status
+} else {
+// docSnap.data() will be undefined in this case
+console.log("No such document!");
+}
+
+}catch(e){
+   console.log(e)
+}
+
+
+}
 onMounted(() => {
+    love();
     bindOutsideClickListener();
+    
 });
+
+
 
 onBeforeUnmount(() => {
     unbindOutsideClickListener();
@@ -62,9 +90,10 @@ const isOutsideClicked = (event) => {
 
 <template>
     <div class="layout-topbar">
+        
         <router-link to="/" class="layout-topbar-logo">
             <img :src="logoUrl" alt="logo" />
-            <span>ETH AIRBUS 350 </span>
+            <span>{{headvalue}} </span>
         </router-link>
 
         <button class="p-link layout-menu-button layout-topbar-button" @click="onMenuToggle()">

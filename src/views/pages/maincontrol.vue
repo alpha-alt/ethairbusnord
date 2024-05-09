@@ -7,11 +7,12 @@
     <h5>Textarea</h5>
                         <Textarea v-model="arrayhead"  placeholder="arrayhead" :autoResize="true" rows="1" cols="30" />
                        <br/> 
-                <Textarea v-model="input1"  placeholder="head title" :autoResize="true" rows="1" cols="30" />
+                       <Textarea v-model="input6"  placeholder="head title" :autoResize="true" rows="1" cols="30" />
+                <br/>
+                <Textarea v-model="input1"  placeholder="mma title" :autoResize="true" rows="1" cols="30" />
    
    <br/>
-   <Textarea v-model="input6"  placeholder="mma title" :autoResize="true" rows="1" cols="30" />
-                <br/>
+
                 <Textarea v-model="input2"  placeholder="discription" :autoResize="true" rows="1" cols="30" />
                 <br/>
                 <Textarea v-model="input3"  placeholder="amm link" :autoResize="true" rows="1" cols="30" />
@@ -19,7 +20,8 @@
                 <Textarea v-model="input4"  placeholder="mipdlink" :autoResize="true" rows="1" cols="30" />
                 <br/>
                 <Textarea v-model="input5"  placeholder="sd link" :autoResize="true" rows="1" cols="30" />
-                <Textarea v-model="input7"  placeholder="specificid" :autoResize="true" rows="1" cols="30" />
+                <Textarea v-model="arrayhead"  placeholder="specificid" :autoResize="true" rows="1" cols="30" />
+                <Textarea v-model="pdflink"  placeholder="pdflink" :autoResize="true" rows="1" cols="30" />
    
                 <br/>
                 <Button @click="adddata()" label="send" raised class="mb-2 mr-2" />
@@ -80,6 +82,10 @@ this.input4="";
 this.input5="";
 this.input6="";
 this.input7="";
+this.warning1="";
+this.warning2="";
+this.warning3="";
+this.pdflink="";
 
 
 
@@ -127,6 +133,7 @@ if (docSnap.exists() && parseInt(this.arrayhead)) {
   this.input4=docSnap.data()[parseInt(this.arrayhead)][4];
   this.input5=docSnap.data()[parseInt(this.arrayhead)][5];
   this.input7=docSnap.data()[parseInt(this.arrayhead)][6];
+  this.pdflink=docSnap.data()[parseInt(this.arrayhead)][7];
 
 } else {
   // docSnap.data() will be undefined in this case
@@ -137,9 +144,33 @@ if (docSnap.exists() && parseInt(this.arrayhead)) {
     
 } catch (error) {
     
-    this.holderstatus=this.error
+    this.holderstatus="error in the first"
 }
 
+// below is for each respective data of amm procedure
+
+try {
+
+const docRef = doc(db, "data","/mmacontents/list/", this.arrayhead);
+const docSnap = await getDoc(docRef);
+
+if (docSnap.exists() && parseInt(this.arrayhead)) {
+
+    this.warning1=docSnap.data().warning1;
+    this.warning2=docSnap.data().warning2;
+    this.warning3=docSnap.data().warning3;
+
+} else {
+// docSnap.data() will be undefined in this case
+console.log("No such amm document!");
+}
+
+this.holderstatus="fetched entire data"
+
+} catch (error) {
+
+this.holderstatus="error in the second"
+}
 
     },
         
@@ -153,7 +184,7 @@ if (docSnap.exists() && parseInt(this.arrayhead)) {
     
         // Set the "capital" field of the city 'DC'
         await updateDoc(washingtonRef, {
-           [this.arrayhead]:[this.input1,this.input6,this.input2,this.input3,this.input4,this.input5,this.input7]
+           [this.arrayhead]:[this.input1,this.input6,this.input2,this.input3,this.input4,this.input5,this.arrayhead,this.pdflink]
         });
         await updateDoc(washingtonRef, {
            lastdata:this.arrayhead
@@ -185,6 +216,7 @@ if (docSnap.exists() && parseInt(this.arrayhead)) {
             input4:"",
             input5:"",
             input6:"",
+            pdflink:"",
             warning1:"",
             warning2:"",
             warning3:"",

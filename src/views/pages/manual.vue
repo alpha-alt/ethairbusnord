@@ -12,11 +12,13 @@
            
                         <div   class="card mb-0">
                 <div class="flex justify-content-between mb-3">
+                    
                     <div>
                         <div>
 
                             
                         </div>
+                    <p> id ={{ blog.specificid }} </p> 
                        <h3 > <span class="block text-500 font-medium mb-3">{{ blog.ammtitle }}</span> </h3>
                         <span class="block text-500 font-medium mb-3">{{ blog.name }}</span>
                         <div class="text-900 font-medium text-xl">{{ blog.abbrivation }}</div>
@@ -29,10 +31,13 @@
                 
                 <a :href= blog.sd target="_blank"><Button label="SD"  severity="info"  raised class="mb-2 mr-2" /> </a>
                 
+                
                 <RouterLink :to="`/pages/detailmma/${blog.specificid}`" target="_blank">
                     <Button label="MORE" severity="primary"  raised class="mb-2 mr-2" />
 
                 </RouterLink>
+
+                <a :href= blog.pdf target="_blank"> <Button label="pdf"  severity="danger"  raised class="mb-2 mr-2" /> </a>
               
             <br/>
                
@@ -131,7 +136,7 @@ manupulatedata(){
     while ( i <= size) {
         console.log("called again")
     console.log(this.test[i][4]);
-    this.finalholderarray.push({name:this.test[i][0],ammtitle:this.test[i][1],abbrivation:this.test[i][2],amm:this.test[i][3],mipd:this.test[i][4],sd:this.test[i][5],specificid:this.test[i][6]})
+    this.finalholderarray.push({name:this.test[i][0],ammtitle:this.test[i][1],abbrivation:this.test[i][2],amm:this.test[i][3],mipd:this.test[i][4],sd:this.test[i][5],specificid:this.test[i][6],pdf:this.test[i][7]})
     i++;
 }
 },
