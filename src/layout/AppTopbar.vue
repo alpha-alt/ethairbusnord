@@ -11,11 +11,13 @@ const { layoutConfig, onMenuToggle } = useLayout();
 
 const outsideClickListener = ref(null);
 const topbarMenuActive = ref(false);
+const display = ref(false);
+const calendarValue = ref(null);
 const router = useRouter();
 const headvalue=ref("");
 async function love(){
 
-
+    const displayConfirmation = ref(false);
     try{
     const washingtonRef = doc(db, "data", "aircraft");
     const docSnap = await getDoc(washingtonRef);
@@ -52,9 +54,27 @@ const logoUrl = computed(() => {
 const onTopBarMenuButton = () => {
     topbarMenuActive.value = !topbarMenuActive.value;
 };
+const open = () => {
+    display.value = true;
+};
+
+const close = () => {
+    display.value = false;
+};
+const openConfirmation = () => {
+    displayConfirmation.value = true;
+};
+
+const closeConfirmation = () => {
+    displayConfirmation.value = false;
+};
 const onSettingsClick = () => {
     topbarMenuActive.value = false;
     router.push('/documentation');
+};
+const onProfile= () => {
+    topbarMenuActive.value = false;
+    router.push('/profile');
 };
 const topbarMenuClasses = computed(() => {
     return {
@@ -95,7 +115,14 @@ const isOutsideClicked = (event) => {
             <img :src="logoUrl" alt="logo" />
             <span>{{headvalue}} </span>
         </router-link>
-
+        <Dialog header="Calender" v-model:visible="display" :breakpoints="{ '960px': '75vw' }" :style="{ width: '30vw' }" :modal="true">
+                   
+            
+                <Calendar :showIcon="true" :showButtonBar="true" v-model="calendarValue"></Calendar>
+                    <template #footer>
+                        <Button label="Ok" @click="close" icon="pi pi-check" class="p-button-outlined" />
+                    </template>
+                </Dialog>
         <button class="p-link layout-menu-button layout-topbar-button" @click="onMenuToggle()">
             <i class="pi pi-bars"></i>
         </button>
@@ -105,11 +132,11 @@ const isOutsideClicked = (event) => {
         </button>
 
         <div class="layout-topbar-menu" :class="topbarMenuClasses">
-            <button @click="onTopBarMenuButton()" class="p-link layout-topbar-button">
+            <button @click="open()" class="p-link layout-topbar-button">
                 <i class="pi pi-calendar"></i>
                 <span>Calendar</span>
             </button>
-            <button @click="onTopBarMenuButton()" class="p-link layout-topbar-button">
+            <button @click="onProfile()" class="p-link layout-topbar-button">
                 <i class="pi pi-user"></i>
                 <span>Profile</span>
             </button>

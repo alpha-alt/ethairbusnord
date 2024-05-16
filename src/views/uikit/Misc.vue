@@ -11,7 +11,7 @@ const startProgress = () => {
             newValue = 100;
         }
         value.value = newValue;
-    }, 2000);
+    }, 200);
 };
 const endProgress = () => {
     clearInterval(interval);

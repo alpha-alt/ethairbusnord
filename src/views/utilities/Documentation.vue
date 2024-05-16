@@ -57,6 +57,7 @@
 </style>
 <script>
     
+import { RouterLink, routerKey } from 'vue-router';
 import db from './firebase.js'
 import { collection,getDocs,doc,getDoc,addDoc,updateDoc, query, where, onSnapshot,setDoc} from "firebase/firestore";
 
@@ -90,9 +91,9 @@ try{
     await updateDoc(washingtonRef, {
               status:this.radioValue
     });
-   
-this.holderstatus="success"
 
+this.holderstatus="success"
+location.reload()
 }catch(e){
     
     this.holderstatus=this.error

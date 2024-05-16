@@ -1,5 +1,8 @@
 <template>
-
+<div v-if="!display" class="col">
+                        <ProgressBar :value="value"></ProgressBar>
+                    </div>
+                    <div v-if="display">
 <div class="col-12 mb-2 lg:col-4 lg:mb-0">
     
 <h1 >{{  Object.keys(filteredBlogs).length }} result </h1>
@@ -43,6 +46,7 @@
                
             </div>
         </div>
+                    </div>
 </template>
 
 <script>
@@ -53,8 +57,10 @@ import { collection,getDocs,doc,getDoc,addDoc,updateDoc, query, where, onSnapsho
 export default {
 
 created (){
+    
+    this.interval=setInterval(this.testInterval,200)
+this.aircrafttype()
 
-this.click()
 },
 
 computed:{
@@ -91,7 +97,7 @@ filteredBlogs:function(){
           
         })
    }
-   else if(finalsearcharray[1]!="aaabbbccc"){
+   else if(finalsearcharray[1]!="aaabbbccc" && finalsearcharray[2]=="aaabbbccc"){
     return this.finalholderarray.filter((blog)=>{
         
         
@@ -100,9 +106,105 @@ filteredBlogs:function(){
         return blog.name.match(finalsearcharray[0].toLowerCase()) && blog.name.match(finalsearcharray[1].toLowerCase())
           
         })
+   }else if(finalsearcharray[2]!="aaabbbccc" && finalsearcharray[3]=="aaabbbccc"){
+    return this.finalholderarray.filter((blog)=>{
+        
+        
+        console.log("else is triggered " + finalsearcharray[0].toLowerCase())
+        
+        return blog.name.match(finalsearcharray[0].toLowerCase()) && blog.name.match(finalsearcharray[1].toLowerCase())&& blog.name.match(finalsearcharray[2].toLowerCase())
+          
+        })
+   }else if(finalsearcharray[3]!="aaabbbccc" && finalsearcharray[4]=="aaabbbccc"){
+    return this.finalholderarray.filter((blog)=>{
+        
+        
+        console.log("else is triggered " + finalsearcharray[0].toLowerCase())
+        
+        return blog.name.match(finalsearcharray[0].toLowerCase()) && blog.name.match(finalsearcharray[1].toLowerCase())&& blog.name.match(finalsearcharray[2].toLowerCase())&& blog.name.match(finalsearcharray[3].toLowerCase())
+          
+        })
+   }else if(finalsearcharray[4]!="aaabbbccc" && finalsearcharray[5]=="aaabbbccc"){
+    return this.finalholderarray.filter((blog)=>{
+        
+        
+        console.log("else is triggered " + finalsearcharray[0].toLowerCase())
+        
+        return blog.name.match(finalsearcharray[0].toLowerCase()) && blog.name.match(finalsearcharray[1].toLowerCase())&& blog.name.match(finalsearcharray[2].toLowerCase())&& blog.name.match(finalsearcharray[3].toLowerCase())&& blog.name.match(finalsearcharray[4].toLowerCase())
+          
+        })
    }
-   
-     
+   else if(finalsearcharray[5]!="aaabbbccc" && finalsearcharray[6]=="aaabbbccc"){
+    return this.finalholderarray.filter((blog)=>{
+        
+        
+        console.log("else is triggered " + finalsearcharray[0].toLowerCase())
+        
+        return blog.name.match(finalsearcharray[0].toLowerCase()) && blog.name.match(finalsearcharray[1].toLowerCase())&& blog.name.match(finalsearcharray[2].toLowerCase())&& blog.name.match(finalsearcharray[3].toLowerCase())&& blog.name.match(finalsearcharray[4].toLowerCase())&& blog.name.match(finalsearcharray[5].toLowerCase())
+          
+        })
+   }else if(finalsearcharray[6]!="aaabbbccc" && finalsearcharray[7]=="aaabbbccc"){
+    return this.finalholderarray.filter((blog)=>{
+        
+        
+        console.log("else is triggered " + finalsearcharray[0].toLowerCase())
+        
+        return blog.name.match(finalsearcharray[0].toLowerCase()) && blog.name.match(finalsearcharray[1].toLowerCase())&& blog.name.match(finalsearcharray[2].toLowerCase())
+        && blog.name.match(finalsearcharray[3].toLowerCase())&& blog.name.match(finalsearcharray[4].toLowerCase())&& blog.name.match(finalsearcharray[5].toLowerCase())&& blog.name.match(finalsearcharray[6].toLowerCase())
+          
+        })
+   }else if(finalsearcharray[7]!="aaabbbccc" && finalsearcharray[8]=="aaabbbccc"){
+    return this.finalholderarray.filter((blog)=>{
+        
+        
+        console.log("else is triggered " + finalsearcharray[0].toLowerCase())
+        
+        return blog.name.match(finalsearcharray[0].toLowerCase()) && blog.name.match(finalsearcharray[1].toLowerCase())&& blog.name.match(finalsearcharray[2].toLowerCase())
+        && blog.name.match(finalsearcharray[3].toLowerCase())&& blog.name.match(finalsearcharray[4].toLowerCase())
+        && blog.name.match(finalsearcharray[5].toLowerCase())&& blog.name.match(finalsearcharray[6].toLowerCase())
+        && blog.name.match(finalsearcharray[7].toLowerCase())
+          
+        })
+   }else if(finalsearcharray[8]!="aaabbbccc" && finalsearcharray[9]=="aaabbbccc"){
+    return this.finalholderarray.filter((blog)=>{
+        
+        
+        console.log("else is triggered " + finalsearcharray[0].toLowerCase())
+        
+        return blog.name.match(finalsearcharray[0].toLowerCase()) && blog.name.match(finalsearcharray[1].toLowerCase())&& blog.name.match(finalsearcharray[2].toLowerCase())
+        && blog.name.match(finalsearcharray[3].toLowerCase())&& blog.name.match(finalsearcharray[4].toLowerCase())
+        && blog.name.match(finalsearcharray[5].toLowerCase())&& blog.name.match(finalsearcharray[6].toLowerCase())
+        && blog.name.match(finalsearcharray[7].toLowerCase())&& blog.name.match(finalsearcharray[8].toLowerCase())
+          
+        })
+   }else if(finalsearcharray[9]!="aaabbbccc" && finalsearcharray[10]=="aaabbbccc"){
+    return this.finalholderarray.filter((blog)=>{
+        
+        
+        console.log("else is triggered " + finalsearcharray[0].toLowerCase())
+        
+        return blog.name.match(finalsearcharray[0].toLowerCase()) && blog.name.match(finalsearcharray[1].toLowerCase())&& blog.name.match(finalsearcharray[2].toLowerCase())
+        && blog.name.match(finalsearcharray[3].toLowerCase())&& blog.name.match(finalsearcharray[4].toLowerCase())
+        && blog.name.match(finalsearcharray[5].toLowerCase())&& blog.name.match(finalsearcharray[6].toLowerCase())
+        && blog.name.match(finalsearcharray[7].toLowerCase())&& blog.name.match(finalsearcharray[8].toLowerCase())
+        && blog.name.match(finalsearcharray[9].toLowerCase())
+
+          
+        })
+   }else if(finalsearcharray[10]!="aaabbbccc" && finalsearcharray[11]=="aaabbbccc"){
+    return this.finalholderarray.filter((blog)=>{
+        
+        
+        console.log("else is triggered " + finalsearcharray[0].toLowerCase())
+        
+        return blog.name.match(finalsearcharray[0].toLowerCase()) && blog.name.match(finalsearcharray[1].toLowerCase())&& blog.name.match(finalsearcharray[2].toLowerCase())
+        && blog.name.match(finalsearcharray[3].toLowerCase())&& blog.name.match(finalsearcharray[4].toLowerCase())
+        && blog.name.match(finalsearcharray[5].toLowerCase())&& blog.name.match(finalsearcharray[6].toLowerCase())
+        && blog.name.match(finalsearcharray[7].toLowerCase())&& blog.name.match(finalsearcharray[8].toLowerCase())
+        && blog.name.match(finalsearcharray[9].toLowerCase())&& blog.name.match(finalsearcharray[10].toLowerCase())
+          
+        })
+   }
 
 
 
@@ -112,9 +214,42 @@ filteredBlogs:function(){
 
 },
 methods :{
+    endprogress(){
+
+clearInterval(this.interval)
+this.interval=null
+this.display=true
+console.log("interval cleared")
+    },
+   testInterval(){
+    console.log("test intreval called"+ this.value)
+    let newValue = this.value + Math.floor(Math.random() * 10) + 1;
+        if (newValue >= 100) {
+            newValue = 100;
+            this.endprogress()
+        }
+        this.value = newValue;
+   },
+    async aircrafttype(){
+    try{
+        const washingtonRef = doc(db, "data", "aircraft");
+        const docSnap = await getDoc(washingtonRef);
+
+if (docSnap.exists()) {
+  this.aircraftstatus=docSnap.data().status
+  this.click()
+} else {
+  // docSnap.data() will be undefined in this case
+  console.log("No such document!");
+}
+  
+    }catch(e){
+       this.holderstatus=e
+    }
+},
 
 async click(){
-    const docRef = doc(db, "data", "majorholder");
+    const docRef = doc(db, "data", "majorholder-"+this.aircraftstatus);
 const docSnap = await getDoc(docRef);
 
 if (docSnap.exists()) {
@@ -139,6 +274,7 @@ manupulatedata(){
     this.finalholderarray.push({name:this.test[i][0],ammtitle:this.test[i][1],abbrivation:this.test[i][2],amm:this.test[i][3],mipd:this.test[i][4],sd:this.test[i][5],specificid:this.test[i][6],pdf:this.test[i][7]})
     i++;
 }
+this.endprogress()
 },
 
 async adddata(){
@@ -163,6 +299,10 @@ fruits_return(){
 data(){
 
     return{
+        display:false,
+        interval:null,
+        value:0,
+        aircraftstatus:"",
         do:"/pages/detailmma/"+ 3,
         test:[],
         fruits:[{name:"love",age:"23"},{name:"dung",age:"24"},{name:"bang",age:"26"}],

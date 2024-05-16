@@ -3,22 +3,23 @@
    <div>
 
 {{ this.lastdata }}
-
+<h1>you are update aircraft of {{ aircraftstatus }}</h1>
     <h5>Textarea</h5>
+
                         <Textarea v-model="arrayhead"  placeholder="arrayhead" :autoResize="true" rows="1" cols="30" />
-                       <br/> 
+                     
                        <Textarea v-model="input6"  placeholder="head title" :autoResize="true" rows="1" cols="30" />
-                <br/>
+           
                 <Textarea v-model="input1"  placeholder="mma title" :autoResize="true" rows="1" cols="30" />
    
-   <br/>
+
 
                 <Textarea v-model="input2"  placeholder="discription" :autoResize="true" rows="1" cols="30" />
-                <br/>
+                
                 <Textarea v-model="input3"  placeholder="amm link" :autoResize="true" rows="1" cols="30" />
-                <br/>
+                
                 <Textarea v-model="input4"  placeholder="mipdlink" :autoResize="true" rows="1" cols="30" />
-                <br/>
+               
                 <Textarea v-model="input5"  placeholder="sd link" :autoResize="true" rows="1" cols="30" />
                 <Textarea v-model="arrayhead"  placeholder="specificid" :autoResize="true" rows="1" cols="30" />
                 <Textarea v-model="pdflink"  placeholder="pdflink" :autoResize="true" rows="1" cols="30" />
@@ -31,9 +32,87 @@
                 <br/>
                 <h1>warning and caution</h1>
                 <Textarea v-model="warning1"  placeholder="warning 1" :autoResize="true" rows="5" cols="30" />
-                <br/> <Textarea v-model="warning2"  placeholder="warning 2" :autoResize="true" rows="5" cols="30" />
-                <br/> <Textarea v-model="warning3"  placeholder="warning 3" :autoResize="true" rows="5" cols="30" />
+                <Textarea v-model="warning2"  placeholder="warning 2" :autoResize="true" rows="5" cols="30" />
+                 <Textarea v-model="warning3"  placeholder="warning 3" :autoResize="true" rows="5" cols="30" />
                 <br/>
+                <h1>pretask</h1>
+                <Textarea v-model="pretask1"  placeholder="pretask 1" :autoResize="true" rows="5" cols="30" />
+                 <Textarea v-model="pretask2"  placeholder="pretask 2" :autoResize="true" rows="5" cols="30" />
+                 <Textarea v-model="pretask3"  placeholder="pretask 3" :autoResize="true" rows="5" cols="30" />
+               
+                <Textarea v-model="pretask4"  placeholder="pretask 4" :autoResize="true" rows="5" cols="30" />
+                 <Textarea v-model="pretask5"  placeholder="pretask 5" :autoResize="true" rows="5" cols="30" />
+                <br/>
+                <h1>procedure</h1>
+                <Textarea v-model="procedure1"  placeholder="procedure 1" :autoResize="true" rows="5" cols="30" />
+                 <Textarea v-model="procedure2"  placeholder="procedure 2" :autoResize="true" rows="5" cols="30" />
+                 <Textarea v-model="procedure3"  placeholder="procedure 3" :autoResize="true" rows="5" cols="30" />
+                
+                <Textarea v-model="procedure4"  placeholder="procedure 4" :autoResize="true" rows="5" cols="30" />
+                <Textarea v-model="procedure5"  placeholder="procedure 5" :autoResize="true" rows="5" cols="30" />
+                <br/>
+                <h1>Tools</h1>
+                <Textarea v-model="tools1"  placeholder="tools 1" :autoResize="true" rows="5" cols="30" />
+               <Textarea v-model="tools2"  placeholder="tools 2" :autoResize="true" rows="5" cols="30" />
+                 <Textarea v-model="tools3"  placeholder="tools 3" :autoResize="true" rows="5" cols="30" />
+                
+                <Textarea v-model="tools4"  placeholder="tools 4" :autoResize="true" rows="5" cols="30" />
+                 <Textarea v-model="tools5"  placeholder="tools 5" :autoResize="true" rows="5" cols="30" />
+                <br/>
+              
+                <h1>pl</h1>
+                <h3>total {{ this.lastpldata }}</h3> 
+                <Textarea v-model="pl1"  placeholder="plname" :autoResize="true" rows="5" cols="30" />
+               <Textarea v-model="pl2"  placeholder="pltitle" :autoResize="true" rows="5" cols="30" />
+                 <Textarea v-model="pl3"  placeholder="plamm" :autoResize="true" rows="5" cols="30" />
+                
+                <Textarea v-model="pl4"  placeholder="plsd" :autoResize="true" rows="5" cols="30" />
+                 <Textarea v-model="pl5"  placeholder="plid" :autoResize="true" rows="5" cols="30" />
+                <br/>
+                <Button @click="fetchpl()" label="fetchpl" raised class="mb-2 mr-2" />
+                <Button @click="updatepl()" label="updatepl" raised class="mb-2 mr-2" />
+                <h1>warning and caution for pl</h1>
+                <Textarea v-model="warningpl1"  placeholder="warning pl 1" :autoResize="true" rows="5" cols="30" />
+                <Textarea v-model="warningpl2"  placeholder="warning pl 2" :autoResize="true" rows="5" cols="30" />
+                 <Textarea v-model="warningpl3"  placeholder="warning pl 3" :autoResize="true" rows="5" cols="30" />
+                <br/>
+                <h1>pretask for pl</h1>
+                <Textarea v-model="pretaskpl1"  placeholder="pretask 1" :autoResize="true" rows="5" cols="30" />
+                 <Textarea v-model="pretaskpl2"  placeholder="pretask 2" :autoResize="true" rows="5" cols="30" />
+                 <Textarea v-model="pretaskpl3"  placeholder="pretask 3" :autoResize="true" rows="5" cols="30" />
+               
+                <Textarea v-model="pretaskpl4"  placeholder="pretask 4" :autoResize="true" rows="5" cols="30" />
+                 <Textarea v-model="pretaskpl5"  placeholder="pretask 5" :autoResize="true" rows="5" cols="30" />
+                <br/>
+                <h1>Tools pl</h1>
+                <Textarea v-model="toolspl1"  placeholder="tools 1" :autoResize="true" rows="5" cols="30" />
+               <Textarea v-model="toolspl2"  placeholder="tools 2" :autoResize="true" rows="5" cols="30" />
+                 <Textarea v-model="toolspl3"  placeholder="tools 3" :autoResize="true" rows="5" cols="30" />
+                
+                <Textarea v-model="toolspl4"  placeholder="tools 4" :autoResize="true" rows="5" cols="30" />
+                 <Textarea v-model="toolspl5"  placeholder="tools 5" :autoResize="true" rows="5" cols="30" />
+                <br/>
+
+                <h1>procedure pl</h1>
+                <Textarea v-model="procedurepl1"  placeholder="procedure 1" :autoResize="true" rows="5" cols="30" />
+                 <Textarea v-model="procedurepl2"  placeholder="procedure 2" :autoResize="true" rows="5" cols="30" />
+                 <Textarea v-model="procedurepl3"  placeholder="procedure 3" :autoResize="true" rows="5" cols="30" />
+                
+                <Textarea v-model="procedurepl4"  placeholder="procedure 4" :autoResize="true" rows="5" cols="30" />
+                <Textarea v-model="procedurepl5"  placeholder="procedure 5" :autoResize="true" rows="5" cols="30" />
+                <br/>
+
+                <h1>discussion pl</h1>
+                <Textarea v-model="discussionpl1"  placeholder="procedure 1" :autoResize="true" rows="5" cols="30" />
+                 <Textarea v-model="discussionpl2"  placeholder="procedure 2" :autoResize="true" rows="5" cols="30" />
+                 <Textarea v-model="discussionpl3"  placeholder="procedure 3" :autoResize="true" rows="5" cols="30" />
+                
+                <Textarea v-model="discussionpl4"  placeholder="procedure 4" :autoResize="true" rows="5" cols="30" />
+                <Textarea v-model="discussionpl5"  placeholder="procedure 5" :autoResize="true" rows="5" cols="30" />
+                <br/>
+
+                <Button @click="detailpl()" label="senddetailpl" raised class="mb-2 mr-2" />
+                <Button @click="getdetailpl()" label="getdetailpl" raised class="mb-2 mr-2" />
                 <p> {{ this.holderstatus }}</p>
                     <Toast/>
             </div>
@@ -51,12 +130,109 @@
     export default {
     
    async created (){
+    this.aircrafttype()
+
+
+
+    },
+    
+   
+    methods :{
+async aircrafttype(){
     try{
-        const washingtonRef = doc(db, "data", "majorholder");
+        const washingtonRef = doc(db, "data", "aircraft");
+        const docSnap = await getDoc(washingtonRef);
+
+if (docSnap.exists()) {
+  this.aircraftstatus=docSnap.data().status
+  this.fetchdata()
+} else {
+  // docSnap.data() will be undefined in this case
+  console.log("No such document!");
+}
+  
+    }catch(e){
+       this.holderstatus=e
+    }
+},
+
+async fetchpl(){
+
+    try {
+
+const docRef = doc(db, "data","pl");
+const docSnap = await getDoc(docRef);
+
+if (docSnap.exists() && parseInt(this.pl5)) {
+this.lastpldata=parseInt(docSnap.data().lastpldata)
+    this.pl1=docSnap.data()[parseInt(this.pl5)][0];
+    this.pl2=docSnap.data()[parseInt(this.pl5)][1];
+    this.pl3=docSnap.data()[parseInt(this.pl5)][2];
+    this.pl4=docSnap.data()[parseInt(this.pl5)][3];
+    
+ 
+
+    
+    this.holderstatus="fetched pl data"
+} else {
+// docSnap.data() will be undefined in this case
+console.log("No such amm document!");
+this.holderstatus="no such data"
+}
+
+
+
+} catch (error) {
+
+this.holderstatus="error in the second"
+}
+},
+async updatepl(){
+
+    this.holderstatus="";
+    try{
+
+        const washingtonRef = doc(db, "data", "pl");
+        
+    
+        // Set the "capital" field of the city 'DC'
+        await updateDoc(washingtonRef, {
+           [this.pl5]:[this.pl1,this.pl2,this.pl3,this.pl4,this.pl5]
+        });
+
+        if(parseInt(this.pl5)<=parseInt(this.lastpldata)){
+
+        }else{
+            await updateDoc(washingtonRef, {
+           lastpldata:this.pl5
+        });
+        this.lastpldata=this.pl5
+        }
+       
+    this.holderstatus=this.success
+    
+    }catch(e){
+        
+        this.holderstatus=this.error
+
+    }
+      
+
+
+
+
+
+},
+
+
+   async fetchdata(){
+    try{
+        const washingtonRef = doc(db, "data", "majorholder-"+this.aircraftstatus);
         const docSnap = await getDoc(washingtonRef);
 
 if (docSnap.exists()) {
   this.lastdata=docSnap.data().lastdata
+  this.lastdatatemp=parseInt(this.lastdata)
 } else {
   // docSnap.data() will be undefined in this case
   console.log("No such document!");
@@ -66,14 +242,37 @@ if (docSnap.exists()) {
        this.holderstatus=e
     }
     
-
     },
     
-   
-    methods :{
-    
         clear(){
-
+            this.warningpl1="";
+            this.warningpl2="";
+            this.warningpl3="";
+            this.pretaskpl1="";
+            this.pretaskpl2="";
+            this.pretaskpl3="";
+            this.pretaskpl4="";
+            this.pretaskpl5="";
+            this.procedurepl1="";
+            this.procedurepl2="";
+            this.procedurepl3="";
+            this.procedurepl4="";
+            this.procedurepl5="";
+            this.toolspl1="";
+            this.toolspl2="";
+            this.toolspl3="";
+            this.toolspl4="";
+            this.toolspl5="";
+            this.discussionpl1="";
+            this.discussionpl2="";
+            this.discussionpl3="";
+            this.discussionpl4="";
+            this.discussionpl5="";
+this.pl1="";
+this.pl2="";
+this.pl3="";
+this.pl4="";
+this.pl5="";
 this.arrayhead="";
 this.input1="";
 this.input2="";
@@ -86,6 +285,22 @@ this.warning1="";
 this.warning2="";
 this.warning3="";
 this.pdflink="";
+this.tools1="";
+this.tools2="";
+this.tools3="";
+this.tools4="";
+this.tools5="";
+this.pretask1="";
+this.pretask2="";
+this.pretask3="";
+this.pretask4="";
+this.pretask5="";
+this.procedure1="";
+this.procedure2="";
+this.procedure3="";
+this.procedure4="";
+this.procedure5="";
+
 
 
 
@@ -98,13 +313,28 @@ this.pdflink="";
 
 
    
-        
+        console.log(this.aircraftstatus + "/"+ this.arrayhead)
     
         // Set the "capital" field of the city 'DC'
-        await setDoc(doc(db, "data/mmacontents/list", this.arrayhead), {
+        await setDoc(doc(db, "data/mmacontents/mmacontents-"+this.aircraftstatus, this.arrayhead), {
 warning1:this.warning1,
 warning2:this.warning2,
 warning3:this.warning3,
+tools1:this.tools1,
+tools2:this.tools2,
+tools3:this.tools3,
+tools4:this.tools4,
+tools5:this.tools5,
+pretask1:this.pretask1,
+pretask2:this.pretask2,
+pretask3:this.pretask3,
+pretask4:this.pretask4,
+pretask5:this.pretask5,
+procedure1:this.procedure1,
+procedure2:this.procedure2,
+procedure3:this.procedure3,
+procedure4:this.procedure4,
+procedure5:this.procedure5,
 });
       this.holderstatus="it works "
 
@@ -114,6 +344,103 @@ warning3:this.warning3,
         }
 
     },
+    async detailpl(){
+    this.holderstatus="";
+
+        try {
+
+
+   
+       
+    
+        // Set the "capital" field of the city 'DC'
+        await setDoc(doc(db, "data/pl/pldetail", this.pl5), {
+warning1:this.warningpl1,
+warning2:this.warningpl2,
+warning3:this.warningpl3,
+pretask1:this.pretaskpl1,
+pretask2:this.pretaskpl2,
+pretask3:this.pretaskpl3,
+pretask4:this.pretaskpl4,
+pretask5:this.pretaskpl5,
+procedure1:this.procedurepl1,
+procedure2:this.procedurepl2,
+procedure3:this.procedurepl3,
+procedure4:this.procedurepl4,
+procedure5:this.procedurepl5,
+tools1:this.toolspl1,
+tools2:this.toolspl2,
+tools3:this.toolspl3,
+tools4:this.toolspl4,
+tools5:this.toolspl5,
+discussion1:this.discussionpl1,
+discussion2:this.discussionpl2,
+discussion3:this.discussionpl3,
+discussion4:this.discussionpl4,
+discussion5:this.discussionpl5,
+
+});
+      this.holderstatus="it works "
+
+            
+        } catch (error) {
+            this.holderstatus=error
+        }
+
+    
+    },
+    async getdetailpl(){
+console.log("function called")
+        try {
+
+const docRef = doc(db, "data","/pl/pldetail/", this.pl5);
+const docSnap = await getDoc(docRef);
+
+if (docSnap.exists() && parseInt(this.pl5)) {
+console.log("sucess in entering")
+    this.warningpl1=docSnap.data().warning1;
+    this.warningpl2=docSnap.data().warning2;
+    this.warningpl3=docSnap.data().warning3;
+    this.toolspl1=docSnap.data().tools1;
+    this.toolspl2=docSnap.data().tools2;
+    this.toolspl3=docSnap.data().tools3;
+    this.toolspl4=docSnap.data().tools4;
+    this.toolspl5=docSnap.data().tools5;
+    this.procedurepl1=docSnap.data().procedure1;
+    this.procedurepl2=docSnap.data().procedure2;
+    this.procedurepl3=docSnap.data().procedure3;
+    this.procedurepl4=docSnap.data().procedure4;
+    this.procedurepl5=docSnap.data().procedure5;
+    this.pretaskpl1=docSnap.data().pretask1;
+    this.pretaskpl2=docSnap.data().pretask2;
+    this.pretaskpl3=docSnap.data().pretask3;
+    this.pretaskpl4=docSnap.data().pretask4;
+    this.pretaskpl5=docSnap.data().pretask5;
+
+
+    this.discussionpl1=docSnap.data().discussion1;
+    this.discussionpl2=docSnap.data().discussion2;
+    this.discussionpl3=docSnap.data().discussion3;
+    this.discussionpl4=docSnap.data().discussion4;
+    this.discussionpl5=docSnap.data().discussion5;
+
+    
+
+} else {
+// docSnap.data() will be undefined in this case
+console.log("No such amm document!");
+}
+
+this.holderstatus="fetched entire data"
+
+} catch (error) {
+
+this.holderstatus="error in the second"
+}
+
+
+
+    },
     async getdoc(){
         this.holderstatus="";
 
@@ -121,7 +448,7 @@ warning3:this.warning3,
 
 try {
 
-    const docRef = doc(db, "data", "majorholder");
+    const docRef = doc(db, "data", "majorholder-"+this.aircraftstatus);
 const docSnap = await getDoc(docRef);
 
 if (docSnap.exists() && parseInt(this.arrayhead)) {
@@ -151,7 +478,7 @@ if (docSnap.exists() && parseInt(this.arrayhead)) {
 
 try {
 
-const docRef = doc(db, "data","/mmacontents/list/", this.arrayhead);
+const docRef = doc(db, "data","/mmacontents/mmacontents-"+this.aircraftstatus+"/", this.arrayhead);
 const docSnap = await getDoc(docRef);
 
 if (docSnap.exists() && parseInt(this.arrayhead)) {
@@ -159,6 +486,23 @@ if (docSnap.exists() && parseInt(this.arrayhead)) {
     this.warning1=docSnap.data().warning1;
     this.warning2=docSnap.data().warning2;
     this.warning3=docSnap.data().warning3;
+    this.tools1=docSnap.data().tools1;
+    this.tools2=docSnap.data().tools2;
+    this.tools3=docSnap.data().tools3;
+    this.tools4=docSnap.data().tools4;
+    this.tools5=docSnap.data().tools5;
+    this.procedure1=docSnap.data().procedure1;
+    this.procedure2=docSnap.data().procedure2;
+    this.procedure3=docSnap.data().procedure3;
+    this.procedure4=docSnap.data().procedure4;
+    this.procedure5=docSnap.data().procedure5;
+    this.pretask1=docSnap.data().pretask1;
+    this.pretask2=docSnap.data().pretask2;
+    this.pretask3=docSnap.data().pretask3;
+    this.pretask4=docSnap.data().pretask4;
+    this.pretask5=docSnap.data().pretask5;
+
+    
 
 } else {
 // docSnap.data() will be undefined in this case
@@ -172,6 +516,12 @@ this.holderstatus="fetched entire data"
 this.holderstatus="error in the second"
 }
 
+
+
+///////////
+
+
+
     },
         
     
@@ -179,18 +529,25 @@ this.holderstatus="error in the second"
         this.holderstatus="";
     try{
 
-        const washingtonRef = doc(db, "data", "majorholder");
+        const washingtonRef = doc(db, "data", "majorholder-"+this.aircraftstatus);
         
     
         // Set the "capital" field of the city 'DC'
         await updateDoc(washingtonRef, {
            [this.arrayhead]:[this.input1,this.input6,this.input2,this.input3,this.input4,this.input5,this.arrayhead,this.pdflink]
         });
-        await updateDoc(washingtonRef, {
+
+        if(parseInt(this.arrayhead)<=parseInt(this.lastdata)){
+
+        }else{
+            await updateDoc(washingtonRef, {
            lastdata:this.arrayhead
         });
+        this.lastdata=this.arrayhead
+        }
+       
     this.holderstatus=this.success
-    this.lastdata=this.arrayhead
+    
     }catch(e){
         
         this.holderstatus=this.error
@@ -206,10 +563,56 @@ this.holderstatus="error in the second"
     data(){
     
         return{
+            warningpl1:"",
+            warningpl2:"",
+            warningpl3:"",
+            pretaskpl1:"",
+            pretaskpl2:"",
+            pretaskpl3:"",
+            pretaskpl4:"",
+            pretaskpl5:"",
+            procedurepl1:"",
+            procedurepl2:"",
+            procedurepl3:"",
+            procedurepl4:"",
+            procedurepl5:"",
+            toolspl1:"",
+            toolspl2:"",
+            toolspl3:"",
+            toolspl4:"",
+            toolspl5:"",
+            discussionpl1:"",
+            discussionpl2:"",
+            discussionpl3:"",
+            discussionpl4:"",
+            discussionpl5:"",
+            pl1:"",
+            pl2:"",
+            pl3:"",
+            pl4:"",
+            pl5:"",
+            lastpldata:0,
+            lastdatatemp:0,
+            aircraftstatus:"",
             success:"success",
             error:"error",
             holderstatus:"",
             lastdata:0,
+            tools1:"",
+            tools2:"",
+            tools3:"",
+            tools4:"",
+            tools5:"",
+            pretask1:"",
+            pretask2:"",
+            pretask3:"",
+            pretask4:"",
+            pretask5:"",
+            procedure1:"",
+            procedure2:"",
+            procedure3:"",
+            procedure4:"",
+            procedure5:"",
             input1:"",
             input2:"",
             input3:"",

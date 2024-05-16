@@ -30,10 +30,21 @@ const router = createRouter({
                     name: 'detailmma',
                     component: () => import('@/views/pages/detailmma.vue')
                 },
+                
+                {
+                    path: '/pages/pldetail/:id',
+                    name: 'pldetail',
+                    component: () => import('@/views/pages/pldetail.vue')
+                },
                 {
                     path: '/pages/manual',
                     name: 'manual',
                     component: () => import('@/views/pages/manual.vue')
+                },
+                {
+                    path: '/pages/pl',
+                    name: 'pl',
+                    component: () => import('@/views/pages/pl.vue')
                 },
                 {
                     path: '/uikit/input',
@@ -157,7 +168,13 @@ const router = createRouter({
                     path: '/documentation',
                     name: 'documentation',
                     component: () => import('@/views/utilities/Documentation.vue')
+                },
+                {
+                    path: '/profile',
+                    name: 'profile',
+                    component: () => import('@/views/utilities/myprofile.vue')
                 }
+                
             ]
         },
         {

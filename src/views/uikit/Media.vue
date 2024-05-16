@@ -97,8 +97,8 @@ const getSeverity = (status) => {
         <div class="col-12">
             <div class="card">
                 <h5>Image</h5>
-                <div class="flex justify-content-center">
-                    <Image :src="'/demo/images/galleria/galleria11.jpg'" alt="Image" width="250" preview />
+                <div >
+                    <Image class="profile" :src="'/demo/images/galleria/galleria11.jpg'" alt="Image" width="250" preview />
                 </div>
             </div>
         </div>
@@ -121,3 +121,15 @@ const getSeverity = (status) => {
         </div>
     </div>
 </template>
+
+<style>
+
+.profile{
+
+margin-left:45%;
+
+}
+
+
+
+</style>

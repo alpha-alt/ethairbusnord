@@ -118,7 +118,7 @@ watch(
     
     <div class="grid">
         
-        <div  @click="this.$router.push('')" class="col-12 lg:col-6 xl:col-12">
+        <div  @click="this.$router.push('')" class="col-12 lg:col-6 xl:col-3">
             <div class="card mb-0">
                 <div class="flex justify-content-between mb-3">
                     <div>
