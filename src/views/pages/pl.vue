@@ -1,11 +1,11 @@
 <template>
     <div v-if="!display" class="col">
+        
                             <ProgressBar :value="value"></ProgressBar>
                         </div>
-                        <Paginator v-model:first="first" :rows="10" :totalRecords="400" ></Paginator>
-  {{ first }}
+                      
                         <div v-if="display">
-    <div class="col-12 mb-2 lg:col-4 lg:mb-0">
+                             <div class="col-12 mb-2 lg:col-4 lg:mb-0">
         
     <h1 >{{  Object.keys(filteredBlogs).length }} result </h1>
                             <InputText v-model="search" type="text" placeholder="Search">2</InputText>
@@ -13,18 +13,19 @@
                         
                        
                          
-                        <div  v-for="blog in filteredBlogs" class="col-12 lg:col-6 xl:col-12">
-               
-                            <div   class="card mb-0">
-                    <div class="flex justify-content-between mb-3">
+                        <div  v-for="blog in filteredBlogs"  class="filteredblogs">
+               <div v-if="(blog.specificid <= second && blog.specificid > first )||search!=''">
+                            <div   class="card ">
+                    <div class="">
                         
                         <div>
                             <div>
     
                                 
                             </div>
+                           
                         <p> id ={{ blog.specificid }} </p> 
-                           <h3 > <span class="block text-500 font-medium mb-3">{{ blog.ammtitle }}</span> </h3>
+                           <h3 > <span class=" text-500 font-medium mb-3">{{ blog.ammtitle }}</span> </h3>
                             <span class="block text-500 font-medium mb-3">{{ blog.name }}</span>
                           
                         </div>
@@ -38,16 +39,19 @@
                     
                     
                     <RouterLink :to="`/pages/pldetail/${blog.specificid}`" target="_blank">
-                        <Button label="MORE" severity="primary"  raised class="mb-2 mr-2" />
+                        <Button label="MORE"   raised class="mb-2 mr-2 buttoncolor" />
     
                     </RouterLink>
-    
+                    <Button icon="pi  pi-copy" @click="signpl(blog.tobesigned)" label="copy" raised class="mb-2 mr-2" />
                    
                   
                 <br/>
                    
                 </div>
+               </div>
             </div>
+            <Paginator v-model:first="first" @click="firstsecond()" :rows="10" :totalRecords="400" ></Paginator>
+ 
                         </div>
     </template>
     
@@ -55,7 +59,9 @@
     import db from './firebase.js'
     import { collection,getDocs,doc,getDoc,addDoc,updateDoc, query, where, onSnapshot,setDoc} from "firebase/firestore";
     import Paginator from 'primevue/paginator';
-    
+    import { useToast } from 'primevue/usetoast';
+
+  
     export default {
     
     created (){
@@ -66,7 +72,15 @@
     },
     
     computed:{
-    
+     firstsecond:function(){
+        
+        if(this.first==0){
+            this.second=10
+        }else{
+            this.second=this.first+10
+        }
+       
+     },
     filteredBlogs:function(){
     
         let finalsearch=[];
@@ -228,7 +242,18 @@
     
     
     },
-    methods :{
+    methods :{ 
+        
+        showSuccess(a){
+
+            this.toast.add({ severity: 'success', summary: 'copied to clipboard', detail: '', life: 3000 });
+
+        },
+        signpl(a){
+
+navigator.clipboard.writeText(a.toUpperCase())
+this.showSuccess(a)
+        },
         endprogress(){
     
     clearInterval(this.interval)
@@ -296,7 +321,7 @@
 
     for (var i = 1; i < size; i++) {
    
-   this.finalholderarray.push({ammtitle:this.test[i][0],name:this.test[i][1],amm:this.test[i][2],sd:this.test[i][3],specificid:this.test[i][4]})
+   this.finalholderarray.push({ammtitle:this.test[i][0],name:this.test[i][1],amm:this.test[i][2],sd:this.test[i][3],specificid:this.test[i][4],tobesigned:this.test[i][5]})
     console.log("the value of test"+this.test[i][0])
 }
     },
@@ -307,8 +332,10 @@
     data(){
     
         return{
+             toast : useToast(),
             nosearchinput:true,
             first:0,
+            second:10,
             display:false,
             interval:null,
             value:0,
@@ -363,5 +390,14 @@
     }
     .clear{
         clear:both;
+    }
+    .filteredblogs{
+
+        margin-bottom: 10px;
+    }
+    .buttoncolor{
+
+        background-color:rgb(172, 119, 192);
+        border-color: rgb(172, 119, 192);
     }
     </style>

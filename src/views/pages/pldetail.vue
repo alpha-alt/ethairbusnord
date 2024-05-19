@@ -1,7 +1,7 @@
 <template>
-    <div  class="card">
+    <div class="content" >
       <div v-if="!load">
-        <h1>Warning</h1>        
+        <h1 class="center">Warning</h1>        
                     
                         
                         <Skeleton width="100%" height="40px"></Skeleton>
@@ -52,6 +52,7 @@
     <div v-if="load">
       <h1>Warning</h1>
       <p class="warning">{{warning1}}</p>
+      
       <p class="warning">{{ warning2 }}</p>
       <p class="warning">{{ warning3 }}</p>
     <div v-if="discussion1==' '">
@@ -80,11 +81,36 @@
     </div>
     <div v-else>
         <h1>discussion</h1>
+       
       <p class="procedure">{{discussion1}}</p>
+
+      
+        {{ image6 }}
+                <div class="image">
+                    <Image class="profile" :src="image11"  alt="image" width="100" preview />
+                
+                  </div>
+         
+      
+
       <p class="procedure">{{discussion2}}</p>
-      <p class="procedure">{{discussion3}}</p>
-      <p class="procedure">{{discussion4}}</p>
-      <p class="procedure">{{discussion5}}</p>
+      <div class="image">
+                    <Image class="profile" :src="image12"  alt="image" width="100" preview />
+                
+                  </div>
+       <p class="procedure">{{discussion3}}</p>
+       <div class="image">
+                    <Image class="profile" :src="image13"  alt="image" width="100" preview />
+                
+                  </div>     <p class="procedure">{{discussion4}}</p>
+                  <div class="image">
+                    <Image class="profile" :src="image14"  alt="image" width="100" preview />
+                
+                  </div>  <p class="procedure">{{discussion5}}</p>
+                  <div class="image">
+                    <Image class="profile" :src="image15"  alt="image" width="100" preview />
+                
+                  </div>
     </div>
  
     </div>
@@ -104,10 +130,39 @@
         console.log("passed data "+this.passeddata)
        // this.aircrafttype()
        this.click()
+       this.fetchimage()
         },
         
         
         methods :{
+          async fetchimage(){
+            const washingtonRef = doc(db, "data", "plimages");
+            const docSnap = await getDoc(washingtonRef);
+            let value1="value"+this.passeddata+"1" 
+    if (docSnap.exists()) {
+     this.image1=docSnap.data()["value"+this.passeddata+"1"]
+     this.image2=docSnap.data()["value"+this.passeddata+"2"]
+     this.image3=docSnap.data()["value"+this.passeddata+"3"]
+     this.image4=docSnap.data()["value"+this.passeddata+"4"]
+     this.image5=docSnap.data()["value"+this.passeddata+"5"]
+     this.image6=docSnap.data()["value"+this.passeddata+"6"]
+     this.image7=docSnap.data()["value"+this.passeddata+"7"]
+     this.image8=docSnap.data()["value"+this.passeddata+"8"]
+     this.image9=docSnap.data()["value"+this.passeddata+"9"]
+     this.image10=docSnap.data()["value"+this.passeddata+"10"]
+     this.image11=docSnap.data()["value"+this.passeddata+"11"]
+     this.image12=docSnap.data()["value"+this.passeddata+"12"]
+     this.image13=docSnap.data()["value"+this.passeddata+"13"]
+     this.image14=docSnap.data()["value"+this.passeddata+"14"]
+     this.image15=docSnap.data()["value"+this.passeddata+"15"]
+    
+     
+    } else {
+      // docSnap.data() will be undefined in this case
+      console.log("No such document!");
+    }
+
+          },
           async aircrafttype(){
         try{
             const washingtonRef = doc(db, "data", "aircraft");
@@ -189,6 +244,21 @@
           load:false,
           aircraftstatus:"",
           holderstatus:"",
+          image1:"",
+          image2:"",
+          image3:"",
+          image4:"",
+          image5:"",
+          image6:"",
+          image7:"",
+          image8:"",
+          image9:"",
+          image10:"",
+          image11:"",
+          image12:"",
+          image13:"",
+          image14:"",
+          image15:"",
             warning1:"",
             warning2:"",
             warning3:"",
@@ -229,7 +299,7 @@
         .warning{
     
             background-color:#f56f64;
-            padding:13px;
+            padding:4px;
             border-radius: 8px;
              color: white;
         }
@@ -253,6 +323,20 @@
     padding:13px;
     border-radius: 8px;
      color: white;
+    }
+    .content{
+     
+      font-size: 90%;
+      
+    }
+    .image{
+      width:13%
+    }
+    h1{
+      text-align: center;
+    }
+    img{
+      align-self: center;
     }
     
         </style>

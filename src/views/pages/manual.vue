@@ -36,11 +36,11 @@
                 
                 
                 <RouterLink :to="`/pages/detailmma/${blog.specificid}`" target="_blank">
-                    <Button label="MORE" severity="primary"  raised class="mb-2 mr-2" />
+                    <Button label="MORE" severity="primary"  raised class="mb-2 mr-2 buttoncolor" />
 
                 </RouterLink>
 
-                <a :href= blog.pdf target="_blank"> <Button label="pdf"  severity="danger"  raised class="mb-2 mr-2" /> </a>
+                <a :href= blog.pdf target="_blank"> <Button label="pdf" severity="warning"   raised class="mb-2 mr-2" /> </a>
               
             <br/>
                
@@ -353,5 +353,12 @@ button{
 }
 .clear{
     clear:both;
+}
+.buttoncolor{
+    background-color: rgb(172, 119, 192);
+    border-color: rgb(172, 119, 192);
+}
+.buttoncolor2{
+ 
 }
 </style>

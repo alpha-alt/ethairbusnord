@@ -1,11 +1,74 @@
 <template>
+<div v-if="auth==false">
+    <div class="card">
+                <h5>admin privilage</h5>
+                {{ username }}
+                <div class="formgroup-inline">
+                    <div class="field">
+                        <InputText v-model="username" id="firstname1" type="text" placeholder="username" />
+                    </div>
+                    <div class="field">
+                        <Password id="password1" v-model="password" placeholder="Password" :toggleMask="true" class="w-full mb-3" inputClass="w-full" :inputStyle="{ padding: '1rem' }"></Password>
 
-   <div>
+                        
+                    </div>
+                    <Button @click="checkauth()" label="Submit"></Button>
+                </div>
+            </div>
+</div>
+   <div v-else>
+
+    <h5>RadioButton</h5>
+                <div class="grid">
+                    <div class="col-12 md:col-4">
+                        <div class="field-radiobutton mb-0">
+                            <RadioButton id="option1" name="option" value="imageupload" v-model="radioValue" />
+                            <label for="option1">imageupload</label>
+                        </div>
+                    </div>
+                    <div class="col-12 md:col-4">
+                        <div class="field-radiobutton mb-0">
+                            <RadioButton id="option2" name="option" value="addmanual" v-model="radioValue" />
+                            <label for="option2">addmanual</label>
+                        </div>
+                    </div>
+                    <div class="col-12 md:col-4">
+                        <div class="field-radiobutton mb-0">
+                            <RadioButton id="option3" name="option" value="detailmanual" v-model="radioValue" />
+                            <label for="option3">detailmanual</label>
+                        </div>
+                    </div>
+                    <div class="col-12 md:col-4">
+                        <div class="field-radiobutton mb-0">
+                            <RadioButton id="option3" name="option" value="addpl" v-model="radioValue" />
+                            <label for="option3">addpl</label>
+                        </div>
+                    </div>
+                    <div class="col-12 md:col-4">
+                        <div class="field-radiobutton mb-0">
+                            <RadioButton id="option3" name="option" value="detailpl" v-model="radioValue" />
+                            <label for="option3">detailpl</label>
+                        </div>
+                    </div>
+                </div>
+
+
+
 
 {{ this.lastdata }}
+<Button @click="clearauth()" label="clear auth"></Button>
 <h1>you are update aircraft of {{ aircraftstatus }}</h1>
-    <h5>Textarea</h5>
-
+   
+    <div v-if="radioValue=='imageupload'">
+    <ProgressBar  :value="value"></ProgressBar>
+    <FileUpload name="demo[]" @uploader="onUpload" :multiple="true" accept="image/*" :maxFileSize="1000000" customUpload />
+    <Textarea v-model="imagecontrol"  placeholder="imagecontrol" :autoResize="true" rows="1" cols="12" />
+    <transition-group name="p-message" tag="div">
+                    <Message v-for="msg of message" :severity="msg.severity" :key="msg.content">{{ msg.content }}</Message>
+                </transition-group>
+            </div>
+    <br/>
+    <div v-if="radioValue=='addmanual'">
                         <Textarea v-model="arrayhead"  placeholder="arrayhead" :autoResize="true" rows="1" cols="30" />
                      
                        <Textarea v-model="input6"  placeholder="head title" :autoResize="true" rows="1" cols="30" />
@@ -28,8 +91,16 @@
                 <Button @click="adddata()" label="send" raised class="mb-2 mr-2" />
                 <Button @click="getdoc()" label="getdoc" raised class="mb-2 mr-2" />
                 <Button @click="clear()" label="clear" raised class="mb-2 mr-2" />
-                <Button @click="createdocument()" label="createdocument" raised class="mb-2 mr-2" />
+                <transition-group name="p-message" tag="div">
+                    <Message v-for="msg of message" :severity="msg.severity" :key="msg.content">{{ msg.content }}</Message>
+                </transition-group>
+            </div>
+                
+        
                 <br/>
+                <div v-if="radioValue=='detailmanual'">
+
+              
                 <h1>warning and caution</h1>
                 <Textarea v-model="warning1"  placeholder="warning 1" :autoResize="true" rows="5" cols="30" />
                 <Textarea v-model="warning2"  placeholder="warning 2" :autoResize="true" rows="5" cols="30" />
@@ -59,7 +130,14 @@
                 <Textarea v-model="tools4"  placeholder="tools 4" :autoResize="true" rows="5" cols="30" />
                  <Textarea v-model="tools5"  placeholder="tools 5" :autoResize="true" rows="5" cols="30" />
                 <br/>
-              
+                <Button @click="clear()" label="clear" raised class="mb-2 mr-2" />
+                <Button @click="createdocument()" label="createdocument" raised class="mb-2 mr-2" />
+
+                <transition-group name="p-message" tag="div">
+                    <Message v-for="msg of message" :severity="msg.severity" :key="msg.content">{{ msg.content }}</Message>
+                </transition-group>
+            </div>
+                 <div v-if="radioValue=='addpl'">
                 <h1>pl</h1>
                 <h3>total {{ this.lastpldata }}</h3> 
                 <Textarea v-model="pl1"  placeholder="plname" :autoResize="true" rows="5" cols="30" />
@@ -68,9 +146,18 @@
                 
                 <Textarea v-model="pl4"  placeholder="plsd" :autoResize="true" rows="5" cols="30" />
                  <Textarea v-model="pl5"  placeholder="plid" :autoResize="true" rows="5" cols="30" />
+                 <Textarea v-model="pltobesigned"  placeholder="ptobesigned" :autoResize="true" rows="5" cols="30" />
                 <br/>
                 <Button @click="fetchpl()" label="fetchpl" raised class="mb-2 mr-2" />
                 <Button @click="updatepl()" label="updatepl" raised class="mb-2 mr-2" />
+                <Button @click="clear()" label="clear" raised class="mb-2 mr-2" />
+               
+                <transition-group name="p-message" tag="div">
+                    <Message v-for="msg of message" :severity="msg.severity" :key="msg.content">{{ msg.content }}</Message>
+                </transition-group>
+
+            </div>
+                <div v-if="radioValue=='detailpl'">
                 <h1>warning and caution for pl</h1>
                 <Textarea v-model="warningpl1"  placeholder="warning pl 1" :autoResize="true" rows="5" cols="30" />
                 <Textarea v-model="warningpl2"  placeholder="warning pl 2" :autoResize="true" rows="5" cols="30" />
@@ -113,8 +200,13 @@
 
                 <Button @click="detailpl()" label="senddetailpl" raised class="mb-2 mr-2" />
                 <Button @click="getdetailpl()" label="getdetailpl" raised class="mb-2 mr-2" />
+                <Button @click="clear()" label="clear" raised class="mb-2 mr-2" />
+                <transition-group name="p-message" tag="div">
+                    <Message v-for="msg of message" :severity="msg.severity" :key="msg.content">{{ msg.content }}</Message>
+                </transition-group>
                 <p> {{ this.holderstatus }}</p>
                     <Toast/>
+                </div>
             </div>
     </template>
     
@@ -122,7 +214,7 @@
     
     import db from './firebase.js'
     import { collection,getDocs,doc,getDoc,addDoc,updateDoc, query, where, onSnapshot,setDoc} from "firebase/firestore";
-
+import { getStorage, ref, uploadBytesResumable, getDownloadURL } from "firebase/storage";
 
 
   
@@ -132,12 +224,111 @@
    async created (){
     this.aircrafttype()
 
-
+this.checkauth()
 
     },
     
    
     methods :{
+      async  imagelocation(a,b){
+
+        const washingtonRef = doc(db, "data", "plimages");
+    
+    
+        // Set the "capital" field of the city 'DC'
+        try{
+            await updateDoc(washingtonRef, {
+          ["value"+this.imagecontrol]:a
+           
+        });
+  console.log("success")
+  this.addMessage('success')
+        }catch(error){
+            this.addMessage('error')
+console.log(error)
+        }
+        },
+         addMessage(type){
+    if (type === 'success') {
+        this.message = [{ severity: 'success', detail: 'Success Message', content: 'success'}];
+    } else if (type === 'info') {
+        this.message = [{ severity: 'info', detail: 'Info Message', content: 'PrimeVue rocks'}];
+    } else if (type === 'warn') {
+        this.message = [{ severity: 'warn', detail: 'Warn Message', content: 'There are unsaved changes' }];
+    } else if (type === 'error') {
+        this.message = [{ severity: 'error', detail: 'Error Message', content: 'fail'}];
+    }
+},
+        async clearauth(){
+            const washingtonRef = doc(db, "data", "auth");
+        console.log("clearauth called")
+    
+        // Set the "capital" field of the city 'DC'
+        try{
+            await updateDoc(washingtonRef, {
+           status:false
+           
+        });
+  console.log("success")
+  this.auth=false;
+        }catch(error){
+console.log(error)
+        }
+       
+        },
+        async checkauth(){
+            this.auth=false;
+            try{
+        const washingtonRef = doc(db, "data", "auth");
+        const docSnap = await getDoc(washingtonRef);
+
+if (docSnap.exists()) {
+    this.authcheck=false;
+    if(docSnap.data().status==true){
+        this.auth=true;
+    }
+ else if(this.username==docSnap.data().username && this.password== docSnap.data().password){
+console.log("got to setauth true")
+  this.authcheck=true;
+ }else{
+
+console.log("not equal to authenticate")
+ }
+} else {
+  // docSnap.data() will be undefined in this case
+  console.log("No such document!");
+}
+  if(this.authcheck==true){
+    this.setauth(true)
+  }
+    }catch(e){
+       this.holderstatus=e
+    }
+
+        },
+        async setauth(a){
+            const washingtonRef = doc(db, "data", "auth");
+        console.log("setauth called")
+    
+        // Set the "capital" field of the city 'DC'
+        try{
+            await updateDoc(washingtonRef, {
+           status:a
+           
+        });
+  console.log("success")
+  this.auth=true;
+        }catch(error){
+console.log(error)
+        }
+       
+
+
+        },
+        signpl(){
+
+navigator.clipboard.writeText(this.pltobesigned)
+        },
 async aircrafttype(){
     try{
         const washingtonRef = doc(db, "data", "aircraft");
@@ -169,11 +360,13 @@ this.lastpldata=parseInt(docSnap.data().lastpldata)
     this.pl2=docSnap.data()[parseInt(this.pl5)][1];
     this.pl3=docSnap.data()[parseInt(this.pl5)][2];
     this.pl4=docSnap.data()[parseInt(this.pl5)][3];
+    this.tobesigned=docSnap.data()[parseInt(this.pl5)][4];
     
  
 
     
     this.holderstatus="fetched pl data"
+    this.addMessage('success')
 } else {
 // docSnap.data() will be undefined in this case
 console.log("No such amm document!");
@@ -184,8 +377,70 @@ this.holderstatus="no such data"
 
 } catch (error) {
 
+    this.addMessage('error')
 this.holderstatus="error in the second"
 }
+
+
+},
+onUpload(event){
+    this.uploading=true;
+    this.value=0;
+console.log(event.files[0])
+const storage = getStorage();
+const storageRef = ref(storage, 'images/'+event.files[0].name);
+
+// Upload the file and metadata
+try{
+const uploadTask = uploadBytesResumable(storageRef, event.files[0]);
+
+
+
+uploadTask.on('state_changed',
+  (snapshot) => {
+    // Get task progress, including the number of bytes uploaded and the total number of bytes to be uploaded
+    const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
+    this.value=progress
+    console.log('Upload is ' + progress + '% done');
+    switch (snapshot.state) {
+      case 'paused':
+        console.log('Upload is paused');
+        break;
+      case 'running':
+        console.log('Upload is running');
+        break;
+    }
+  }, 
+  (error) => {
+    // A full list of error codes is available at
+    // https://firebase.google.com/docs/storage/web/handle-errors
+    switch (error.code) {
+      case 'storage/unauthorized':
+        // User doesn't have permission to access the object
+        break;
+      case 'storage/canceled':
+        // User canceled the upload
+        break;
+
+      // ...
+
+      case 'storage/unknown':
+        // Unknown error occurred, inspect error.serverResponse
+        break;
+    }
+  }, 
+  () => {
+    // Upload completed successfully, now we can get the download URL
+    getDownloadURL(uploadTask.snapshot.ref).then((downloadURL) => {
+      console.log('File available at', downloadURL);
+      this.imagelocation(downloadURL)
+    });
+  }
+)
+}catch(error){
+console.log(error)
+}
+this.uploading=false
 },
 async updatepl(){
 
@@ -197,7 +452,7 @@ async updatepl(){
     
         // Set the "capital" field of the city 'DC'
         await updateDoc(washingtonRef, {
-           [this.pl5]:[this.pl1,this.pl2,this.pl3,this.pl4,this.pl5]
+           [this.pl5]:[this.pl1,this.pl2,this.pl3,this.pl4,this.pl5,this.pltobesigned]
         });
 
         if(parseInt(this.pl5)<=parseInt(this.lastpldata)){
@@ -210,9 +465,9 @@ async updatepl(){
         }
        
     this.holderstatus=this.success
-    
+    this.addMessage('success')
     }catch(e){
-        
+        this.addMessage('error')
         this.holderstatus=this.error
 
     }
@@ -222,7 +477,7 @@ async updatepl(){
 
 
 
-},
+               },
 
 
    async fetchdata(){
@@ -245,6 +500,7 @@ if (docSnap.exists()) {
     },
     
         clear(){
+            this.pltobesigned="";
             this.warningpl1="";
             this.warningpl2="";
             this.warningpl3="";
@@ -338,15 +594,16 @@ procedure5:this.procedure5,
 });
       this.holderstatus="it works "
 
-            
+            this.addMessage('success')
         } catch (error) {
             this.holderstatus=error
+            this.addMessage('error')
         }
 
     },
     async detailpl(){
     this.holderstatus="";
-
+        
         try {
 
 
@@ -382,8 +639,9 @@ discussion5:this.discussionpl5,
 });
       this.holderstatus="it works "
 
-            
+      this.addMessage('success')
         } catch (error) {
+            this.addMessage('error')
             this.holderstatus=error
         }
 
@@ -432,9 +690,9 @@ console.log("No such amm document!");
 }
 
 this.holderstatus="fetched entire data"
-
+this.addMessage('success')
 } catch (error) {
-
+    this.addMessage('error')
 this.holderstatus="error in the second"
 }
 
@@ -510,9 +768,9 @@ console.log("No such amm document!");
 }
 
 this.holderstatus="fetched entire data"
-
+this.addMessage('success')
 } catch (error) {
-
+    this.addMessage('error')
 this.holderstatus="error in the second"
 }
 
@@ -547,11 +805,11 @@ this.holderstatus="error in the second"
         }
        
     this.holderstatus=this.success
-    
+    this.addMessage('success')
     }catch(e){
         
         this.holderstatus=this.error
-
+        this.addMessage('error')
     }
       
 
@@ -563,8 +821,19 @@ this.holderstatus="error in the second"
     data(){
     
         return{
+            radioValue:"addmanual",
+            imagecontrol:"",
+            uploading:true,
+            value:0,
+            message : [],
+            username:"",
+            password:"",
+            auth:false,
+            authcheck:false,
+            pltobesigned:"",
             warningpl1:"",
             warningpl2:"",
+
             warningpl3:"",
             pretaskpl1:"",
             pretaskpl2:"",

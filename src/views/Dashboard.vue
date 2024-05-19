@@ -292,7 +292,7 @@ watch(
         </div>
         <div class="col-12 xl:col-6">
             <div class="card">
-                <h5>Sales Overview</h5>
+                <h5>Ethiopian Airlines performance</h5>
                 <Chart type="line" :data="lineData" :options="lineOptions" />
             </div>
             <div class="card">

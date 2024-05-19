@@ -112,7 +112,7 @@ const isOutsideClicked = (event) => {
     <div class="layout-topbar">
         
         <router-link to="/" class="layout-topbar-logo">
-            <img :src="logoUrl" alt="logo" />
+            <img src="./icon2.ico" alt="logo" />
             <span>{{headvalue}} </span>
         </router-link>
         <Dialog header="Calender" v-model:visible="display" :breakpoints="{ '960px': '75vw' }" :style="{ width: '30vw' }" :modal="true">
@@ -140,8 +140,8 @@ const isOutsideClicked = (event) => {
                 <i class="pi pi-user"></i>
                 <span>Profile</span>
             </button>
-            <button @click="onSettingsClick()" class="p-link layout-topbar-button">
-                <i class="pi pi-cog"></i>
+            <button  @click="onSettingsClick()" class="p-link layout-topbar-button">
+                <i class="pi pi-spin pi-cog"></i>
                 <span>Settings</span>
             </button>
         </div>
