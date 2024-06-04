@@ -8,7 +8,10 @@
                              <div class="col-12 mb-2 lg:col-4 lg:mb-0">
         
     <h1 >{{  Object.keys(filteredBlogs).length }} result </h1>
-                            <InputText v-model="search" type="text" placeholder="Search">2</InputText>
+                            <InputText v-model="search" type="text" placeholder="Search"></InputText>
+                          
+                            <a class="linkask" href="https://iask.ai/?mode=question&q="  target="_blank">   <Button icon="pi pi-question" rounded   class="askme " /> </a>
+                        
                         </div>
                         
                        
@@ -31,18 +34,33 @@
                         </div>
                        
                     </div>
-                    <a :href= blog.amm target="_blank"> <Button label="AMM"  severity="danger"  raised class="mb-2 mr-2" /> </a>
+                   
+                    
+
+   <Button v-if="blog.amm == 'null'" @click="showWarn('check sd manual')" label="AMM"  severity="danger"  raised class="mb-2 mr-2" /> 
                     
                     
+              
                     
-                    <a :href= blog.sd target="_blank"><Button label="SD"  severity="info"  raised class="mb-2 mr-2" /> </a>
+  <a v-else :href= blog.amm target="_blank"> <Button label="AMM"  severity="danger"  raised class="mb-2 mr-2" /> </a>
+                    
+                    
+                 
+      
+
+                  
+                    
+                    <Button v-if="blog.sd == 'null'" label="SD" @click="showWarn('check amm manual')" severity="info"  raised class="mb-2 mr-2" />
+                    
+                    <a v-else :href= blog.sd target="_blank"><Button label="SD"  severity="info"  raised class="mb-2 mr-2" /> </a>
                     
                     
                     <RouterLink :to="`/pages/pldetail/${blog.specificid}`" target="_blank">
                         <Button label="MORE"   raised class="mb-2 mr-2 buttoncolor" />
     
                     </RouterLink>
-                    <Button icon="pi  pi-copy" @click="signpl(blog.tobesigned)" label="copy" raised class="mb-2 mr-2" />
+                    <Button v-if="blog.tobesigned == 'null'" icon="pi  pi-copy" @click="showError(e)" label="copy" raised class="mb-2 mr-2" />
+                    <Button v-else icon="pi  pi-copy" @click="signpl(blog.tobesigned)" label="copy" raised class="mb-2 mr-2" />
                    
                   
                 <br/>
@@ -65,7 +83,8 @@
     export default {
     
     created (){
-        
+    
+
        this.interval=setInterval(this.testInterval,200)
     //this.aircrafttype()
     this.click()
@@ -233,6 +252,135 @@
             && blog.name.match(finalsearcharray[9].toLowerCase())&& blog.name.match(finalsearcharray[10].toLowerCase())
               
             })
+       }else if(finalsearcharray[11]!="aaabbbccc" && finalsearcharray[12]=="aaabbbccc"){
+        this.nosearchinput=false
+        return this.finalholderarray.filter((blog)=>{
+            
+            
+            console.log("else is triggered " + finalsearcharray[0].toLowerCase())
+            
+            return blog.name.match(finalsearcharray[0].toLowerCase()) && blog.name.match(finalsearcharray[1].toLowerCase())&& blog.name.match(finalsearcharray[2].toLowerCase())
+            && blog.name.match(finalsearcharray[3].toLowerCase())&& blog.name.match(finalsearcharray[4].toLowerCase())
+            && blog.name.match(finalsearcharray[5].toLowerCase())&& blog.name.match(finalsearcharray[6].toLowerCase())
+            && blog.name.match(finalsearcharray[7].toLowerCase())&& blog.name.match(finalsearcharray[8].toLowerCase())
+            && blog.name.match(finalsearcharray[9].toLowerCase())&& blog.name.match(finalsearcharray[10].toLowerCase())
+            && blog.name.match(finalsearcharray[11].toLowerCase())
+              
+            })
+       }else if(finalsearcharray[12]!="aaabbbccc" && finalsearcharray[13]=="aaabbbccc"){
+        this.nosearchinput=false
+        return this.finalholderarray.filter((blog)=>{
+            
+            
+            console.log("else is triggered " + finalsearcharray[0].toLowerCase())
+            
+            return blog.name.match(finalsearcharray[0].toLowerCase()) && blog.name.match(finalsearcharray[1].toLowerCase())&& blog.name.match(finalsearcharray[2].toLowerCase())
+            && blog.name.match(finalsearcharray[3].toLowerCase())&& blog.name.match(finalsearcharray[4].toLowerCase())
+            && blog.name.match(finalsearcharray[5].toLowerCase())&& blog.name.match(finalsearcharray[6].toLowerCase())
+            && blog.name.match(finalsearcharray[7].toLowerCase())&& blog.name.match(finalsearcharray[8].toLowerCase())
+            && blog.name.match(finalsearcharray[9].toLowerCase())&& blog.name.match(finalsearcharray[10].toLowerCase())
+            && blog.name.match(finalsearcharray[11].toLowerCase())&& blog.name.match(finalsearcharray[12].toLowerCase()) 
+            })
+       }else if(finalsearcharray[13]!="aaabbbccc" && finalsearcharray[14]=="aaabbbccc"){
+        this.nosearchinput=false
+        return this.finalholderarray.filter((blog)=>{
+            
+            
+            console.log("else is triggered " + finalsearcharray[0].toLowerCase())
+            
+            return blog.name.match(finalsearcharray[0].toLowerCase()) && blog.name.match(finalsearcharray[1].toLowerCase())&& blog.name.match(finalsearcharray[2].toLowerCase())
+            && blog.name.match(finalsearcharray[3].toLowerCase())&& blog.name.match(finalsearcharray[4].toLowerCase())
+            && blog.name.match(finalsearcharray[5].toLowerCase())&& blog.name.match(finalsearcharray[6].toLowerCase())
+            && blog.name.match(finalsearcharray[7].toLowerCase())&& blog.name.match(finalsearcharray[8].toLowerCase())
+            && blog.name.match(finalsearcharray[9].toLowerCase())&& blog.name.match(finalsearcharray[10].toLowerCase())
+            && blog.name.match(finalsearcharray[11].toLowerCase())&& blog.name.match(finalsearcharray[12].toLowerCase())  
+            && blog.name.match(finalsearcharray[13].toLowerCase())
+        })
+       }else if(finalsearcharray[14]!="aaabbbccc" && finalsearcharray[15]=="aaabbbccc"){
+        this.nosearchinput=false
+        return this.finalholderarray.filter((blog)=>{
+            
+            
+            console.log("else is triggered " + finalsearcharray[0].toLowerCase())
+            
+            return blog.name.match(finalsearcharray[0].toLowerCase()) && blog.name.match(finalsearcharray[1].toLowerCase())&& blog.name.match(finalsearcharray[2].toLowerCase())
+            && blog.name.match(finalsearcharray[3].toLowerCase())&& blog.name.match(finalsearcharray[4].toLowerCase())
+            && blog.name.match(finalsearcharray[5].toLowerCase())&& blog.name.match(finalsearcharray[6].toLowerCase())
+            && blog.name.match(finalsearcharray[7].toLowerCase())&& blog.name.match(finalsearcharray[8].toLowerCase())
+            && blog.name.match(finalsearcharray[9].toLowerCase())&& blog.name.match(finalsearcharray[10].toLowerCase())
+            && blog.name.match(finalsearcharray[11].toLowerCase())&& blog.name.match(finalsearcharray[12].toLowerCase())  
+            && blog.name.match(finalsearcharray[13].toLowerCase())&& blog.name.match(finalsearcharray[14].toLowerCase())
+        })
+       }else if(finalsearcharray[15]!="aaabbbccc" && finalsearcharray[16]=="aaabbbccc"){
+        this.nosearchinput=false
+        return this.finalholderarray.filter((blog)=>{
+            
+            
+            console.log("else is triggered " + finalsearcharray[0].toLowerCase())
+            
+            return blog.name.match(finalsearcharray[0].toLowerCase()) && blog.name.match(finalsearcharray[1].toLowerCase())&& blog.name.match(finalsearcharray[2].toLowerCase())
+            && blog.name.match(finalsearcharray[3].toLowerCase())&& blog.name.match(finalsearcharray[4].toLowerCase())
+            && blog.name.match(finalsearcharray[5].toLowerCase())&& blog.name.match(finalsearcharray[6].toLowerCase())
+            && blog.name.match(finalsearcharray[7].toLowerCase())&& blog.name.match(finalsearcharray[8].toLowerCase())
+            && blog.name.match(finalsearcharray[9].toLowerCase())&& blog.name.match(finalsearcharray[10].toLowerCase())
+            && blog.name.match(finalsearcharray[11].toLowerCase())&& blog.name.match(finalsearcharray[12].toLowerCase())  
+            && blog.name.match(finalsearcharray[13].toLowerCase())&& blog.name.match(finalsearcharray[14].toLowerCase())
+            && blog.name.match(finalsearcharray[15].toLowerCase())
+        })
+       }else if(finalsearcharray[16]!="aaabbbccc" && finalsearcharray[17]=="aaabbbccc"){
+        this.nosearchinput=false
+        return this.finalholderarray.filter((blog)=>{
+            
+            
+            console.log("else is triggered " + finalsearcharray[0].toLowerCase())
+            
+            return blog.name.match(finalsearcharray[0].toLowerCase()) && blog.name.match(finalsearcharray[1].toLowerCase())&& blog.name.match(finalsearcharray[2].toLowerCase())
+            && blog.name.match(finalsearcharray[3].toLowerCase())&& blog.name.match(finalsearcharray[4].toLowerCase())
+            && blog.name.match(finalsearcharray[5].toLowerCase())&& blog.name.match(finalsearcharray[6].toLowerCase())
+            && blog.name.match(finalsearcharray[7].toLowerCase())&& blog.name.match(finalsearcharray[8].toLowerCase())
+            && blog.name.match(finalsearcharray[9].toLowerCase())&& blog.name.match(finalsearcharray[10].toLowerCase())
+            && blog.name.match(finalsearcharray[11].toLowerCase())&& blog.name.match(finalsearcharray[12].toLowerCase())  
+            && blog.name.match(finalsearcharray[13].toLowerCase())&& blog.name.match(finalsearcharray[14].toLowerCase())
+            && blog.name.match(finalsearcharray[15].toLowerCase())&& blog.name.match(finalsearcharray[16].toLowerCase())  
+            
+            
+            })
+       }else if(finalsearcharray[17]!="aaabbbccc" && finalsearcharray[18]=="aaabbbccc"){
+        this.nosearchinput=false
+        return this.finalholderarray.filter((blog)=>{
+            
+            
+            console.log("else is triggered " + finalsearcharray[0].toLowerCase())
+            
+            return blog.name.match(finalsearcharray[0].toLowerCase()) && blog.name.match(finalsearcharray[1].toLowerCase())&& blog.name.match(finalsearcharray[2].toLowerCase())
+            && blog.name.match(finalsearcharray[3].toLowerCase())&& blog.name.match(finalsearcharray[4].toLowerCase())
+            && blog.name.match(finalsearcharray[5].toLowerCase())&& blog.name.match(finalsearcharray[6].toLowerCase())
+            && blog.name.match(finalsearcharray[7].toLowerCase())&& blog.name.match(finalsearcharray[8].toLowerCase())
+            && blog.name.match(finalsearcharray[9].toLowerCase())&& blog.name.match(finalsearcharray[10].toLowerCase())
+            && blog.name.match(finalsearcharray[11].toLowerCase())&& blog.name.match(finalsearcharray[12].toLowerCase())  
+            && blog.name.match(finalsearcharray[13].toLowerCase())&& blog.name.match(finalsearcharray[14].toLowerCase())
+            && blog.name.match(finalsearcharray[15].toLowerCase())&& blog.name.match(finalsearcharray[16].toLowerCase())  
+            && blog.name.match(finalsearcharray[17].toLowerCase())
+            
+            })
+       }else if(finalsearcharray[18]!="aaabbbccc" && finalsearcharray[19]=="aaabbbccc"){
+        this.nosearchinput=false
+        return this.finalholderarray.filter((blog)=>{
+            
+            
+            console.log("else is triggered " + finalsearcharray[0].toLowerCase())
+            
+            return blog.name.match(finalsearcharray[0].toLowerCase()) && blog.name.match(finalsearcharray[1].toLowerCase())&& blog.name.match(finalsearcharray[2].toLowerCase())
+            && blog.name.match(finalsearcharray[3].toLowerCase())&& blog.name.match(finalsearcharray[4].toLowerCase())
+            && blog.name.match(finalsearcharray[5].toLowerCase())&& blog.name.match(finalsearcharray[6].toLowerCase())
+            && blog.name.match(finalsearcharray[7].toLowerCase())&& blog.name.match(finalsearcharray[8].toLowerCase())
+            && blog.name.match(finalsearcharray[9].toLowerCase())&& blog.name.match(finalsearcharray[10].toLowerCase())
+            && blog.name.match(finalsearcharray[11].toLowerCase())&& blog.name.match(finalsearcharray[12].toLowerCase())  
+            && blog.name.match(finalsearcharray[13].toLowerCase())&& blog.name.match(finalsearcharray[14].toLowerCase())
+            && blog.name.match(finalsearcharray[15].toLowerCase())&& blog.name.match(finalsearcharray[16].toLowerCase())  
+            && blog.name.match(finalsearcharray[17].toLowerCase())&& blog.name.match(finalsearcharray[18].toLowerCase())
+            
+            })
        }
     
     
@@ -247,6 +395,14 @@
         showSuccess(a){
 
             this.toast.add({ severity: 'success', summary: 'copied to clipboard', detail: '', life: 3000 });
+
+        },
+        showError(a){
+            this.toast.add({ severity: 'error', summary: 'Error in exceuting ', detail: '', life: 3000 });
+
+        },
+        showWarn(a){
+            this.toast.add({ severity: 'warn', summary: a, detail: '', life: 3000 });
 
         },
         signpl(a){
@@ -400,4 +556,10 @@ this.showSuccess(a)
         background-color:rgb(172, 119, 192);
         border-color: rgb(172, 119, 192);
     }
+   .askme{
+
+    margin-left: 2%;
+   
+   }
+   
     </style>

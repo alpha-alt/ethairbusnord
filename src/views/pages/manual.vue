@@ -3,6 +3,7 @@
                         <ProgressBar :value="value"></ProgressBar>
                     </div>
                     <div v-if="display">
+                       
 <div class="col-12 mb-2 lg:col-4 lg:mb-0">
     
 <h1 >{{  Object.keys(filteredBlogs).length }} result </h1>
@@ -52,14 +53,14 @@
 <script>
 import db from './firebase.js'
 import { collection,getDocs,doc,getDoc,addDoc,updateDoc, query, where, onSnapshot,setDoc} from "firebase/firestore";
-
+import { getAuth, isSignInWithEmailLink,onAuthStateChanged, signInWithEmailLink,signInWithEmailAndPassword } from "firebase/auth";
+import { useToast } from 'primevue/usetoast';
 
 export default {
 
 created (){
-    
-    this.interval=setInterval(this.testInterval,200)
-this.aircrafttype()
+   this.checkAuthentication() 
+ 
 
 },
 
@@ -214,6 +215,34 @@ filteredBlogs:function(){
 
 },
 methods :{
+
+
+    checkAuthentication(){
+            const auth = getAuth();
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    // User is signed in, see docs for a list of available properties
+    // https://firebase.google.com/docs/reference/js/auth.user
+    const uid = user.uid;
+    this.isLoggedIn=true
+    this.interval=setInterval(this.testInterval,200)
+this.aircrafttype()
+    // ...
+  } else {
+    // User is signed out
+    // ...
+    this.isLoggedIn=false
+    this.$router.replace('/pages/login2')
+    this.showError()
+  }
+});
+
+        },
+        showError(){
+          
+            this.toast.add({ severity: 'error', summary: 'You must log in to get access ', detail: '', life: 3000 });
+
+        },
     endprogress(){
 
 clearInterval(this.interval)
@@ -299,6 +328,8 @@ fruits_return(){
 data(){
 
     return{
+        toast:useToast(),
+        isLoggedIn:false,
         display:false,
         interval:null,
         value:0,

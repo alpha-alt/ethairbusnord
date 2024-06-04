@@ -1,29 +1,22 @@
 <template>
-<div v-if="auth==false">
-    <div class="card">
-                <h5>admin privilage</h5>
-                {{ username }}
-                <div class="formgroup-inline">
-                    <div class="field">
-                        <InputText v-model="username" id="firstname1" type="text" placeholder="username" />
-                    </div>
-                    <div class="field">
-                        <Password id="password1" v-model="password" placeholder="Password" :toggleMask="true" class="w-full mb-3" inputClass="w-full" :inputStyle="{ padding: '1rem' }"></Password>
 
-                        
-                    </div>
-                    <Button @click="checkauth()" label="Submit"></Button>
-                </div>
-            </div>
-</div>
-   <div v-else>
+   <div >
 
+ 
+
+    
     <h5>RadioButton</h5>
                 <div class="grid">
                     <div class="col-12 md:col-4">
                         <div class="field-radiobutton mb-0">
                             <RadioButton id="option1" name="option" value="imageupload" v-model="radioValue" />
                             <label for="option1">imageupload</label>
+                        </div>
+                    </div>
+                    <div class="col-12 md:col-4">
+                        <div class="field-radiobutton mb-0">
+                            <RadioButton id="option1" name="option" value="pdfupload" v-model="radioValue" />
+                            <label for="option1">pdfupload</label>
                         </div>
                     </div>
                     <div class="col-12 md:col-4">
@@ -55,7 +48,7 @@
 
 
 
-{{ this.lastdata }}
+
 <Button @click="clearauth()" label="clear auth"></Button>
 <h1>you are update aircraft of {{ aircraftstatus }}</h1>
    
@@ -68,7 +61,26 @@
                 </transition-group>
             </div>
     <br/>
+    
+    <div  v-if="radioValue=='pdfupload'" class="text-center">
+        <ProgressBar  :value="value"></ProgressBar>
+        <Textarea v-model="imagecontrol"  placeholder="imagecontrol" :autoResize="true" rows="1" cols="12" />
+   
+      <div class="mt-4 flex text-sm leading-6 text-gray-600">
+        <input
+          ref="input"
+          type="file"
+          multiple
+          name="file-upload"
+          class="sr-only"
+          @change="(e) => uploadpdf(e)"
+        >
+      </div>
+    </div>
+ <br/>
     <div v-if="radioValue=='addmanual'">
+        <h1>manual</h1>
+                <h3>total {{ this.lastdata }}</h3> 
                         <Textarea v-model="arrayhead"  placeholder="arrayhead" :autoResize="true" rows="1" cols="30" />
                      
                        <Textarea v-model="input6"  placeholder="head title" :autoResize="true" rows="1" cols="30" />
@@ -215,21 +227,78 @@
     import db from './firebase.js'
     import { collection,getDocs,doc,getDoc,addDoc,updateDoc, query, where, onSnapshot,setDoc} from "firebase/firestore";
 import { getStorage, ref, uploadBytesResumable, getDownloadURL } from "firebase/storage";
-
+import { getAuth, isSignInWithEmailLink,onAuthStateChanged, signInWithEmailLink,signInWithEmailAndPassword } from "firebase/auth";
+import { useToast } from 'primevue/usetoast';
 
   
     
     export default {
     
    async created (){
-    this.aircrafttype()
-
-this.checkauth()
+   this.checkAuthentication()
+   
 
     },
     
    
     methods :{
+        
+        
+        checkAuthentication(){
+            const auth = getAuth();
+            const user = auth.currentUser;
+if (user !== null) {
+  // The user object has basic properties such as display name, email, etc.
+
+
+   if(user.email=='dawit@gmail.com'){
+
+   }else{
+    this.showError()
+    this.$router.push('/')
+   }
+}else{
+    this.showError()
+    this.$router.push('/')
+}
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    // User is signed in, see docs for a list of available properties
+    // https://firebase.google.com/docs/reference/js/auth.user
+    const uid = user.uid;
+    this.isLoggedIn=true
+    this.aircrafttype()
+
+
+    // ...
+  } else {
+    // User is signed out
+    // ...
+    this.isLoggedIn=false
+    this.$router.replace('/pages/login2')
+  }
+});
+        },
+           
+        
+        async  pdflocation(a,b){
+
+        const washingtonRef = doc(db, "data", this.aircraftstatus+"pdf");
+    
+    
+        // Set the "capital" field of the city 'DC'
+        try{
+            await updateDoc(washingtonRef, {
+          ["value"+this.imagecontrol]:a
+           
+        });
+  console.log("success")
+  this.addMessage('success')
+        }catch(error){
+            this.addMessage('error')
+console.log(error)
+        }
+        },
       async  imagelocation(a,b){
 
         const washingtonRef = doc(db, "data", "plimages");
@@ -277,6 +346,7 @@ console.log(error)
        
         },
         async checkauth(){
+      /** 
             this.auth=false;
             try{
         const washingtonRef = doc(db, "data", "auth");
@@ -304,7 +374,7 @@ console.log("not equal to authenticate")
     }catch(e){
        this.holderstatus=e
     }
-
+*/
         },
         async setauth(a){
             const washingtonRef = doc(db, "data", "auth");
@@ -360,11 +430,11 @@ this.lastpldata=parseInt(docSnap.data().lastpldata)
     this.pl2=docSnap.data()[parseInt(this.pl5)][1];
     this.pl3=docSnap.data()[parseInt(this.pl5)][2];
     this.pl4=docSnap.data()[parseInt(this.pl5)][3];
-    this.tobesigned=docSnap.data()[parseInt(this.pl5)][4];
+    this.pltobesigned=docSnap.data()[parseInt(this.pl5)][5];
     
- 
+ console.log("pld data is "+docSnap.data()[parseInt(this.pl5)][5])
 
-    
+ console.log("this tobesigned holds"+this.tobesigned)    
     this.holderstatus="fetched pl data"
     this.addMessage('success')
 } else {
@@ -382,6 +452,66 @@ this.holderstatus="error in the second"
 }
 
 
+},
+async uploadpdf(e){
+console.log("pdf file upload called iwth values "+e.target.files[0].name)
+this.uploading=true;
+    this.value=0;
+
+const storage = getStorage();
+const storageRef = ref(storage, 'airbuspdf/'+e.target.files[0].name);
+
+// Upload the file and metadata
+try{
+const uploadTask = uploadBytesResumable(storageRef, e.target.files[0]);
+
+
+
+uploadTask.on('state_changed',
+  (snapshot) => {
+    // Get task progress, including the number of bytes uploaded and the total number of bytes to be uploaded
+    const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
+    this.value=progress
+    console.log('Upload is ' + progress + '% done');
+    switch (snapshot.state) {
+      case 'paused':
+        console.log('Upload is paused');
+        break;
+      case 'running':
+        console.log('Upload is running');
+        break;
+    }
+  }, 
+  (error) => {
+    // A full list of error codes is available at
+    // https://firebase.google.com/docs/storage/web/handle-errors
+    switch (error.code) {
+      case 'storage/unauthorized':
+        // User doesn't have permission to access the object
+        break;
+      case 'storage/canceled':
+        // User canceled the upload
+        break;
+
+      // ...
+
+      case 'storage/unknown':
+        // Unknown error occurred, inspect error.serverResponse
+        break;
+    }
+  }, 
+  () => {
+    // Upload completed successfully, now we can get the download URL
+    getDownloadURL(uploadTask.snapshot.ref).then((downloadURL) => {
+      console.log('File available at', downloadURL);
+      this.pdflocation(downloadURL)
+    });
+  }
+)
+}catch(error){
+console.log(error)
+}
+this.uploading=false
 },
 onUpload(event){
     this.uploading=true;
@@ -699,6 +829,10 @@ this.holderstatus="error in the second"
 
 
     },
+    showError(){
+            this.toast.add({ severity: 'error', summary: 'Access denied   ', detail: '', life: 3000 });
+
+        },
     async getdoc(){
         this.holderstatus="";
 
@@ -821,6 +955,8 @@ this.holderstatus="error in the second"
     data(){
     
         return{
+            toast:useToast(),
+            lastmanualdata:0,
             radioValue:"addmanual",
             imagecontrol:"",
             uploading:true,
@@ -833,7 +969,7 @@ this.holderstatus="error in the second"
             pltobesigned:"",
             warningpl1:"",
             warningpl2:"",
-
+            isLoggedIn:false,
             warningpl3:"",
             pretaskpl1:"",
             pretaskpl2:"",

@@ -1,8 +1,8 @@
 <template>
     <div class="card">
         <h3>settings</h3>
-        <p class="bg-primary border-round p-3">This page covers the Vite version, for Nuxt 3 visit the <a href="https://github.com/primefaces/sakai-nuxt" class="font-bold bg-primary hover:underline">sakai-nuxt</a> repository instead.</p>
-        
+
+        <Button v-if="email!= 'Guest'" @click="logout()" label="logout" class="mr-2 mb-2">Logout ({{ email }})</Button>
         <h5>Choose aircraft</h5>
                 <div class="grid">
                     <div class="col-12 md:col-4">
@@ -29,7 +29,17 @@
                             <label for="option3">Boeing Freighter</label>
                         </div>
                     </div>
+                    <div class="col-12 md:col-4">
+                        <div class="field-radiobutton mb-0">
+                            <RadioButton id="option3" name="option" value="choosebyname" v-model="radioValue" />
+                            <label for="option3">choose by name</label>
+                        </div>
+                    </div>
                 </div>
+                <p  class="bg-primary border-round p-3">your chosen aircraft <a href="https://github.com/primefaces/sakai-nuxt" class="font-bold bg-primary hover:underline"> </a> {{listboxValue.name}} </p>
+        
+                <h5>Boeing aircraft </h5>
+                <Listbox @click="calllist()" v-model="listboxValue" :options="listboxValues" optionLabel="name" :filter="true" />
 
                 <Button @click="adddata()" label="Update" class="mr-2 mb-2"></Button>
 
@@ -61,7 +71,7 @@ import { RouterLink, routerKey } from 'vue-router';
 import db from './firebase.js'
 import { collection,getDocs,doc,getDoc,addDoc,updateDoc, query, where, onSnapshot,setDoc} from "firebase/firestore";
 
-
+import { getAuth,onAuthStateChanged, signOut } from "firebase/auth";
 
 
 
@@ -69,15 +79,40 @@ export default {
 
 async created (){
 
+    const auth = getAuth();
+const user = auth.currentUser;
+if (user !== null) {
+  // The user object has basic properties such as display name, email, etc.
 
+
+ this.email=user.email
+}else{
+    this.email="Guest"
+}
 },
 
 
 methods :{
 
 
+logout(){
+    const auth = getAuth();
+signOut(auth).then(() => {
+  // Sign-out successful.
+}).catch((error) => {
+  // An error happened.
+});
 
+},
+calllist(){
+console.log("list is clicked")
 
+if(this.listboxValue.name=='ET-ANQ'){
+
+    this.radioValue='boeing200'
+}
+
+},
     
 
 async adddata(){
@@ -109,6 +144,13 @@ location.reload()
 data(){
 
     return{
+        email:"",
+        listboxValue:[{name:'',code:''}],
+           listboxValues:[   { name: 'ET-ANN', code: 'NY' },
+    { name: 'ET-ANO', code: 'RM' },
+    { name: 'ET-ANP', code: 'LDN' },
+    { name: 'ET-ANQ', code: 'IST' },
+    { name: 'ET-ANR', code: 'PRS' }],
         radioValue:"airbus",
         success:"",
         error:"error",

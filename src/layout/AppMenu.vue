@@ -78,11 +78,15 @@ const model = ref([
                 icon:'pi pi-fw pi-exclamation-circle',
                 to: '/pages/manual'
             },{
-                label: 'PL',
+                label: 'PL (level 1)',
                 icon:'pi pi-fw pi-exclamation-circle',
                 to: '/pages/pl'
-            },
-
+            },{
+                label: 'schedule',
+                icon:'pi pi-fw pi-exclamation-circle',
+                to: '/pages/schedule'
+            }
+            
         ]
     },
    /** {

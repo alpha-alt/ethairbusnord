@@ -47,6 +47,16 @@ const router = createRouter({
                     component: () => import('@/views/pages/pl.vue')
                 },
                 {
+                    path: '/pages/login2',
+                    name: 'login2',
+                    component: () => import('@/views/pages/login2.vue')
+                },
+                {
+                    path: '/pages/schedule',
+                    name: 'schedule',
+                    component: () => import('@/views/pages/schedule.vue')
+                },
+                {
                     path: '/uikit/input',
                     name: 'input',
                     component: () => import('@/views/uikit/Input.vue')
