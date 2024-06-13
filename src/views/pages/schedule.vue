@@ -1,286 +1,119 @@
-<script setup>
-import { ref, onBeforeMount, reactive } from 'vue';
-import { FilterMatchMode, FilterOperator } from 'primevue/api';
-import { CustomerService } from '@/service/CustomerService';
-import { ProductService } from '@/service/ProductService';
-
-const customer1 = ref(null);
-const customer2 = ref(null);
-const customer3 = ref(null);
-const filters1 = ref(null);
-const loading1 = ref(null);
-const loading2 = ref(null);
-const idFrozen = ref(false);
-const products = ref(null);
-const expandedRows = ref([]);
-const data2= ref([ {
-          "id":1000,
-          "name":"Jam Butt",
-          "country":"algeria",
-          "company":"Benton, John B Jr",
-          "date":"2015-09-13",
-          "status":"unqualified",
-          "verified":true,
-          "activity":17,
-          "representative":"ioni vbowcher",
-          "balance":70663
-       },
-       {
-          "id":1001,
-          "name":"Josephine Darakjy",
-          "country":"egypt",
-          
-          "company":"Chanay, Jeffrey A Esq",
-          "date":"2019-02-09",
-          "status":"proposal",
-          "verified":true,
-          "activity":0,
-          "representative":"Amy Elsner",
-            
-          "balance":82429
-       },
-       {
-          "id":1002,
-          "name":"Art Venere",
-          "country":"panama",
-         
-          "company":"Chemel, James L Cpa",
-          "date":"2017-05-13",
-          "status":"qualified",
-          "verified":false,
-          "activity":63,
-          "representative":"asiya jouvenwat",
-          "balance":28334
-       },])
-const statuses = reactive(['unqualified', 'qualified', 'new', 'negotiation', 'renewal', 'proposal']);
-const representatives = reactive([
-    { name: 'Amy Elsner', image: 'amyelsner.png' },
-    { name: 'Anna Fali', image: 'annafali.png' },
-    { name: 'Asiya Javayant', image: 'asiyajavayant.png' },
-    { name: 'Bernardo Dominic', image: 'bernardodominic.png' },
-    { name: 'Elwin Sharvill', image: 'elwinsharvill.png' },
-    { name: 'Ioni Bowcher', image: 'ionibowcher.png' },
-    { name: 'Ivan Magalhaes', image: 'ivanmagalhaes.png' },
-    { name: 'Onyama Limba', image: 'onyamalimba.png' },
-    { name: 'Stephen Shaw', image: 'stephenshaw.png' },
-    { name: 'XuXue Feng', image: 'xuxuefeng.png' }
-]);
-const data1=ref([
-       {
-          "id":1000,
-          "name":"Jam Butt",
-          "country":{
-             "name":"Algeria",
-             "code":"dz"
-          },
-          "company":"Benton, John B Jr",
-          "date":"2015-09-13",
-          "status":"unqualified",
-          "verified":true,
-          "activity":17,
-          "representative":{
-             "name":"Ioni Bowcher",
-             "image":"ionibowcher.png"
-          },
-          "balance":70663
-       }])
-
-const customerService = new CustomerService();
-const productService = new ProductService();
-
-
-const getSeverity = (status) => {
-    switch (status) {
-        case 'unqualified':
-            return 'danger';
-
-        case 'qualified':
-            return 'success';
-
-        case 'new':
-            return 'info';
-
-        case 'negotiation':
-            return 'warning';
-
-        case 'renewal':
-            return null;
-    }
-};
-
-onBeforeMount(() => {
- //   productService.getProductsWithOrdersSmall().then((data) => (products.value = data));
-   
-    customer1.value=data2.value
-    customer1.value.forEach((data)=>(
-       
-
-       data.date=new Date(data.date)
-    )
-        
-    )
-    customerService.getCustomersLarge().then((data) => (customer2.value = data));
-    customerService.getCustomersMedium().then((data) => (customer3.value = data));
-    loading2.value = false;
-
-    initFilters1();
-});
-
-const initFilters1 = () => {
-    filters1.value = {
-        global: { value: null, matchMode: FilterMatchMode.CONTAINS },
-        name: { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.STARTS_WITH }] },
-        'country': { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.STARTS_WITH }] },
-        representative: { value: null, matchMode: FilterMatchMode.IN },
-        date: { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.DATE_IS }] },
-        balance: { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.EQUALS }] },
-        status: { operator: FilterOperator.OR, constraints: [{ value: null, matchMode: FilterMatchMode.EQUALS }] },
-        activity: { value: [0, 100], matchMode: FilterMatchMode.BETWEEN },
-        verified: { value: null, matchMode: FilterMatchMode.EQUALS }
-    };
-};
-
-const clearFilter1 = () => {
-    initFilters1();
-};
-
-const formatCurrency = (value) => {
-    return value.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
-};
-
-const formatDate = (value) => {
-    return value.toLocaleDateString('en-US', {
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric'
-    });
-};
-
-</script>
-
 <template>
-    <div class="grid">
-        <div class="col-12">
-            <div class="card">
-               
-       
-                <h5>Filter Menu</h5>
-                <DataTable
-                    :value="customer1"
-                    :paginator="true"
-                    :rows="10"
-                    dataKey="id"
-                    :rowHover="true"
-                    v-model:filters="filters1"
-                    filterDisplay="menu"
-                    :loading="loading1"
-                    :filters="filters1"
-                    :globalFilterFields="['name', 'country', 'representative', 'balance', 'status']"
-                    showGridlines
-                >
-                    <template #header>
-                        <div class="flex justify-content-between flex-column sm:flex-row">
-                            <Button type="button" icon="pi pi-filter-slash" label="Clear" outlined @click="clearFilter1()" />
-                            <IconField iconPosition="left">
-                                <InputIcon class="pi pi-search" />
-                                <InputText v-model="filters1['global'].value" placeholder="Keyword Search" style="width: 100%" />
-                            </IconField>
-                        </div>
-                    </template>
-                    <template #empty> No customers found. </template>
-                    <template #loading> Loading customers data. Please wait. </template>
-                    <Column field="name" header="Name" style="min-width: 9rem">
-                        <template #body="{ data }">
-                            {{ data.name }}
-                        </template>
-                        <template #filter="{ filterModel }">
-                            <InputText type="text" v-model="filterModel.value" class="p-column-filter" placeholder="Search by name" />
-                        </template>
-                    </Column>
-                    <Column header="tsfn" filterField="country" style="min-width: 12rem">
-                        <template #body="{ data }">
-                            <div class="flex align-items-center gap-2">
-                              <span>{{ data.country }}</span>
-                            </div>
-                        </template>
-                        <template #filter="{ filterModel }">
-                            <InputText type="text" v-model="filterModel.value" class="p-column-filter" placeholder="Search by country" />
-                        </template>
-                        <template #filterclear="{ filterCallback }">
-                            <Button type="button" icon="pi pi-times" @click="filterCallback()" severity="secondary"></Button>
-                        </template>
-                        <template #filterapply="{ filterCallback }">
-                            <Button type="button" icon="pi pi-check" @click="filterCallback()" severity="success"></Button>
-                        </template>
-                    </Column>
-                    <Column header="start date" filterField="representative" :showFilterMatchModes="false" :filterMenuStyle="{ width: '14rem' }" style="min-width: 10rem">
-                        <template #body="{ data }">
-                            <div class="flex align-items-center gap-2">
-                               <span>{{ data.representative }}</span>
-                            </div>
-                        </template>
-                        <template #filter="{ filterModel }">
-                            <div class="mb-3 text-bold">Agent Picker</div>
-                            <MultiSelect v-model="filterModel.value" :options="representatives" optionLabel="name" placeholder="Any" class="p-column-filter">
-                                <template #option="slotProps">
-                                    <div class="p-multiselect-representative-option">
-                                        <img :alt="slotProps.option.name" :src="'/demo/images/avatar/' + slotProps.option.image" width="32" style="vertical-align: middle" />
-                                        <span style="margin-left: 0.5em; vertical-align: middle" class="image-text">{{ slotProps.option.name }}</span>
-                                    </div>
-                                </template>
-                            </MultiSelect>
-                        </template>
-                    </Column>
-                    <Column header="due date" filterField="date" dataType="date" style="min-width: 10rem">
-                        <template #body="{ data }">
-                            {{ formatDate(data.date) }}
-                        </template>
-                        <template #filter="{ filterModel }">
-                            <Calendar v-model="filterModel.value" dateFormat="mm/dd/yy" placeholder="mm/dd/yyyy" />
-                        </template>
-                    </Column>
-                    <Column header="type" filterField="balance" dataType="numeric" style="min-width: 10rem">
-                        
-                        
-                        <template #filter="{ filterModel }">
-                            <InputNumber v-model="filterModel.value" mode="currency" currency="USD" locale="en-US" />
-                        </template>
-                    </Column>
-                    <Column  header="maintainx" :filterMenuStyle="{ width: '14rem' }" style="min-width: 12rem">
-                        <template #body="data">
-                            <Button  @click="showWarn('check sd manual')" label="AMM"  severity="danger"  raised class="mb-2 mr-2" /> 
+  
+
+<h6>Today :  {{ dateholder }}</h6>
+    <parent :hellow=data />
+ 
+
+
+</template>
+<script>
+import parent from"./parent.vue"
+import json from "./customers-large.json"
+import { collection,getDocs,doc,getDoc,addDoc,updateDoc, query, where, onSnapshot,setDoc} from "firebase/firestore";
+ import db from './firebase.js'
+export default {
+created(){
+  this.click()
+ this.currentDate()
+},
+  
+
+  methods:{
+    currentDate(){
+
+      const today = new Date();
+//this.dateholder=''+today.getDay()+'/'+today.getMonth()+'/' +today.getFullYear()
+// Getting full month name (e.g. "September")
+this.dateholder = today.toLocaleString('default', { month: 'long' })+'/'+today.getUTCDate()+'/'+today.getFullYear()
+
+
+if ("June/8/2024" > this.dateholder) {
+  console.log("Date 1 is greater than Date 2");
+} else if ("June/1/2024 " < this.dateholder) {
+  console.log("Date 1 is less than Date 2");
+} else {
+  console.log("Both Dates are same");
+}
+    },
+    async click(){
+        const docRef = doc(db, "data", "maintainx");
+    const docSnap = await getDoc(docRef);
+    
+    if (docSnap.exists()) {
+      this.test=docSnap.data()
+     console.log("test is "+this.test)
+    
+      this.manupulatedata()
       
-                        </template>
-                        <template #filter="{ filterModel }">
-                            <Dropdown v-model="filterModel.value" :options="statuses" placeholder="Any" class="p-column-filter" :showClear="true">
-                                <template #value="slotProps">
-                                    <Tag :severity="getSeverity(slotProps.value)" v-if="slotProps.value">{{ slotProps.value }} </Tag>
-                                    <span v-else>{{ slotProps.placeholder }}</span>
-                                </template>
-                                <template #option="slotProps">
-                                    <Tag :severity="getSeverity(slotProps.option)">{{ slotProps.option.toUpperCase() }}</Tag>
-                                </template>
-                            </Dropdown>
-                        </template>
-                    </Column>
-                    
-                
-                </DataTable>
-            </div>
-        </div>
+    } else {
+      // docSnap.data() will be undefined in this case
+      console.log("No such document!");
+    }
+
+    },
+
+
+
 
         
+    manupulatedata(){
+        console.log("called")
+        
+        var size = Object.keys(this.test).length;
+        console.log("the size is "+size)
+        
+      this.holderarray(size)
+    console.log("final array data "+this.finalholderarray)
+    
+    },
 
-      
-    </div>
-</template>
 
-<style scoped lang="scss">
-:deep(.p-datatable-frozen-tbody) {
-    font-weight: bold;
+    holderarray( size){
+       
+       console.log("the size is si si "+size)
+  
+   for (var i = 1; i <= size; i++) {
+  
+    if(this.test[i][0]){
+      this.finalholderarray.push({name:this.test[i][0],country:this.test[i][1],date:this.test[i][2],status:this.test[i][3],representative:this.test[i][4],balance:this.test[i][5]})
+      console.log("the value of test"+this.test[i][0])
+    }
+ 
 }
 
-:deep(.p-datatable-scrollable .p-frozen-column) {
-    font-weight: bold;
+this.load=true
+console.log("final holder array"+this.finalholderarray)
+Object.assign(this.data,this.finalholderarray.reverse())
+   },
+
+
+  },
+    data(){
+      return{
+        dateholder2:"",
+        dateholder:"",
+        load:false,
+        data:[{}],
+        data2:json.value,
+        testdata:[{ "name":"et-aro",
+          "country":"tsfn800fcas",
+          
+          "date":"2018-09-13",
+          "status":"2024-09-13",
+         
+          
+          "representative":"sldkf",
+          "balance":"dkjf"}],
+        test:[],
+        finalholderarray:[]
+      }
+    },
+ components:{
+
+    'parent':parent
+ }
+
+
 }
-</style>
+</script>

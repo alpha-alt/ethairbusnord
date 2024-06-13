@@ -36,10 +36,11 @@
                         </div>
                     </div>
                 </div>
-                <p  class="bg-primary border-round p-3">your chosen aircraft <a href="https://github.com/primefaces/sakai-nuxt" class="font-bold bg-primary hover:underline"> </a> {{listboxValue.name}} </p>
+                <p  class="bg-primary border-round p-3">your chosen aircraft <a href="https://github.com/primefaces/sakai-nuxt" class="font-bold bg-primary hover:underline"> </a> {{listboxValue.name}}  
+                which is a family of {{ listboxValue.code }}</p>
         
                 <h5>Boeing aircraft </h5>
-                <Listbox @click="calllist()" v-model="listboxValue" :options="listboxValues" optionLabel="name" :filter="true" />
+                <Listbox @click="calllist()" v-model="listboxValue" :options="listboxValues" optionLabel="name" :filter="true" listStyle="max-height:250px" />
 
                 <Button @click="adddata()" label="Update" class="mr-2 mb-2"></Button>
 
@@ -107,11 +108,22 @@ signOut(auth).then(() => {
 calllist(){
 console.log("list is clicked")
 
-if(this.listboxValue.name=='ET-ANQ'){
+if(this.listboxValue.code=='AIRBUS'){
 
-    this.radioValue='boeing200'
+    this.radioValue='airbus'
 }
+if(this.listboxValue.code=='BOEING200'){
 
+this.radioValue='boeing200'
+}
+if(this.listboxValue.code=='BOEING300'){
+
+this.radioValue='boeing300'
+}
+if(this.listboxValue.code=='BOEINGF'){
+
+this.radioValue='boeingf'
+}
 },
     
 
@@ -146,11 +158,47 @@ data(){
     return{
         email:"",
         listboxValue:[{name:'',code:''}],
-           listboxValues:[   { name: 'ET-ANN', code: 'NY' },
-    { name: 'ET-ANO', code: 'RM' },
-    { name: 'ET-ANP', code: 'LDN' },
-    { name: 'ET-ANQ', code: 'IST' },
-    { name: 'ET-ANR', code: 'PRS' }],
+           listboxValues:[   { name: 'ET-ATQ', code: 'AIRBUS' },
+    { name: 'ET-ATR', code: 'AIRBUS' },
+    { name: 'ET-ATY', code: 'AIRBUS' },
+    { name: 'ET-AUA', code: 'AIRBUS' },
+    { name: 'ET-AUB', code: 'AIRBUS' },
+    { name: 'ET-AUC', code: 'AIRBUS' },
+    { name: 'ET-AVB', code: 'AIRBUS' },
+    { name: 'ET-AVC', code: 'AIRBUS' },
+    { name: 'ET-AVD', code: 'AIRBUS' },
+    { name: 'ET-AWM', code: 'AIRBUS' },
+    { name: 'ET-AWN', code: 'AIRBUS' },
+    { name: 'ET-AWO', code: 'AIRBUS' },
+    { name: 'ET-AWP', code: 'AIRBUS' },
+    { name: 'ET-AYA', code: 'AIRBUS' },
+    { name: 'ET-AYB', code: 'AIRBUS' },
+    { name: 'ET-AYM', code: 'AIRBUS' },
+    { name: 'ET-AYN', code: 'AIRBUS' },
+    { name: 'ET-AZI', code: 'AIRBUS' },
+    { name: 'ET-AZN', code: 'AIRBUS' },
+    { name: 'ET-ANN', code: 'BOEING200' },
+    { name: 'ET-ANO', code: 'BOEING200' },
+    { name: 'ET-ANP', code: 'BOEING200' },
+    { name: 'ET-ANQ', code: 'BOEING200' },
+    { name: 'ET-ANR', code: 'BOEING200' },
+    { name: 'ET-AQL', code: 'BOEING200' },
+    { name: 'ET-APX', code: 'BOEING300' },
+    { name: 'ET-APY', code: 'BOEING300' },
+    { name: 'ET-ASK', code: 'BOEING300' },
+    { name: 'ET-ASL', code: 'BOEING300' },
+    { name: 'ET-APS', code: 'BOEINGF' },
+    { name: 'ET-APU', code: 'BOEINGF' },
+    { name: 'ET-ARI', code: 'BOEINGF' },
+    { name: 'ET-ARJ', code: 'BOEINGF' },
+    { name: 'ET-ARK', code: 'BOEINGF' },
+    { name: 'ET-AVN', code: 'BOEINGF' },
+    { name: 'ET-AVQ', code: 'BOEINGF' },
+    { name: 'ET-AVT', code: 'BOEINGF' },
+    { name: 'ET-AWE', code: 'BOEINGF' },
+    { name: 'ET-BAA', code: 'BOEINGF' },
+   
+    ],
         radioValue:"airbus",
         success:"",
         error:"error",

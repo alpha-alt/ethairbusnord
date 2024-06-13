@@ -14,7 +14,8 @@
                         
                         </div>
                         
-                       
+                        <Paginator v-model:first="first" @click="firstsecond()" :rows="10" :totalRecords="400" ></Paginator>
+           
                          
                         <div  v-for="blog in filteredBlogs"  class="filteredblogs">
                <div v-if="(blog.specificid <= second && blog.specificid > first )||search!=''">
@@ -35,14 +36,9 @@
                        
                     </div>
                    
+    
                     
-
-   <Button v-if="blog.amm == 'null'" @click="showWarn('check sd manual')" label="AMM"  severity="danger"  raised class="mb-2 mr-2" /> 
-                    
-                    
-              
-                    
-  <a v-else :href= blog.amm target="_blank"> <Button label="AMM"  severity="danger"  raised class="mb-2 mr-2" /> </a>
+  <a v-if="blog.amm != ' '" :href= blog.amm target="_blank"> <Button label="AMM"  severity="danger"  raised class="mb-2 mr-2" /> </a>
                     
                     
                  
@@ -50,17 +46,15 @@
 
                   
                     
-                    <Button v-if="blog.sd == 'null'" label="SD" @click="showWarn('check amm manual')" severity="info"  raised class="mb-2 mr-2" />
-                    
-                    <a v-else :href= blog.sd target="_blank"><Button label="SD"  severity="info"  raised class="mb-2 mr-2" /> </a>
+                 
+                    <a v-if="blog.sd != ' '" :href= blog.sd target="_blank"><Button label="SD"  severity="info"  raised class="mb-2 mr-2" /> </a>
                     
                     
                     <RouterLink :to="`/pages/pldetail/${blog.specificid}`" target="_blank">
                         <Button label="MORE"   raised class="mb-2 mr-2 buttoncolor" />
     
                     </RouterLink>
-                    <Button v-if="blog.tobesigned == 'null'" icon="pi  pi-copy" @click="showError(e)" label="copy" raised class="mb-2 mr-2" />
-                    <Button v-else icon="pi  pi-copy" @click="signpl(blog.tobesigned)" label="copy" raised class="mb-2 mr-2" />
+                    <Button v-if="blog.tobesigned != ' '" icon="pi  pi-copy" @click="signpl(blog.tobesigned)" label="copy" raised class="mb-2 mr-2" />
                    
                   
                 <br/>
@@ -68,6 +62,7 @@
                 </div>
                </div>
             </div>
+            <div ref="bottomEl"></div>
             <Paginator v-model:first="first" @click="firstsecond()" :rows="10" :totalRecords="400" ></Paginator>
  
                         </div>
@@ -92,6 +87,7 @@
     
     computed:{
      firstsecond:function(){
+      //  this.scrolltoend()
         
         if(this.first==0){
             this.second=10
@@ -391,6 +387,9 @@
     
     },
     methods :{ 
+        scrolltoend(){
+            this.$refs.bottomEl?.scrollIntoView({ behavior: 'smooth' });
+        },
         
         showSuccess(a){
 

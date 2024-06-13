@@ -43,6 +43,13 @@
                             <label for="option3">detailpl</label>
                         </div>
                     </div>
+                    <div class="col-12 md:col-4">
+                        <div class="field-radiobutton mb-0">
+                            <RadioButton id="option3" name="option" value="schedule" v-model="radioValue" />
+                            <label for="option3">schedule add</label>
+                        </div>
+                    </div>
+                  
                 </div>
 
 
@@ -50,7 +57,7 @@
 
 
 <Button @click="clearauth()" label="clear auth"></Button>
-<h1>you are update aircraft of {{ aircraftstatus }}</h1>
+<h1>you are updating  {{ aircraftstatus }}</h1>
    
     <div v-if="radioValue=='imageupload'">
     <ProgressBar  :value="value"></ProgressBar>
@@ -219,31 +226,304 @@
                 <p> {{ this.holderstatus }}</p>
                     <Toast/>
                 </div>
+
+                <div v-if="radioValue=='schedule'">
+                  <h1>total schedule {{ lastschedule }}</h1>
+                <h1>add schedule</h1>
+                <Textarea v-model="name"  placeholder="name" :autoResize="true" rows="5" cols="30"  />
+                <Textarea v-model="tsfn"  placeholder="tsfn" :autoResize="true" rows="5" cols="30" />
+                 <Textarea v-model="model"  placeholder="model" :autoResize="true" rows="5" cols="30" />
+                <br/>
+                
+                <Textarea v-model="arrives"  placeholder="arrives" :autoResize="true" rows="5" cols="30" />
+                 <Textarea v-model="departure"  placeholder="departure" :autoResize="true" rows="5" cols="30" />
+                 <Textarea v-model="maintainx"  placeholder="maintainx" :autoResize="true" rows="5" cols="30" />
+                 <Textarea v-model="scheduleid"  placeholder="scheduleid" :autoResize="true" rows="5" cols="30" />
+               
+                <Button @click="updateschedule()" label="update schedule" raised class="mb-2 mr-2" />
+                <Button @click="loadtsfn()" label="loadtsfn" raised class="mb-2 mr-2" />
+               {{ tsfn }} {{ tsfndata }}
+                <Button @click="getschedule()" label="fetch schedule" raised class="mb-2 mr-2" />
+                <Button @click="clear()" label="clear" raised class="mb-2 mr-2" />
+                <Button @click="deleteschedule()" label="delete schedule with this id" raised class="mb-2 mr-2" />
+                <transition-group name="p-message" tag="div">
+                    <Message v-for="msg of message" :severity="msg.severity" :key="msg.content">{{ msg.content }}</Message>
+                </transition-group>
+                <p> {{ this.holderstatus }}</p>
+                   
+                </div>
             </div>
     </template>
     
     <script>
     
     import db from './firebase.js'
-    import { collection,getDocs,doc,getDoc,addDoc,updateDoc, query, where, onSnapshot,setDoc} from "firebase/firestore";
+    import { collection,getDocs,doc,getDoc,addDoc,updateDoc, query, where, onSnapshot,setDoc,deleteField} from "firebase/firestore";
 import { getStorage, ref, uploadBytesResumable, getDownloadURL } from "firebase/storage";
 import { getAuth, isSignInWithEmailLink,onAuthStateChanged, signInWithEmailLink,signInWithEmailAndPassword } from "firebase/auth";
 import { useToast } from 'primevue/usetoast';
 
-  
-    
+
     export default {
     
    async created (){
    this.checkAuthentication()
    
-
+   this.fetchschedule()
     },
     
    
     methods :{
+      showtoast(){
+        console.log('show toast clicked')
+        this.toast.add({ severity: 'success', summary: 'Succefull', detail: '', life: 3000 });
+
+      },
+      showerrortoast(a){
+        console.log('show toast clicked')
+        this.toast.add({ severity: 'error', summary: a, detail: '', life: 3000 });
+
+      },
+      async loadtsfn(){
+
+        this.holderstatus=''
+        try {
+
+const docRef = doc(db, "data","auth");
+const docSnap = await getDoc(docRef);
+
+if (docSnap.exists()) {
+//this.lastpldata=parseInt(docSnap.data().lastpldata)
+    this.tsfndata=docSnap.data()[this.tsfn];
+
+    
+
+
+  
+    this.holderstatus="fetched pl data"
+  //  this.addMessage('success')
+  
+} else {
+// docSnap.data() will be undefined in this case
+console.log("No such amm document!");
+this.showerrortoast("no such document")
+this.holderstatus="no such data"
+}
+
+      }catch(error){
+this.showerrortoast(error)
+        this.holderstatus=error  
+      }
+    },
+      
+      async getschedule(){
+this.holderstatus=''
+        try {
+
+const docRef = doc(db, "data","maintainx");
+const docSnap = await getDoc(docRef);
+   this.lastschedule=docSnap.data().length
+if (docSnap.exists() && parseInt(this.scheduleid)) {
+//this.lastpldata=parseInt(docSnap.data().lastpldata)
+    this.name=docSnap.data()[parseInt(this.scheduleid)][0];
+    this.tsfn=docSnap.data()[parseInt(this.scheduleid)][1];
+    this.model=docSnap.data()[parseInt(this.scheduleid)][2];
+    this.arrives=docSnap.data()[parseInt(this.scheduleid)][3];
+    this.departure=docSnap.data()[parseInt(this.scheduleid)][4];
+    this.maintainx=docSnap.data()[parseInt(this.scheduleid)][5];
+    
+
+
+  
+    this.holderstatus="fetched pl data"
+    this.showtoast()
+   // this.addMessage('success')
+} else {
+// docSnap.data() will be undefined in this case
+this.showerrortoast("no such document")
+console.log("No such amm document!");
+this.holderstatus="no such data"
+}
+
+
+
+} catch (error) {
+this.showerrortoast(error)
+   // this.addMessage(error)
+this.holderstatus="error in the second"
+}
+
+
+      },
+
+    async  fetchschedule(){
+
+      try{
+        const washingtonRef = doc(db, "data", "auth");
+        const docSnap = await getDoc(washingtonRef);
+
+if (docSnap.exists()) {
+  this.lastschedule=docSnap.data().lastschedule
+  
+} else {
+  // docSnap.data() will be undefined in this case
+  console.log("No such document!");
+}
+  this.showtoast()
+    }catch(e){
+      this.showerrortoast(e)
+       this.holderstatus=e
+    }
+
+      }  ,
+
+      async updateschedule(){
+        this.holderstatus="";
+    try{
+
+        const washingtonRef = doc(db, "data", "maintainx");
         
+    
+        // Set the "capital" field of the city 'DC'
+        await updateDoc(washingtonRef, {
+           [this.scheduleid]:[this.name,this.tsfn,this.arrives,this.departure,this.model,this.maintainx]
+        });
+ this.addtsfn()
+      this.updatelastschedule()
+  // this.addMessage('success')
+   console.log("success fully updated")
+    }catch(e){
+       // this.addMessage('error')
+       this.showerrortoast(e)
+        this.holderstatus=e
+
+    }
+      
+
+
+      },
+
+      async addtsfn(){
+
+        this.holderstatus="";
+    try{
+
+        const washingtonRef = doc(db, "data", "auth");
         
+    
+        // Set the "capital" field of the city 'DC'
+        await updateDoc(washingtonRef, {
+           [this.tsfn]:this.scheduleid
+        });
+
+      // this.updatelastschedule()
+         this.showtoast()
+    }catch(e){
+       // this.addMessage('error')
+       this.showerrortoast(e)
+        this.holderstatus=e
+
+    }
+      
+
+
+      },
+
+      async deleteschedule(){
+
+        try{
+
+          const cityRef = doc(db, 'data', 'maintainx');
+
+// Remove the 'capital' field from the document
+await updateDoc(cityRef, {
+  [this.scheduleid]:["","","","","",""]
+      
+});
+this.showtoast()
+//this.updatelastdelatedschedule()
+        }catch(error){
+          this.showerrortoast(error)
+          //this.addMessage('error')
+          this.holderstatus=this.error
+        }
+        
+      
+      },
+
+      async deletetasklink(){
+
+        try{
+
+const cityRef = doc(db, 'data', 'auth');
+
+// Remove the 'capital' field from the document
+await updateDoc(cityRef, {
+[this.tsfn]:deleteField()
+
+});
+//this.updatelastdelatedschedule()
+}catch(error){
+
+this.addMessage('error')
+this.holderstatus=this.error
+}
+
+
+      },
+
+      async updatelastdelatedschedule(){
+        try{
+
+const washingtonRef = doc(db, "data", "auth");
+
+
+
+await updateDoc(washingtonRef,{
+lastschedule:this.lastschedule-1
+})
+this.lastschedule=this.scheduleid-1
+
+
+this.holderstatus=this.success
+this.addMessage('success')
+}catch(e){
+this.addMessage('error')
+this.holderstatus=this.error
+
+}
+
+      },
+
+      async updatelastschedule(){
+
+    try{
+
+        const washingtonRef = doc(db, "data", "auth");
+        
+    
+        if(parseInt(this.scheduleid)<=parseInt(this.lastschedule)){
+
+}else{
+  await updateDoc(washingtonRef,{
+    lastschedule:this.scheduleid,
+   
+  })
+this.lastschedule=this.scheduleid
+}
+       
+    this.holderstatus=this.success
+    this.addMessage('success')
+    }catch(e){
+        this.addMessage('error')
+        this.holderstatus=this.error
+
+    }
+      
+
+
+      },
+
         checkAuthentication(){
             const auth = getAuth();
             const user = auth.currentUser;
@@ -630,6 +910,7 @@ if (docSnap.exists()) {
     },
     
         clear(){
+
             this.pltobesigned="";
             this.warningpl1="";
             this.warningpl2="";
@@ -955,7 +1236,16 @@ this.holderstatus="error in the second"
     data(){
     
         return{
+          toast : useToast(),
+            tsfndata:"",
             toast:useToast(),
+            name:"",
+            tsfn:"",
+            model:"",
+            arrives:"",
+            departure:"",
+            maintainx:"",
+            scheduleid:"",
             lastmanualdata:0,
             radioValue:"addmanual",
             imagecontrol:"",
