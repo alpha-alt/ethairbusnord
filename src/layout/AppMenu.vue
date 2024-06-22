@@ -85,6 +85,18 @@ const model = ref([
                 label: 'schedule',
                 icon:'pi pi-fw pi-exclamation-circle',
                 to: '/pages/schedule'
+            },{
+                label: 'System ( advanced )',
+                icon:'pi pi-fw pi-exclamation-circle',
+                to: '/pages/system'
+            },{
+                label: 'Fault ( advanced )',
+                icon:'pi pi-fw pi-exclamation-circle',
+                to: '/pages/fault'
+            },{
+                label: 'equipments ( guide )',
+                icon:'pi pi-fw pi-exclamation-circle',
+                to: '/pages/equipments'
             }
             
         ]

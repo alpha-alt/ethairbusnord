@@ -5,10 +5,11 @@ import { CustomerService } from '@/service/CustomerService';
 import { ProductService } from '@/service/ProductService';
 import { useToast } from 'primevue/usetoast';
 const toast = useToast();
-const props=defineProps({hellow:String})
+const props=defineProps({hellow:Object})
 const customer1 = ref(null);
 const customer2 = ref(null);
 const customer3 = ref(null);
+const datefinalholder=ref(null)
 const filters1 = ref(null);
 const loading1 = ref(null);
 const loading2 = ref(null);
@@ -64,11 +65,14 @@ const getSeverity = (status) => {
 };
 
 onBeforeMount(() => {
-
-    customer1.value = props.hellow;
+customer1.value=props.hellow
+    
         loading1.value = false;
-        customer1.value.forEach((customer) => (customer.date = new Date(customer.date)));
-   console.log("custmoer 1 has a value of "+ customer1.value)
+     //   customer1.value.forEach((customer) => (customer.date = new Date(customer.date)));
+     //   customer1.value.forEach((customer) => (console.log(customer.value)));
+     //
+    // object.assign(customer1.value,props.hellow)
+   console.log("size of customer 1 "+Object.keys(customer1).length)
     customerService.getCustomersLarge().then((data) => (customer2.value = data));
     customerService.getCustomersMedium().then((data) => (customer3.value = data));
     loading2.value = false;
@@ -82,10 +86,11 @@ const initFilters1 = () => {
         name: { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.STARTS_WITH }] },
         'country': { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.STARTS_WITH }] },
         representative: { value: null, matchMode: FilterMatchMode.IN },
-        date: { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.DATE_IS }] },
+        //date: { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.DATE_IS }] },
         balance: { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.EQUALS }] },
         status: { operator: FilterOperator.OR, constraints: [{ value: null, matchMode: FilterMatchMode.EQUALS }] },
-    
+        date: { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.STARTS_WITH }] },
+       
     };
 };
 
@@ -107,24 +112,7 @@ function signpl(a){
 navigator.clipboard.writeText(a.toUpperCase())
 this.showSuccess(a)
         }
-const formatDate = (value) => {
-    console.log("it ha a vlue of "+value)
-    const datetime = new Date(value);
-    const datetime2=datetime.toLocaleDateString('en-US', {
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric'
-    });
-console.log("it has a value of "+datetime.toLocaleDateString('en-US', {
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric'
-    }));
-    console.log("date final has been converted")
-    console.log("date time value"+ datetime2)
-    return datetime2
-    
-};
+
 const calculateCustomerTotal = (name) => {
     let total = 0;
     if (customer3.value) {
@@ -155,7 +143,7 @@ const calculateCustomerTotal = (name) => {
                     filterDisplay="menu"
                     :loading="loading1"
                     :filters="filters1"
-                    :globalFilterFields="['name', 'country', 'representative', 'balance', 'status']"
+                    :globalFilterFields="['name', 'country', 'representative', 'balance', 'status','arrives','date']"
                     showGridlines
                 >
                     <template #header>
@@ -201,13 +189,12 @@ const calculateCustomerTotal = (name) => {
                         </template>
                       
                     </Column>
-                    <Column header="Arrives" filterField="date" dataType="date" style="min-width: 10rem">
+                    <Column field="date" header="arrives" style="min-width: 12rem">
                         <template #body="{ data }">
-                           {{ formatDate(data.date) }}
-                  
+                            {{ data.date}}
                         </template>
                         <template #filter="{ filterModel }">
-                            <Calendar v-model="filterModel.value" dateFormat="mm/dd/yy" placeholder="mm/dd/yyyy" />
+                            <InputText type="text" v-model="filterModel.value" class="p-column-filter" placeholder="Search by date" />
                         </template>
                     </Column>
                     <Column field="status" header="departs" :filterMenuStyle="{ width: '14rem' }" style="min-width: 12rem">

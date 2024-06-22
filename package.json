@@ -8,6 +8,7 @@
         "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs --fix --ignore-path .gitignore"
     },
     "dependencies": {
+        "@syncfusion/ej2-barcode-generator": "^26.1.38",
         "chart.js": "3.3.2",
         "firebase": "^10.11.1",
         "primeflex": "^3.3.1",

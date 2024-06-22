@@ -1,10 +1,10 @@
 <template>
   
-
+  <vue-barcode value="Hello, World!"></vue-barcode>
 <h6>Today :  {{ dateholder }}</h6>
     <parent :hellow=data />
  
-
+    
 
 </template>
 <script>

@@ -26,6 +26,21 @@ const router = createRouter({
                     component: () => import('@/views/pages/maincontrol.vue')
                 },
                 {
+                    path: '/pages/system',
+                    name: 'System',
+                    component: () => import('@/views/pages/system.vue')
+                },
+                {
+                    path: '/pages/fault',
+                    name: 'Fault',
+                    component: () => import('@/views/pages/fault.vue')
+                },
+                {
+                    path: '/pages/equipments',
+                    name: 'Equipment',
+                    component: () => import('@/views/pages/equipments.vue')
+                },
+                {
                     path: '/pages/detailmma/:id',
                     name: 'detailmma',
                     component: () => import('@/views/pages/detailmma.vue')
@@ -66,6 +81,7 @@ const router = createRouter({
                     name: 'floatlabel',
                     component: () => import('@/views/uikit/FloatLabel.vue')
                 },
+                
                 {
                     path: '/uikit/invalidstate',
                     name: 'invalidstate',

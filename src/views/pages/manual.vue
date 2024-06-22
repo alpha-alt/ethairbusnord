@@ -221,9 +221,15 @@ methods :{
             const auth = getAuth();
 onAuthStateChanged(auth, (user) => {
   if (user) {
+    this.email=auth.currentUser.email
+   
+    
     // User is signed in, see docs for a list of available properties
     // https://firebase.google.com/docs/reference/js/auth.user
     const uid = user.uid;
+    console.log("usser dat is "+this.email.split('@')[0]
+    )
+    this.emailfinal=this.email.split('@')[0]
     this.isLoggedIn=true
     this.interval=setInterval(this.testInterval,200)
 this.aircrafttype()
@@ -260,12 +266,14 @@ console.log("interval cleared")
         this.value = newValue;
    },
     async aircrafttype(){
+        console.log("aircraft type called")
     try{
-        const washingtonRef = doc(db, "data", "aircraft");
+        const washingtonRef = doc(db, "data","users");
         const docSnap = await getDoc(washingtonRef);
 
 if (docSnap.exists()) {
-  this.aircraftstatus=docSnap.data().status
+    console.log("god the document with data " +docSnap.data()[this.email])
+  this.aircraftstatus=docSnap.data()[this.emailfinal]
   this.click()
 } else {
   // docSnap.data() will be undefined in this case
@@ -328,6 +336,8 @@ fruits_return(){
 data(){
 
     return{
+        email:"",
+        emailfinal:"",
         toast:useToast(),
         isLoggedIn:false,
         display:false,

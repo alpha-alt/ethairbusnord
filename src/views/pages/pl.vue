@@ -54,7 +54,8 @@
                         <Button label="MORE"   raised class="mb-2 mr-2 buttoncolor" />
     
                     </RouterLink>
-                    <Button v-if="blog.tobesigned != ' '" icon="pi  pi-copy" @click="signpl(blog.tobesigned)" label="copy" raised class="mb-2 mr-2" />
+               
+                    <Button v-if="blog.tobesigned != ' ' && blog.tobesigned != 'null' && blog.tobesigned != 'NULL'" icon="pi  pi-copy" @click="signpl(blog.tobesigned)" label="copy" raised class="mb-2 mr-2" />
                    
                   
                 <br/>
@@ -97,7 +98,7 @@
        
      },
     filteredBlogs:function(){
-    
+        this.search = this.search.replace(/[`~!@#$%^&*()_|+\-=?;:'",.<>\{\}\[\]\\\/]/, ' ')
         let finalsearch=[];
         let finalsearcharray=["aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc"];
         finalsearch=this.search.split(" ") 

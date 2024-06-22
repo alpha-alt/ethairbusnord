@@ -49,6 +49,24 @@
                             <label for="option3">schedule add</label>
                         </div>
                     </div>
+                    <div class="col-12 md:col-4">
+                        <div class="field-radiobutton mb-0">
+                            <RadioButton id="option3" name="option" value="addsystem" v-model="radioValue" />
+                            <label for="option3">system add</label>
+                        </div>
+                    </div>
+                    <div class="col-12 md:col-4">
+                        <div class="field-radiobutton mb-0">
+                            <RadioButton id="option3" name="option" value="addfault" v-model="radioValue" />
+                            <label for="option3">fault add </label>
+                        </div>
+                    </div>
+                    <div class="col-12 md:col-4">
+                        <div class="field-radiobutton mb-0">
+                            <RadioButton id="option3" name="option" value="addtool" v-model="radioValue" />
+                            <label for="option3">equipment add</label>
+                        </div>
+                    </div>
                   
                 </div>
 
@@ -169,6 +187,64 @@
                 <br/>
                 <Button @click="fetchpl()" label="fetchpl" raised class="mb-2 mr-2" />
                 <Button @click="updatepl()" label="updatepl" raised class="mb-2 mr-2" />
+                <Button @click="clear()" label="clear" raised class="mb-2 mr-2" />
+               
+                <transition-group name="p-message" tag="div">
+                    <Message v-for="msg of message" :severity="msg.severity" :key="msg.content">{{ msg.content }}</Message>
+                </transition-group>
+
+            </div>
+            <div v-if="radioValue=='addsystem'">
+                <h1>System</h1>
+                <h3>total {{ this.lastsystemdata }}</h3> 
+                <Textarea v-model="pl1"  placeholder="plname" :autoResize="true" rows="5" cols="30" />
+               <Textarea v-model="pl2"  placeholder="pltitle contains search value" :autoResize="true" rows="5" cols="30" />
+                 <Textarea v-model="pl3"  placeholder="short explanation" :autoResize="true" rows="5" cols="30" />
+                
+                <Textarea v-model="pl4"  placeholder="systemsd" :autoResize="true" rows="5" cols="30" />
+                 <Textarea v-model="pl5"  placeholder="systemid" :autoResize="true" rows="5" cols="30" />
+                 <Textarea v-model="pltobesigned"  placeholder="dialog value" :autoResize="true" rows="5" cols="30" />
+                <br/>
+                <Button @click="fetchsystem()" label="fetchpl" raised class="mb-2 mr-2" />
+                <Button @click="updatesystem()" label="updatepl" raised class="mb-2 mr-2" />
+                <Button @click="clear()" label="clear" raised class="mb-2 mr-2" />
+               
+                <transition-group name="p-message" tag="div">
+                    <Message v-for="msg of message" :severity="msg.severity" :key="msg.content">{{ msg.content }}</Message>
+                </transition-group>
+
+            </div> <div v-if="radioValue=='addfault'">
+                <h1>Fault</h1>
+                <h3>total {{ this.lastpldata }}</h3> 
+                <Textarea v-model="pl1"  placeholder="fault name" :autoResize="true" rows="5" cols="30" />
+               <Textarea v-model="pl2"  placeholder="fault title contains search value" :autoResize="true" rows="5" cols="30" />
+                 <Textarea v-model="pl3"  placeholder="fautdescription" :autoResize="true" rows="5" cols="30" />
+                
+                <Textarea v-model="pl4"  placeholder="plsd" :autoResize="true" rows="5" cols="30" />
+                 <Textarea v-model="pl5"  placeholder="plid" :autoResize="true" rows="5" cols="30" />
+                 <Textarea v-model="pltobesigned"  placeholder="fault dialog" :autoResize="true" rows="5" cols="30" />
+                <br/>
+                <Button @click="fetchfault()" label="fetchpl" raised class="mb-2 mr-2" />
+                <Button @click="updatefault()" label="updatepl" raised class="mb-2 mr-2" />
+                <Button @click="clear()" label="clear" raised class="mb-2 mr-2" />
+               
+                <transition-group name="p-message" tag="div">
+                    <Message v-for="msg of message" :severity="msg.severity" :key="msg.content">{{ msg.content }}</Message>
+                </transition-group>
+
+            </div> <div v-if="radioValue=='addtool'">
+                <h1>Equipment</h1>
+                <h3>total {{ this.lastpldata }}</h3> 
+                <Textarea v-model="pl1"  placeholder="toolname" :autoResize="true" rows="5" cols="30" />
+               <Textarea v-model="pl2"  placeholder="tool title contains search value" :autoResize="true" rows="5" cols="30" />
+                 <Textarea v-model="pl3"  placeholder="tool description " :autoResize="true" rows="5" cols="30" />
+                
+                <Textarea v-model="pl4"  placeholder="tool image link" :autoResize="true" rows="5" cols="30" />
+                 <Textarea v-model="pl5"  placeholder="plid" :autoResize="true" rows="5" cols="30" />
+                 <Textarea v-model="pltobesigned"  placeholder="how to use tool" :autoResize="true" rows="5" cols="30" />
+                <br/>
+                <Button @click="fetchequipment()" label="fetchpl" raised class="mb-2 mr-2" />
+                <Button @click="updateequipment()" label="updatepl" raised class="mb-2 mr-2" />
                 <Button @click="clear()" label="clear" raised class="mb-2 mr-2" />
                
                 <transition-group name="p-message" tag="div">
@@ -369,7 +445,7 @@ if (docSnap.exists()) {
   // docSnap.data() will be undefined in this case
   console.log("No such document!");
 }
-  this.showtoast()
+ // this.showtoast()
     }catch(e){
       this.showerrortoast(e)
        this.holderstatus=e
@@ -696,7 +772,42 @@ if (docSnap.exists()) {
        this.holderstatus=e
     }
 },
+async fetchsystem(){
 
+try {
+
+const docRef = doc(db, "data","airbussystem");
+const docSnap = await getDoc(docRef);
+
+if (docSnap.exists() && parseInt(this.pl5)) {
+this.lastsystemdata=parseInt(docSnap.data().lastsystemdata)
+this.pl1=docSnap.data()[parseInt(this.pl5)][0];
+this.pl2=docSnap.data()[parseInt(this.pl5)][1];
+this.pl3=docSnap.data()[parseInt(this.pl5)][2];
+this.pl4=docSnap.data()[parseInt(this.pl5)][3];
+this.pltobesigned=docSnap.data()[parseInt(this.pl5)][5];
+
+console.log("pld data is "+docSnap.data()[parseInt(this.pl5)][5])
+
+console.log("this tobesigned holds"+this.tobesigned)    
+this.holderstatus="fetched system data"
+this.addMessage('success')
+} else {
+// docSnap.data() will be undefined in this case
+console.log("No such amm document!");
+this.holderstatus="no such data"
+}
+
+
+
+} catch (error) {
+
+this.addMessage(error)
+this.holderstatus="error in the second"
+}
+
+
+},
 async fetchpl(){
 
     try {
@@ -728,6 +839,78 @@ this.holderstatus="no such data"
 } catch (error) {
 
     this.addMessage('error')
+this.holderstatus="error in the second"
+}
+
+
+},
+async fetchequipment(){
+
+try {
+
+const docRef = doc(db, "data","airbustools");
+const docSnap = await getDoc(docRef);
+
+if (docSnap.exists() && parseInt(this.pl5)) {
+this.lastpldata=parseInt(docSnap.data().lastequipmentdata)
+this.pl1=docSnap.data()[parseInt(this.pl5)][0];
+this.pl2=docSnap.data()[parseInt(this.pl5)][1];
+this.pl3=docSnap.data()[parseInt(this.pl5)][2];
+this.pl4=docSnap.data()[parseInt(this.pl5)][3];
+this.pltobesigned=docSnap.data()[parseInt(this.pl5)][5];
+
+console.log("pld data is "+docSnap.data()[parseInt(this.pl5)][5])
+
+console.log("this tobesigned holds"+this.tobesigned)    
+this.holderstatus="fetched pl data"
+this.addMessage('success')
+} else {
+// docSnap.data() will be undefined in this case
+console.log("No such amm document!");
+this.holderstatus="no such data"
+}
+
+
+
+} catch (error) {
+
+this.addMessage('error')
+this.holderstatus="error in the second"
+}
+
+
+},
+async fetchfault(){
+
+try {
+
+const docRef = doc(db, "data","airbusfault");
+const docSnap = await getDoc(docRef);
+
+if (docSnap.exists() && parseInt(this.pl5)) {
+this.lastpldata=parseInt(docSnap.data().lastfaultdata)
+this.pl1=docSnap.data()[parseInt(this.pl5)][0];
+this.pl2=docSnap.data()[parseInt(this.pl5)][1];
+this.pl3=docSnap.data()[parseInt(this.pl5)][2];
+this.pl4=docSnap.data()[parseInt(this.pl5)][3];
+this.pltobesigned=docSnap.data()[parseInt(this.pl5)][5];
+
+console.log("pld data is "+docSnap.data()[parseInt(this.pl5)][5])
+
+console.log("this tobesigned holds"+this.tobesigned)    
+this.holderstatus="fetched pl data"
+this.addMessage('success')
+} else {
+// docSnap.data() will be undefined in this case
+console.log("No such amm document!");
+this.holderstatus="no such data"
+}
+
+
+
+} catch (error) {
+
+this.addMessage(error)
 this.holderstatus="error in the second"
 }
 
@@ -888,6 +1071,116 @@ async updatepl(){
 
 
                },
+               async updateequipment(){
+
+this.holderstatus="";
+try{
+
+    const washingtonRef = doc(db, "data", "airbustools");
+    
+
+    // Set the "capital" field of the city 'DC'
+    await updateDoc(washingtonRef, {
+       [this.pl5]:[this.pl1,this.pl2,this.pl3,this.pl4,this.pl5,this.pltobesigned]
+    });
+
+    if(parseInt(this.pl5)<=parseInt(this.lastpldata)){
+
+    }else{
+        await updateDoc(washingtonRef, {
+       lastequipmentdata:this.pl5
+    });
+    this.lastpldata=this.pl5
+    }
+   
+this.holderstatus=this.success
+this.addMessage('success')
+}catch(e){
+    this.addMessage('error')
+    this.holderstatus=this.error
+
+}
+  
+
+
+
+
+
+           },
+               async updatefault(){
+
+this.holderstatus="";
+try{
+
+    const washingtonRef = doc(db, "data", "airbusfault");
+    
+
+    // Set the "capital" field of the city 'DC'
+    await updateDoc(washingtonRef, {
+       [this.pl5]:[this.pl1,this.pl2,this.pl3,this.pl4,this.pl5,this.pltobesigned]
+    });
+
+    if(parseInt(this.pl5)<=parseInt(this.lastpldata)){
+
+    }else{
+        await updateDoc(washingtonRef, {
+       lastfaultdata:this.pl5
+    });
+    this.lastpldata=this.pl5
+    }
+   
+this.holderstatus=this.success
+this.addMessage('success')
+}catch(e){
+    this.addMessage('error')
+    this.holderstatus=this.error
+
+}
+  
+
+
+
+
+
+           },
+
+               async updatesystem(){
+
+this.holderstatus="";
+try{
+
+    const washingtonRef = doc(db, "data", "airbussystem");
+    
+
+    // Set the "capital" field of the city 'DC'
+    await updateDoc(washingtonRef, {
+       [this.pl5]:[this.pl1,this.pl2,this.pl3,this.pl4,this.pl5,this.pltobesigned]
+    });
+
+    if(parseInt(this.pl5)<=parseInt(this.lastsystemdata)){
+
+    }else{
+        await updateDoc(washingtonRef, {
+       lastsystemdata:this.pl5
+    });
+    this.lastsystemdata=this.pl5
+    }
+   
+this.holderstatus=this.success
+this.addMessage('success')
+}catch(e){
+    this.addMessage('error')
+    this.holderstatus=this.error
+
+}
+  
+
+
+
+
+
+           },
+
 
 
    async fetchdata(){
@@ -910,7 +1203,12 @@ if (docSnap.exists()) {
     },
     
         clear(){
-
+            this.name="",
+            this.scheduleid="",
+            this.arrives="",
+            this.maintainx="",
+            this.departure="",
+            this.model="",
             this.pltobesigned="";
             this.warningpl1="";
             this.warningpl2="";
@@ -1287,6 +1585,7 @@ this.holderstatus="error in the second"
             pl4:"",
             pl5:"",
             lastpldata:0,
+            lastsystemdata:0,
             lastdatatemp:0,
             aircraftstatus:"",
             success:"success",

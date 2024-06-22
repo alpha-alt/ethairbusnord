@@ -2,7 +2,7 @@
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
 import { useLayout } from '@/layout/composables/layout';
 import { useRouter } from 'vue-router';
-    
+import { getAuth,onAuthStateChanged, signOut } from "firebase/auth";
 import db from './firebase.js'
 import { collection,getDocs,doc,getDoc,addDoc,updateDoc, query, where, onSnapshot,setDoc} from "firebase/firestore";
 
@@ -15,17 +15,41 @@ const display = ref(false);
 const calendarValue = ref(null);
 const router = useRouter();
 const headvalue=ref("");
+const email=ref("");
+const emailfinal=ref("");
+async function auth(){
+    const auth = getAuth();
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    email.value=auth.currentUser.email
+    // User is signed in, see docs for a list of available properties
+    // https://firebase.google.com/docs/reference/js/auth.user
+    const uid = user.uid;
+    console.log("usser dat is "+email.value)
+    emailfinal.value=email.value.split('@')[0]
+     love()
+    // ...
+  } else {
+    headvalue.value="guest"
+    // User is signed out
+    // ...
+ 
+  }
+});
+
+}
 async function love(){
 
     const displayConfirmation = ref(false);
     try{
-    const washingtonRef = doc(db, "data", "aircraft");
+    const washingtonRef = doc(db, "data", "users");
     const docSnap = await getDoc(washingtonRef);
 
 if (docSnap.exists()) {
-headvalue.value=docSnap.data().status
+headvalue.value=docSnap.data()[emailfinal.value]
 } else {
 // docSnap.data() will be undefined in this case
+headvalue.value="guest"
 console.log("No such document!");
 }
 
@@ -36,9 +60,9 @@ console.log("No such document!");
 
 }
 onMounted(() => {
-    love();
+   
     bindOutsideClickListener();
-    
+    auth();
 });
 
 

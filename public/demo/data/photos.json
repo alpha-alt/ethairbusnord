@@ -89,6 +89,12 @@
             "thumbnailImageSrc": "/demo/images/galleria/galleria15s.jpg",
             "alt": "Description for Image 15",
             "title": "Title 15"
+        },
+        {
+            "itemImageSrc": "/demo/images/galleria/galleria15.jpg",
+            "thumbnailImageSrc": "/demo/images/galleria/galleria15s.jpg",
+            "alt": "Description for Image 15",
+            "title": "Title 16"
         }
     ]
 }

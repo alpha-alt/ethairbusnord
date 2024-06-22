@@ -79,12 +79,25 @@ const getSeverity = (status) => {
                 <Galleria :value="images" :responsiveOptions="galleriaResponsiveOptions" :numVisible="7"
                     :circular="true"     :showThumbnails="false" :showIndicators="true" containerStyle="max-width: 800px; margin: auto">
                     <template #item="slotProps">
-                        <img :src="slotProps.item.itemImageSrc" :alt="slotProps.item.alt"
+                       
+                        <img v-if="slotProps.item.title != 'Title 16'" :src="slotProps.item.itemImageSrc" :alt="slotProps.item.alt"
                             style="width: 100%;  display: block" />
+                            <video v-if="slotProps.item.title == 'Title 16'"
+    key="https://firebasestorage.googleapis.com/v0/b/ethairbus.appspot.com/o/amt%20batch%20239.mp4?alt=media&token=0f5b7660-08a5-4951-8044-a126a57cbb7c"
+    width="100%"
+    controls
+  >
+    <source
+      src="https://firebasestorage.googleapis.com/v0/b/ethairbus.appspot.com/o/amt%20batch%20239.mp4?alt=media&token=0f5b7660-08a5-4951-8044-a126a57cbb7c"
+      type="video/mp4"
+    >
+  </video>
                     </template>
                    
                 </Galleria>
+             
             </div>
+           
         </div>
     </div>
 </template>

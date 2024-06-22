@@ -2,7 +2,7 @@
     <div class="card">
         <h3>settings</h3>
 
-        <Button v-if="email!= 'Guest'" @click="logout()" label="logout" class="mr-2 mb-2">Logout ({{ email }})</Button>
+        <Button v-if=" email!= 'Guest'" @click="logout()" label="logout" class="mr-2 mb-2">Logout ({{ email }})</Button>
         <h5>Choose aircraft</h5>
                 <div class="grid">
                     <div class="col-12 md:col-4">
@@ -42,7 +42,7 @@
                 <h5>Boeing aircraft </h5>
                 <Listbox @click="calllist()" v-model="listboxValue" :options="listboxValues" optionLabel="name" :filter="true" listStyle="max-height:250px" />
 
-                <Button @click="adddata()" label="Update" class="mr-2 mb-2"></Button>
+                <Button v-if="email != 'Guest' || email != ' '" @click="adddata()" label="Update" class="mr-2 mb-2"></Button>
 
                 {{ holderstatus }}
     </div>
@@ -79,22 +79,33 @@ import { getAuth,onAuthStateChanged, signOut } from "firebase/auth";
 export default {
 
 async created (){
-
-    const auth = getAuth();
-const user = auth.currentUser;
-if (user !== null) {
-  // The user object has basic properties such as display name, email, etc.
-
-
- this.email=user.email
-}else{
-    this.email="Guest"
-}
+console.log('created called')
+this.auth()
 },
 
 
 methods :{
 
+    async auth(){
+        const auth = getAuth();
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    this.email=auth.currentUser.email
+    // User is signed in, see docs for a list of available properties
+    // https://firebase.google.com/docs/reference/js/auth.user
+    const uid = user.uid;
+    console.log("usser dat is "+this.email)
+    this.emailfinal=this.email.split('@')[0]
+    // ...
+  } else {
+    // User is signed out
+    // ...
+    this.email="Guest"
+ 
+  }
+});
+
+    },
 
 logout(){
     const auth = getAuth();
@@ -131,19 +142,19 @@ async adddata(){
     this.holderstatus="";
 try{
 
-    const washingtonRef = doc(db, "data", "aircraft");
+    const washingtonRef = doc(db, "data", "users");
     
 
     // Set the "capital" field of the city 'DC'
     await updateDoc(washingtonRef, {
-              status:this.radioValue
+              [this.emailfinal]:this.radioValue
     });
 
 this.holderstatus="success"
 location.reload()
 }catch(e){
-    
-    this.holderstatus=this.error
+    console.log(e)
+    this.holderstatus=e
 
 }
   
@@ -156,7 +167,8 @@ location.reload()
 data(){
 
     return{
-        email:"",
+        email:" ",
+        emailfinal:"",
         listboxValue:[{name:'',code:''}],
            listboxValues:[   { name: 'ET-ATQ', code: 'AIRBUS' },
     { name: 'ET-ATR', code: 'AIRBUS' },
