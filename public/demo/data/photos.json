@@ -66,12 +66,7 @@
             "alt": "Description for Image 11",
             "title": "Title 11"
         },
-        {
-            "itemImageSrc": "/demo/images/galleria/galleria12.jpg",
-            "thumbnailImageSrc": "/demo/images/galleria/galleria12s.jpg",
-            "alt": "Description for Image 12",
-            "title": "Title 12"
-        },
+        
         {
             "itemImageSrc": "/demo/images/galleria/galleria13.jpg",
             "thumbnailImageSrc": "/demo/images/galleria/galleria13s.jpg",

@@ -82,10 +82,6 @@ const model = ref([
                 icon:'pi pi-fw pi-exclamation-circle',
                 to: '/pages/pl'
             },{
-                label: 'schedule',
-                icon:'pi pi-fw pi-exclamation-circle',
-                to: '/pages/schedule'
-            },{
                 label: 'System ( advanced )',
                 icon:'pi pi-fw pi-exclamation-circle',
                 to: '/pages/system'
@@ -97,8 +93,16 @@ const model = ref([
                 label: 'equipments ( guide )',
                 icon:'pi pi-fw pi-exclamation-circle',
                 to: '/pages/equipments'
+            },{
+                label: 'mipd (part number)',
+                icon:'pi pi-fw pi-exclamation-circle',
+                to: '/pages/mipd'
+            },{
+                label: 'consumable',
+                icon:'pi pi-fw pi-exclamation-circle',
+                to: '/pages/consumable'
             }
-            
+           
         ]
     },
    /** {

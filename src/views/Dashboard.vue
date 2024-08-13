@@ -2,8 +2,14 @@
 import { onMounted, reactive, ref, watch } from 'vue';
 import { ProductService } from '@/service/ProductService';
 import { useLayout } from '@/layout/composables/layout';
+import db from './firebase.js'
+import { collection,getDocs,doc,getDoc,addDoc,updateDoc, query, where, onSnapshot,setDoc} from "firebase/firestore";
 
 const { isDarkTheme } = useLayout();
+const notificationone=ref("");
+const notificationtwo=ref("");
+const notificationthree=ref("");
+const notificationfour=ref("");
 
 const products = ref(null);
 const lineData = reactive({
@@ -27,6 +33,30 @@ const lineData = reactive({
         }
     ]
 });
+async function love(){
+
+try{
+const washingtonRef = doc(db, "data", "dashboard");
+const docSnap = await getDoc(washingtonRef);
+
+if (docSnap.exists()) {
+notificationone.value=docSnap.data().notificationone
+notificationtwo.value=docSnap.data().notificationtwo
+notificationthree.value=docSnap.data().notificationthree
+notificationfour.value=docSnap.data().notificationfour
+
+} else {
+// docSnap.data() will be undefined in this case
+
+console.log("No such document!");
+}
+
+}catch(e){
+console.log(e)
+}
+
+
+}
 const items = ref([
     { label: 'Add New', icon: 'pi pi-fw pi-plus' },
     { label: 'Remove', icon: 'pi pi-fw pi-minus' }
@@ -36,6 +66,7 @@ const productService = new ProductService();
 
 onMounted(() => {
     productService.getProductsSmall().then((data) => (products.value = data));
+    love()
 });
 
 const formatCurrency = (value) => {
@@ -115,7 +146,7 @@ watch(
 </script>
 
 <template>
-    
+  
     <div class="grid">
         
         <div  @click="this.$router.push('')" class="col-12 lg:col-6 xl:col-3">
@@ -186,12 +217,7 @@ watch(
             <div class="card">
                 <h5>Tools from our potch</h5>
                 <DataTable :value="products" :rows="5" :paginator="true" responsiveLayout="scroll">
-                    <Column style="width: 15%">
-                        <template #header> Image </template>
-                        <template #body="slotProps">
-                            <img :src="'demo/images/product/' + slotProps.data.image" :alt="slotProps.data.image" width="50" class="shadow-2" />
-                        </template>
-                    </Column>
+                   
                     <Column field="name" header="Name" :sortable="true" style="width: 35%"></Column>
                     <Column field="price" header="Price" :sortable="true" style="width: 35%">
                         <template #body="slotProps">
@@ -209,10 +235,7 @@ watch(
             <div class="card">
                 <div class="flex justify-content-between align-items-center mb-5">
                     <h5>most liked tasks by junior technicians</h5>
-                    <div>
-                        <Button icon="pi pi-ellipsis-v" class="p-button-text p-button-plain p-button-rounded" @click="$refs.menu2.toggle($event)"></Button>
-                        <Menu ref="menu2" :popup="true" :model="items"></Menu>
-                    </div>
+                 
                 </div>
                 <ul class="list-none p-0 m-0">
                     <li class="flex flex-column md:flex-row md:align-items-center md:justify-content-between mb-4">
@@ -298,10 +321,7 @@ watch(
             <div class="card">
                 <div class="flex align-items-center justify-content-between mb-4">
                     <h5>Notifications</h5>
-                    <div>
-                        <Button icon="pi pi-ellipsis-v" class="p-button-text p-button-plain p-button-rounded" @click="$refs.menu1.toggle($event)"></Button>
-                        <Menu ref="menu1" :popup="true" :model="items"></Menu>
-                    </div>
+                    
                 </div>
 
                 <span class="block text-600 font-medium mb-3">attention</span>
@@ -311,15 +331,15 @@ watch(
                             <i class="pi pi-dollar text-xl text-blue-500"></i>
                         </div>
                         <span class="text-900 line-height-3"
-                            >lubrication gun
-                            <span class="text-700"> 123 has stopped working <span class="text-blue-500"></span></span>
+                            >
+                            <span class="text-700">{{ notificationone }} <span class="text-blue-500"></span></span>
                         </span>
                     </li>
                     <li class="flex align-items-center py-2">
                         <div class="w-3rem h-3rem flex align-items-center justify-content-center bg-orange-100 border-circle mr-3 flex-shrink-0">
                             <i class="pi pi-download text-xl text-orange-500"></i>
                         </div>
-                        <span class="text-700 line-height-3">damaged screws are becoming seen to often  <span class="text-blue-500 font-medium">carry easyout and drill bit</span> </span>
+                        <span class="text-700 line-height-3"> <span class="text-blue-500 font-medium">{{notificationtwo}}</span> </span>
                     </li>
                 </ul>
 
@@ -330,8 +350,8 @@ watch(
                             <i class="pi pi-dollar text-xl text-blue-500"></i>
                         </div>
                         <span class="text-900 line-height-3"
-                            >lubrication
-                            <span class="text-700"> of mlg can be done in 2 hours if started quickly <span class="text-blue-500"> prepare bms and 131 grease gun </span></span>
+                            >
+                            <span class="text-700"> <span class="text-blue-500"> {{notificationthree}} </span></span>
                         </span>
                     </li>
                     <li class="flex align-items-center py-2 border-bottom-1 surface-border">
@@ -339,8 +359,8 @@ watch(
                             <i class="pi pi-question text-xl text-pink-500"></i>
                         </div>
                         <span class="text-900 line-height-3"
-                            >sealant 
-                            <span class="text-700">is dangerous you must use mask and try not to inhale the poison. technicians are ignoring this</span>
+                            > 
+                            <span class="text-700">{{ notificationfour }}</span>
                         </span>
                     </li>
                 </ul>
@@ -350,11 +370,11 @@ watch(
                 style="border-radius: 1rem; background: linear-gradient(0deg, rgba(0, 123, 255, 0.5), rgba(0, 123, 255, 0.5)), linear-gradient(92.54deg, #1c80cf 47.88%, #ffffff 100.01%)"
             >
                 <div>
-                    <div class="text-blue-100 font-medium text-xl mt-2 mb-3">TAKE THE NEXT STEP</div>
-                    <div class="text-white font-medium text-5xl">Join our community </div>
+                    <div class="text-blue-100 font-medium text-xl mt-2 mb-3">Join our community </div>
+                    <div class="text-white font-medium text-5xl">   </div>
                 </div>
                 <div class="mt-4 mr-auto md:mt-0 md:mr-0">
-                    <a href="https://www.primefaces.org/primeblocks-vue" class="p-button font-bold px-5 py-3 p-button-warning p-button-rounded p-button-raised"> Get Started </a>
+                    <a href="https://www.primefaces.org/primeblocks-vue" class="p-button font-bold px-5 py-3 p-button-warning p-button-rounded p-button-raised"> Join Us </a>
                 </div>
             </div>
         </div>

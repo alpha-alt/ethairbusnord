@@ -8,7 +8,7 @@
                             <Dialog header="Explanation" v-model:visible="dialogshow" :breakpoints="{ '960px': '75vw' }" :style="{ width: '60vw' }" :modal="true">
                                 <h5>Equipment Image</h5>
                 <div >
-                    <Image class="profile" :src="dialogimage" alt="Image" width="250" preview />
+                    <Image  v-if="dialogimage != ' ' && dialogimage != ''  && dialogimage != null " class="profile" :src="dialogimage" alt="Image" width="250" preview />
                 </div>
                                 <p class="line-height-3 m-0">
                         {{ dialogdata }}

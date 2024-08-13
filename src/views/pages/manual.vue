@@ -8,14 +8,15 @@
     
 <h1 >{{  Object.keys(filteredBlogs).length }} result </h1>
                         <InputText v-model="search" type="text" placeholder="Search">2</InputText>
+                        
                     </div>
                     
-                   
-                     
-                    <div @click="this.$router.push('')"  v-for="blog in filteredBlogs" class="col-12 lg:col-6 xl:col-12">
-           
-                        <div   class="card mb-0">
-                <div class="flex justify-content-between mb-3">
+                    <Paginator v-model:first="first" @click="firstsecond()" :rows="10" :totalRecords="400" ></Paginator>
+                <br/>
+                    <div   v-for="blog in filteredBlogs" class="filteredblogs">
+                        <div v-if="(blog.specificid <= second && blog.specificid > first )||search!=''">
+                        <div   class="card">
+                <div >
                     
                     <div>
                         <div>
@@ -24,29 +25,31 @@
                         </div>
                     <p> id ={{ blog.specificid }} </p> 
                        <h3 > <span class="block text-500 font-medium mb-3">{{ blog.ammtitle }}</span> </h3>
-                        <span class="block text-500 font-medium mb-3">{{ blog.name }}</span>
-                        <div class="text-900 font-medium text-xl">{{ blog.abbrivation }}</div>
+                        <span class="block text-500 font-medium mb-3">{{ blog.abbrivation }}</span>
+                       
                     </div>
                    
                 </div>
-                <a v-if="blog.amm != ' '" :href= blog.amm target="_blank"> <Button label="AMM"  severity="danger"  raised class="mb-2 mr-2" /> </a>
+                 <Button v-if="blog.amm !=' ' && blog.amm !='null' && blog.amm !=''" label="AMM" @click="signamm(blog.amm)" severity="danger"  raised class="mb-2 mr-2" /> 
                 
-                <a v-if="blog.mipd != ' '" :href= blog.mipd target="_blank"> <Button  label="MIPD"  severity="primary"  raised class="mb-2 mr-2" /></a>
+                  
+                <Button v-if="blog.sd !=' ' && blog.sd !='null' && blog.sd !=''"  label="SD"  severity="info" @click="signsd(blog.amm)"  raised class="mb-2 mr-2" /> 
                 
-                <a v-if="blog.sd != ' '" :href= blog.sd target="_blank"><Button label="SD"  severity="info"  raised class="mb-2 mr-2" /> </a>
                 
-                
-                <RouterLink v-if="blog.specificid != ' ' " :to="`/pages/detailmma/${blog.specificid}`" target="_blank">
+                <RouterLink v-if="blog.specificid != ' ' && blog.specificid !='null' && blog.specificid !='' && blog.pdf != ' ' && blog.pdf !='null' && blog.pdf !='' " :to="`/pages/detailmma/${blog.specificid}`" target="_blank">
                     <Button  label="MORE" severity="primary"  raised class="mb-2 mr-2 buttoncolor" />
 
                 </RouterLink>
 
-                <a v-if="blog.pdf != ' ' " :href= blog.pdf target="_blank"> <Button label="pdf" severity="warning"   raised class="mb-2 mr-2" /> </a>
+                <a v-if="blog.pdf != ' ' && blog.pdf !='null' && blog.pdf !='' " :href= blog.pdf target="_blank"> <Button label="pdf" severity="warning"   raised class="mb-2 mr-2" /> </a>
               
             <br/>
                
             </div>
+                    </div>
         </div>
+        <Paginator v-model:first="first" @click="firstsecond()" :rows="10" :totalRecords="400" ></Paginator>
+             
                     </div>
 </template>
 
@@ -65,9 +68,19 @@ created (){
 },
 
 computed:{
+    firstsecond:function(){
+      //  this.scrolltoend()
+        
+        if(this.first==0){
+            this.second=10
+        }else{
+            this.second=this.first+10
+        }
+       
+     },
 
 filteredBlogs:function(){
-
+    this.search = this.search.replace(/[`~!@#$%^&*()_|+\-=?;:'",.<>\{\}\[\]\\\/]/, ' ')
     let finalsearch=[];
     let finalsearcharray=["aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc","aaabbbccc"];
     finalsearch=this.search.split(" ") 
@@ -217,6 +230,22 @@ filteredBlogs:function(){
 methods :{
 
 
+    signamm(a){
+        navigator.clipboard.writeText(a.toUpperCase())
+        this.toast.add({ severity: 'info', summary:"now paste to airbusworld or airnav mp", detail: '', life: 3000 });
+
+    },
+    signmipd(a){
+        navigator.clipboard.writeText(a.toUpperCase())
+        this.toast.add({ severity: 'success', summary:"now paste to airbusworld or airnav mipd", detail: '', life: 3000 });
+
+    },
+    signsd(a){
+        navigator.clipboard.writeText(a.toUpperCase())
+        this.toast.add({ severity: 'primary', summary:"now paste to airbusworld or airnav sd", detail: '', life: 3000 });
+
+    },
+
     checkAuthentication(){
             const auth = getAuth();
 onAuthStateChanged(auth, (user) => {
@@ -336,6 +365,8 @@ fruits_return(){
 data(){
 
     return{
+        first:0,
+        second:10,
         email:"",
         emailfinal:"",
         toast:useToast(),
@@ -399,7 +430,8 @@ button{
     background-color: rgb(172, 119, 192);
     border-color: rgb(172, 119, 192);
 }
-.buttoncolor2{
- 
-}
+  .filteredblogs{
+
+        margin-bottom: 10px;
+    }
 </style>

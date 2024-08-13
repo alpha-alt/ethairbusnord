@@ -6,6 +6,7 @@
                       
                         <div v-if="display">
                             <Dialog header="Explanation" v-model:visible="dialogshow" :breakpoints="{ '960px': '75vw' }" :style="{ width: '60vw' }" :modal="true">
+                                <Image v-if="dialogimage != ' ' && dialogimage != ''  && dialogimage != null " class="profile" :src="dialogimage" alt="Image" width="250" preview />
                     <p class="line-height-3 m-0">
                         {{ dialogdata }}
                      </p>
@@ -47,7 +48,7 @@
                    
     
                     
-   <Button label="Explain" @click="show(blog.tobesigned)" severity="info"  raised class="mb-2 mr-2" /> 
+   <Button label="Explain" @click="show(blog.tobesigned,blog.imagelink)" severity="info"  raised class="mb-2 mr-2" /> 
    <a v-if="blog.sd != ' '" :href= blog.sd target="_blank"> <Button label="Detail"  severity="primary"  raised class="mb-2 mr-2" /> </a>
                     
                     
@@ -411,8 +412,9 @@
             this.toast.add({ severity: 'warn', summary: a, detail: '', life: 3000 });
 
         },
-        show(data){
+        show(data,image){
             this.dialogdata=data
+            this.dialogimage=image
                     this.dialogshow=true
         },
         signpl(a){
@@ -490,7 +492,7 @@ this.dialogshow=false
 
     for (var i = 1; i <= size; i++) {
    
-   this.finalholderarray.push({ammtitle:this.test[i][0],name:this.test[i][1],amm:this.test[i][2],sd:this.test[i][3],specificid:this.test[i][4],tobesigned:this.test[i][5]})
+   this.finalholderarray.push({ammtitle:this.test[i][0],name:this.test[i][1],amm:this.test[i][2],sd:this.test[i][3],specificid:this.test[i][4],tobesigned:this.test[i][5],imagelink:this.test[i][6]})
     console.log("the value of test"+this.test[i][0])
 }
     },
@@ -501,6 +503,7 @@ this.dialogshow=false
     data(){
     
         return{
+            dialogimage:"",
             dialogdata:"",
         dialogshow:false,
              toast : useToast(),
@@ -576,5 +579,9 @@ this.dialogshow=false
     margin-left: 2%;
    
    }
+   .profile{
+   
+   margin-left: 30%;
+  }
    
     </style>

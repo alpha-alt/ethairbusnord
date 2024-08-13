@@ -51,7 +51,9 @@
     
     <div v-if="load">
       <h1>Warning</h1>
-      <p class="warning">{{warning1}}</p>
+    
+      <p class="warning">{{warning1}}  <Checkbox id="checkOption1" name="option" value="Chicago" variant="filled" v-model="checkboxValue"  />
+       </p>
       
       <p class="warning">{{ warning2 }}</p>
       <p class="warning">{{ warning3 }}</p>
@@ -84,30 +86,30 @@
        
       <p class="procedure">{{discussion1}}</p>
 
-      
-        {{ image6 }}
-                <div class="image">
-                    <Image class="profile" :src="image11"  alt="image" width="100" preview />
+     
+   
+                <div v-if="image11 != ' ' && image11 != ''  && image11 != null " class="image">
+                    <Image  class="profile" :src="image11"  alt="image" width="100" preview />
                 
                   </div>
          
       
 
       <p class="procedure">{{discussion2}}</p>
-      <div class="image">
+      <div v-if="image12 != ' ' && image12 != ''  && image12 != null " class="image">
                     <Image class="profile" :src="image12"  alt="image" width="100" preview />
                 
                   </div>
        <p class="procedure">{{discussion3}}</p>
-       <div class="image">
+       <div v-if="image13 != ' ' && image13 != ''  && image13 != null " class="image">
                     <Image class="profile" :src="image13"  alt="image" width="100" preview />
                 
                   </div>     <p class="procedure">{{discussion4}}</p>
-                  <div class="image">
+                  <div v-if="image14 != ' ' && image14 != ''  && image14 != null " class="image">
                     <Image class="profile" :src="image14"  alt="image" width="100" preview />
                 
                   </div>  <p class="procedure">{{discussion5}}</p>
-                  <div class="image">
+                  <div v-if="image15 != ' ' && image15 != ''  && image15 != null " class="image">
                     <Image class="profile" :src="image15"  alt="image" width="100" preview />
                 
                   </div>
@@ -241,6 +243,7 @@
     data(){
         
         return{
+        checkboxValue:"",
           load:false,
           aircraftstatus:"",
           holderstatus:"",

@@ -15,7 +15,7 @@
                         </div>
                         
                         <Paginator v-model:first="first" @click="firstsecond()" :rows="10" :totalRecords="400" ></Paginator>
-           
+                          <br/>
                          
                         <div  v-for="blog in filteredBlogs"  class="filteredblogs">
                <div v-if="(blog.specificid <= second && blog.specificid > first )||search!=''">
@@ -30,15 +30,15 @@
                            
                         <p> id ={{ blog.specificid }} </p> 
                            <h3 > <span class=" text-500 font-medium mb-3">{{ blog.ammtitle }}</span> </h3>
-                            <span class="block text-500 font-medium mb-3">{{ blog.name }}</span>
-                          
+                            <span class="block text-500 font-medium mb-3"> {{ blog.description }}</span>
+                         
                         </div>
                        
                     </div>
                    
     
                     
-  <a v-if="blog.amm != ' '" :href= blog.amm target="_blank"> <Button label="AMM"  severity="danger"  raised class="mb-2 mr-2" /> </a>
+                    <Button v-if="blog.amm !=' ' && blog.amm !='null' && blog.amm !=''" label="AMM" @click="signamm(blog.amm)" severity="danger"  raised class="mb-2 mr-2" /> 
                     
                     
                  
@@ -47,8 +47,9 @@
                   
                     
                  
-                    <a v-if="blog.sd != ' '" :href= blog.sd target="_blank"><Button label="SD"  severity="info"  raised class="mb-2 mr-2" /> </a>
-                    
+                 
+                <Button v-if="blog.sd !=' ' && blog.sd !='null' && blog.sd !=''"  label="SD"  severity="info" @click="signsd(blog.amm)"  raised class="mb-2 mr-2" /> 
+                  
                     
                     <RouterLink :to="`/pages/pldetail/${blog.specificid}`" target="_blank">
                         <Button label="MORE"   raised class="mb-2 mr-2 buttoncolor" />
@@ -394,7 +395,7 @@
         
         showSuccess(a){
 
-            this.toast.add({ severity: 'success', summary: 'copied to clipboard', detail: '', life: 3000 });
+            this.toast.add({ severity: 'success', summary: 'copied : paste to your pl', detail: '', life: 3000 });
 
         },
         showError(a){
@@ -409,6 +410,25 @@
 
 navigator.clipboard.writeText(a.toUpperCase())
 this.showSuccess(a)
+        },
+        signamm(a){
+
+navigator.clipboard.writeText(a.toUpperCase())
+this.toast.add({ severity: 'info', summary:"now paste to airbusworld or airnav mp", detail: '', life: 3000 });
+
+        },
+        signmipd(a){
+
+navigator.clipboard.writeText(a.toUpperCase())
+this.toast.add({ severity: 'success', summary:"now paste to airbusworld or airnav mipd", detail: '', life: 3000 });
+
+        },
+        signsd(a){
+
+navigator.clipboard.writeText(a.toUpperCase())
+this.toast.add({ severity: 'primary', summary:"now paste to airbusworld or airnav sd", detail: '', life: 3000 });
+
+
         },
         endprogress(){
     
@@ -477,7 +497,7 @@ this.showSuccess(a)
 
     for (var i = 1; i < size; i++) {
    
-   this.finalholderarray.push({ammtitle:this.test[i][0],name:this.test[i][1],amm:this.test[i][2],sd:this.test[i][3],specificid:this.test[i][4],tobesigned:this.test[i][5]})
+   this.finalholderarray.push({ammtitle:this.test[i][0],name:this.test[i][1],amm:this.test[i][2],sd:this.test[i][3],specificid:this.test[i][4],tobesigned:this.test[i][5],description:this.test[i][6]})
     console.log("the value of test"+this.test[i][0])
 }
     },

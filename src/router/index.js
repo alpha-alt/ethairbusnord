@@ -36,6 +36,11 @@ const router = createRouter({
                     component: () => import('@/views/pages/fault.vue')
                 },
                 {
+                    path: '/pages/mipd',
+                    name: 'mipd',
+                    component: () => import('@/views/pages/mipd.vue')
+                },
+                {
                     path: '/pages/equipments',
                     name: 'Equipment',
                     component: () => import('@/views/pages/equipments.vue')
@@ -70,6 +75,12 @@ const router = createRouter({
                     path: '/pages/schedule',
                     name: 'schedule',
                     component: () => import('@/views/pages/schedule.vue')
+                }
+                ,
+                {
+                    path: '/pages/consumable',
+                    name: 'consumable',
+                    component: () => import('@/views/pages/consumable.vue')
                 },
                 {
                     path: '/uikit/input',

@@ -29,12 +29,7 @@
                             <label for="option3">Boeing Freighter</label>
                         </div>
                     </div>
-                    <div class="col-12 md:col-4">
-                        <div class="field-radiobutton mb-0">
-                            <RadioButton id="option3" name="option" value="choosebyname" v-model="radioValue" />
-                            <label for="option3">choose by name</label>
-                        </div>
-                    </div>
+                   
                 </div>
                 <p  class="bg-primary border-round p-3">your chosen aircraft <a href="https://github.com/primefaces/sakai-nuxt" class="font-bold bg-primary hover:underline"> </a> {{listboxValue.name}}  
                 which is a family of {{ listboxValue.code }}</p>
