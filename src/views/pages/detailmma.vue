@@ -51,30 +51,31 @@
 
 <div v-if="load">
   <h1>Warning</h1>
-  <p class="warning">{{warning1}}</p>
-  <p class="warning">{{ warning2 }}</p>
-  <p class="warning">{{ warning3 }}</p>
+  <p v-if="warning1!='null'" class="warning">{{warning1}}</p>
+  <p v-if="warning2!='null'" class="warning">{{ warning2 }}</p>
+  <p v-if="warning3!='null'" class="warning">{{ warning3 }}</p>
 
 
 <h1>pre task</h1>
 
 <p class="pretask">{{pretask1}}</p>
-  <p class="pretask">{{ pretask2 }}</p>
-  <p class="pretask">{{ pretask3 }}</p>
-  <p class="pretask">{{ pretask4 }}</p>
-  <p class="pretask">{{ pretask5 }}</p>
+  <p v-if="pretask2!='null'" class="pretask">{{ pretask2 }}</p>
+  <p v-if="pretask3!='null'"  class="pretask">{{ pretask3 }}</p>
+  <p v-if="pretask4!='null'" class="pretask">{{ pretask4 }}</p>
+  <p v-if="pretask5!='null'" class="pretask">{{ pretask5 }}</p>
   <h1>procedure</h1>
-  <p class="procedure">{{procedure1}}</p>
-  <p class="procedure">{{procedure2}}</p>
-  <p class="procedure">{{procedure3}}</p>
-  <p class="procedure">{{procedure4}}</p>
-  <p class="procedure">{{procedure5}}</p>
+  <p v-if="procedure1!='null'" class="procedure">{{procedure1}}</p>
+  <p v-if="procedure2!='null'" class="procedure">{{procedure2}}</p>
+  <p v-if="procedure3!='null'" class="procedure">{{procedure3}}</p>
+  <p v-if="procedure4!='null'" class="procedure">{{procedure4}}</p>
+  <p v-if="procedure5!='null'" class="procedure">{{procedure5}}</p>
   <h1>tools</h1>
-  <p class="tools">{{tools1}}</p>
-  <p class="tools">{{tools2}}</p>
-  <p class="tools">{{tools3}}</p>
-  <p class="tools">{{tools4}}</p>
-  <p class="tools">{{tools5}}</p>
+  <p v-if="tools1 !='null'" class="tools">{{tools1}}</p>
+  <p v-if="tools2 !='null'" class="tools">{{tools2}}</p>
+  
+  <p v-if="tools3 !='null'" class="tools">{{tools3}}</p>
+  <p v-if="tools4 !='null'" class="tools">{{tools4}}</p>
+  <p v-if="tools5 !='null'" class="tools">{{tools5}}</p>
 </div>
 </div>
 

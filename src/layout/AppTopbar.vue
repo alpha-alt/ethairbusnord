@@ -2,7 +2,7 @@
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
 import { useLayout } from '@/layout/composables/layout';
 import { useRouter } from 'vue-router';
-import { getAuth,onAuthStateChanged, signOut } from "firebase/auth";
+import { getAuth, isSignInWithEmailLink,onAuthStateChanged, signInWithEmailLink,signInWithEmailAndPassword } from "firebase/auth";
 import db from './firebase.js'
 import { collection,getDocs,doc,getDoc,addDoc,updateDoc, query, where, onSnapshot,setDoc} from "firebase/firestore";
 
@@ -12,28 +12,37 @@ const { layoutConfig, onMenuToggle } = useLayout();
 const outsideClickListener = ref(null);
 const topbarMenuActive = ref(false);
 const display = ref(false);
+const signedin=ref(false);
 const calendarValue = ref(null);
 const router = useRouter();
 const headvalue=ref("");
 const email=ref("");
+const name=ref("");
+const photourl=ref("");
 const emailfinal=ref("");
 async function auth(){
     const auth = getAuth();
 onAuthStateChanged(auth, (user) => {
   if (user) {
+    
     email.value=auth.currentUser.email
+    name.value=auth.currentUser.displayName
+   photourl.value=auth.currentUser.photoURL
     // User is signed in, see docs for a list of available properties
     // https://firebase.google.com/docs/reference/js/auth.user
     const uid = user.uid;
+  
     console.log("usser dat is "+email.value)
     emailfinal.value=email.value.split('@')[0]
+    console.log("user is "+JSON.stringify(user))
+    signedin.value=true
      love()
     // ...
   } else {
     headvalue.value="guest"
     // User is signed out
     // ...
- 
+       signedin.value=false
   }
 });
 
@@ -94,7 +103,13 @@ const closeConfirmation = () => {
 };
 const onSettingsClick = () => {
     topbarMenuActive.value = false;
-    router.push('/documentation');
+    if(signedin.value==false){
+        router.push('/pages/login2');
+    }else{
+        router.push('/documentation');
+    }
+   
+
 };
 const onProfile= () => {
     topbarMenuActive.value = false;
@@ -134,19 +149,18 @@ const isOutsideClicked = (event) => {
 
 <template>
     <div class="layout-topbar">
-        
+       
         <router-link to="/" class="layout-topbar-logo">
             <img src="./icon2.ico" alt="logo" />
             <span>{{headvalue}} </span>
         </router-link>
-        <Dialog header="Calender" v-model:visible="display" :breakpoints="{ '960px': '75vw' }" :style="{ width: '30vw' }" :modal="true">
-                   
+        <Dialog header="Technician Profile" v-model:visible="display" :breakpoints="{ '10px': '75vw' }" :style="{ width: '80%',height:'100%' }" :modal="true">
+        
             
-                <Calendar :showIcon="true" :showButtonBar="true" v-model="calendarValue"></Calendar>
-             
-                    <template #footer>
-                        <Button label="Ok" @click="close" icon="pi pi-check" class="p-button-outlined" />
-                    </template>
+            <div >
+                    <Image    :src="photourl" alt="Image" width="100%" height="100%"  />
+                </div>
+
                 </Dialog>
         <button class="p-link layout-menu-button layout-topbar-button" @click="onMenuToggle()">
             <i class="pi pi-bars"></i>
@@ -156,11 +170,11 @@ const isOutsideClicked = (event) => {
             <i class="pi pi-ellipsis-v"></i>
         </button>
 
-        <div class="layout-topbar-menu" :class="topbarMenuClasses">
-            <button @click="open()" class="p-link layout-topbar-button">
-                <i class="pi pi-calendar"></i>
-                <span>Calendar</span>
-            </button>
+        <div   class="layout-topbar-menu" :class="topbarMenuClasses">
+            <div @click="open()" class="flex align-items-center flex-column sm:flex-row">
+                    <Chip :label=name :image=photourl class="mr-2 mb-2" ></Chip>
+ </div>
+          
             <button @click="onProfile()" class="p-link layout-topbar-button">
                 <i class="pi pi-user"></i>
                 <span>Profile</span>
@@ -173,4 +187,9 @@ const isOutsideClicked = (event) => {
     </div>
 </template>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+ .profile{
+   
+   margin-left: 30%;
+   
+  }</style>

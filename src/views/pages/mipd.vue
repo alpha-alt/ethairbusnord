@@ -17,6 +17,11 @@
                         <Button severity="primary" label="Ok" @click="close()" icon="pi pi-check"  />
                     </template>
                 </Dialog> 
+                
+                    <Message severity="error" :closable="false"> NEVER USE THIS (PART NO) DIRECTLY. COPY AND PASTE IT TO THE MANUAL .TO FIND THE CORRECT </Message>
+              
+                
+  
     <div class="col-12 mb-2 lg:col-4 lg:mb-0">
         
     <h1 >{{  Object.keys(filteredBlogs).length }} result </h1>
@@ -43,12 +48,15 @@
                         </div>
                        
                     </div>
-                     <Button v-if="blog.amm !=' ' && blog.amm !='null' && blog.amm !=''" label="More"  @click="show(blog.mipd,blog.sd)" severity="green"  raised class="mb-2 mr-2" /> 
+                     <Button v-if="blog.amm !=' ' && blog.amm !='null' && blog.amm !=''" label="More"  @click="show(blog.mipd,blog.sd)"   raised class="mb-2 mr-2" /> 
            
                     
-                      
-                    <Button v-if="blog.sd !=' ' && blog.sd !='null' && blog.sd !=''"  label="Airus World"  severity="info" @click="signsd(blog.amm)"  raised class="mb-2 mr-2" /> 
+                  
+                        <Button v-if="blog.sd !=' ' && blog.sd !='null' && blog.sd !='' && this.aircraftstatus=='airbus'"  label="airbus ipd"  severity="info" @click="signsd(blog.amm)"  raised class="mb-2 mr-2" /> 
                     
+                        <Button v-if="blog.sd !=' ' && blog.sd !='null' && blog.sd !='' && (this.aircraftstatus=='boeing300'||this.aircraftstatus=='boeingf'||this.aircraftstatus=='boeing200')"  label="toolbox ipd"  severity="info" @click="signsd(blog.amm)"  raised class="mb-2 mr-2" /> 
+                    
+                  
                     
                     <RouterLink v-if="blog.specificid != ' ' && blog.specificid !='null' && blog.specificid !='' && blog.pdf != ' ' && blog.pdf !='null' && blog.pdf !='' " :to="`/pages/detailmma/${blog.specificid}`" target="_blank">
                         <Button  label="MORE" severity="primary"  raised class="mb-2 mr-2 buttoncolor" />
@@ -73,11 +81,13 @@
     import { getAuth, isSignInWithEmailLink,onAuthStateChanged, signInWithEmailLink,signInWithEmailAndPassword } from "firebase/auth";
     import { useToast } from 'primevue/usetoast';
     
+    import Message from 'primevue/message';
+
     export default {
     
     created (){
        this.checkAuthentication() 
-     
+        this.message= [{ severity: 'warn', detail: 'Warn Message', content: 'There are unsaved changes' }];
     
     },
     
@@ -252,18 +262,38 @@
         },
         signamm(a){
             navigator.clipboard.writeText(a.toUpperCase())
-            this.toast.add({ severity: 'info', summary:"now paste to airbusworld or airnav mp", detail: '', life: 3000 });
+            if(this.aircraftstatus=='airbus')
+            {  this.toast.add({ severity: 'info', summary:"now paste to airbusworld or airnav mp", detail: '', life: 3000 });
     
+
+            }else{
+                this.toast.add({ severity: 'warn', summary:"now paste to toolbox aipc", detail: '', life: 3000 });
+    
+            }
+                
+          
         },
         signmipd(a){
             navigator.clipboard.writeText(a.toUpperCase())
-            this.toast.add({ severity: 'success', summary:"now paste to airbusworld or airnav mipd", detail: '', life: 3000 });
+            if(this.aircraftstatus=='airbus')
+            {  this.toast.add({ severity: 'info', summary:"now paste to airbusworld or airnav mipd", detail: '', life: 3000 });
     
+
+            }else{
+                this.toast.add({ severity: 'warn', summary:"now paste to toolbox aipc", detail: '', life: 3000 });
+    
+            }
         },
         signsd(a){
             navigator.clipboard.writeText(a.toUpperCase())
-            this.toast.add({ severity: 'primary', summary:"now paste to airbusworld or airnav ", detail: '', life: 3000 });
+            if(this.aircraftstatus=='airbus')
+            {  this.toast.add({ severity: 'info', summary:"now paste to airbusworld or airnav mipd", detail: '', life: 3000 });
     
+
+            }else{
+                this.toast.add({ severity: 'warn', summary:"now paste to toolbox aipc", detail: '', life: 3000 });
+    
+            }
         },
     
         checkAuthentication(){
@@ -385,6 +415,7 @@
     data(){
     
         return{
+            message:[],
             dialogdata:"",
             dialogimage:"",
             dialogshow:false,
@@ -461,5 +492,16 @@
    
    margin-left: 30%;
    
+  }
+  .white{
+    color:white;
+    margin-top:2px;
+  }
+  
+  .topwarning{
+    border:1px solid red;
+    border-radius: 20px;
+    padding:2px;
+    background-color: red;
   }
     </style>

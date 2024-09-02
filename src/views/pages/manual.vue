@@ -3,7 +3,10 @@
                         <ProgressBar :value="value"></ProgressBar>
                     </div>
                     <div v-if="display">
-                       
+                      
+                            <Message severity="error" :closable=false> NEVER USE THIS MANUAL DIRECTLY. CLICK AMM  PASTE IT TO THE RESPECTIVE MANUAL .TO FIND THE LATEST DATA </Message>
+                     
+              
 <div class="col-12 mb-2 lg:col-4 lg:mb-0">
     
 <h1 >{{  Object.keys(filteredBlogs).length }} result </h1>
@@ -232,18 +235,34 @@ methods :{
 
     signamm(a){
         navigator.clipboard.writeText(a.toUpperCase())
-        this.toast.add({ severity: 'info', summary:"now paste to airbusworld or airnav mp", detail: '', life: 3000 });
+        if(this.aircraftstatus=='airbus'){
+            this.toast.add({ severity: 'info', summary:"now paste to airbusworld or airnav mp", detail: '', life: 3000 });
 
+        }else{
+            this.toast.add({ severity: 'warn', summary:"now paste to toolbox ", detail: '', life: 3000 });
+
+        }
+      
     },
     signmipd(a){
         navigator.clipboard.writeText(a.toUpperCase())
-        this.toast.add({ severity: 'success', summary:"now paste to airbusworld or airnav mipd", detail: '', life: 3000 });
+        if(this.aircraftstatus=='airbus'){
+            this.toast.add({ severity: 'info', summary:"now paste to airbusworld or airnav mipd", detail: '', life: 3000 });
 
+        }else{
+            this.toast.add({ severity: 'warn', summary:"now paste to toolbox ", detail: '', life: 3000 });
+
+        }
     },
     signsd(a){
         navigator.clipboard.writeText(a.toUpperCase())
-        this.toast.add({ severity: 'primary', summary:"now paste to airbusworld or airnav sd", detail: '', life: 3000 });
+        if(this.aircraftstatus=='airbus'){
+            this.toast.add({ severity: 'info', summary:"now paste to airbusworld or airnav sd", detail: '', life: 3000 });
 
+        }else{
+            this.toast.add({ severity: 'warn', summary:"now paste to toolbox ", detail: '', life: 3000 });
+
+        }
     },
 
     checkAuthentication(){

@@ -85,6 +85,12 @@
                             <label for="option3">consumable add</label>
                         </div>
                     </div>
+                    <div class="col-12 md:col-4">
+                        <div class="field-radiobutton mb-0">
+                            <RadioButton id="option3" name="option" value="updateprofile" v-model="radioValue" />
+                            <label for="option3">update profile</label>
+                        </div>
+                    </div>
                 </div>
 
 
@@ -171,7 +177,14 @@
                 </transition-group>
             </div>
                 
-        
+            <div v-if="radioValue=='updateprofile'">
+        <h1>you are updating profile </h1>
+        <Textarea v-model="profilename"  placeholder="profilename" :autoResize="true" rows="1" cols="30" />
+                     
+                     <Textarea v-model="photourl"  placeholder="photourl" :autoResize="true" rows="1" cols="30" />
+         
+        <Button @click="updateProfile(profilename,photourl)" label="update profile" raised class="mb-2 mr-2" />
+            </div>
                 <br/>
                 <div v-if="radioValue=='addipd'">
                 
@@ -268,25 +281,36 @@
             </div>
             <div v-if="radioValue=='addsystem'">
                 <h1>System</h1>
-                <h3>total {{ this.lastsystemdata }}</h3> 
-                <Textarea v-model="pl1"  placeholder="plname" :autoResize="true" rows="5" cols="30" />
-               <Textarea v-model="pl2"  placeholder="pltitle contains search value" :autoResize="true" rows="5" cols="30" />
-                 <Textarea v-model="pl3"  placeholder="short explanation" :autoResize="true" rows="5" cols="30" />
+             
                 
-                <Textarea v-model="pl4"  placeholder="systemsd" :autoResize="true" rows="5" cols="30" />
-                 <Textarea v-model="pl5"  placeholder="systemid" :autoResize="true" rows="5" cols="30" />
-                 <Textarea v-model="pltobesigned"  placeholder="dialog value" :autoResize="true" rows="5" cols="30" />
-                 <Textarea v-model="systemimagelink"  placeholder="system image link " :autoResize="true" rows="5" cols="30" />
-                <br/>
-                <Button @click="fetchsystem()" label="fetchpl" raised class="mb-2 mr-2" />
-                <Button @click="updatesystem()" label="updatepl" raised class="mb-2 mr-2" />
-                <Button @click="clear()" label="clear" raised class="mb-2 mr-2" />
+                <h3>total {{ this.lastpldata }}</h3> 
+                        <Textarea v-model="arrayhead"  placeholder="arrayhead" :autoResize="true" rows="1" cols="30" />
+                     
+                       <Textarea v-model="input6"  placeholder="head title remember to put partno" :autoResize="true" rows="1" cols="30" />
+           
+                <Textarea v-model="input1"  placeholder="ipd title to be searched" :autoResize="true" rows="1" cols="30" />
+   
+
+
+                <Textarea v-model="input2"  placeholder="short discription" :autoResize="true" rows="1" cols="30" />
+                
+                <Textarea v-model="input3"  placeholder="mipd link" :autoResize="true" rows="1" cols="30" />
+                
+                <Textarea v-model="input4"  placeholder="discription detail" :autoResize="true" rows="1" cols="30" />
                
+                <Textarea v-model="input5"  placeholder="sd link this means image" :autoResize="true" rows="1" cols="30" />
+                <Textarea v-model="arrayhead"  placeholder="specificid" :autoResize="true" rows="1" cols="30" />
+                <Textarea v-model="pdflink"  placeholder="pdflink" :autoResize="true" rows="1" cols="30" />
+   
+                <br/>
+                <Button @click="updatesystem()" label="send" raised class="mb-2 mr-2" />
+                <Button @click="fetchsystem()" label="getdoc" raised class="mb-2 mr-2" />
+                <Button @click="clear()" label="clear" raised class="mb-2 mr-2" />
                 <transition-group name="p-message" tag="div">
                     <Message v-for="msg of message" :severity="msg.severity" :key="msg.content">{{ msg.content }}</Message>
                 </transition-group>
-
-            </div> <div v-if="radioValue=='addfault'">
+            </div>
+             <div v-if="radioValue=='addfault'">
                 <h1>Fault</h1>
                 <h3>total {{ this.lastpldata }}</h3> 
                 <Textarea v-model="pl1"  placeholder="fault name" :autoResize="true" rows="5" cols="30" />
@@ -429,7 +453,7 @@
     import db from './firebase.js'
     import { collection,getDocs,doc,getDoc,addDoc,updateDoc, query, where, onSnapshot,setDoc,deleteField} from "firebase/firestore";
 import { getStorage, ref, uploadBytesResumable, getDownloadURL } from "firebase/storage";
-import { getAuth, isSignInWithEmailLink,onAuthStateChanged, signInWithEmailLink,signInWithEmailAndPassword } from "firebase/auth";
+import { getAuth, isSignInWithEmailLink,onAuthStateChanged, signInWithEmailLink,signInWithEmailAndPassword ,updateProfile} from "firebase/auth";
 import { useToast } from 'primevue/usetoast';
 
 
@@ -780,6 +804,22 @@ onAuthStateChanged(auth, (user) => {
   }
 });
         },
+
+       updateProfile(profilename,photourl){
+            const auth = getAuth();
+         
+            updateProfile(auth.currentUser, {
+  displayName:profilename, photoURL: photourl
+}).then(() => {
+  // Profile updated!
+  // ...
+  console.log("success")
+}).catch((error) => {
+  // An error occurred
+  // ...
+  console.log("fail")
+});
+        },
            
         
         async  pdflocation(a,b){
@@ -923,38 +963,48 @@ if (docSnap.exists()) {
 
 async fetchsystem(){
 
+  this.holderstatus="";
+
+ 
+
 try {
 
-const docRef = doc(db, "data","airbussystem");
+    const docRef = doc(db, "data", "system-"+this.aircraftstatus);
 const docSnap = await getDoc(docRef);
 
-if (docSnap.exists() && parseInt(this.pl5)) {
-this.lastsystemdata=parseInt(docSnap.data().lastsystemdata)
-this.pl1=docSnap.data()[parseInt(this.pl5)][0];
-this.pl2=docSnap.data()[parseInt(this.pl5)][1];
-this.pl3=docSnap.data()[parseInt(this.pl5)][2];
-this.pl4=docSnap.data()[parseInt(this.pl5)][3];
+if (docSnap.exists() && parseInt(this.arrayhead)) {
+  this.lastpldata=parseInt(docSnap.data().lastdata)
+  console.log("Document data: fff", docSnap.data()[parseInt(this.arrayhead)]);
+  this.input1=docSnap.data()[parseInt(this.arrayhead)][0];
+  this.input6=docSnap.data()[parseInt(this.arrayhead)][1];
+  this.input2=docSnap.data()[parseInt(this.arrayhead)][2];
+  this.input3=docSnap.data()[parseInt(this.arrayhead)][3];
+  this.input4=docSnap.data()[parseInt(this.arrayhead)][4];
+  this.input5=docSnap.data()[parseInt(this.arrayhead)][5];
+  this.input7=docSnap.data()[parseInt(this.arrayhead)][6];
+  this.pdflink=docSnap.data()[parseInt(this.arrayhead)][7];
 
-this.pltobesigned=docSnap.data()[parseInt(this.pl5)][5];
-
-console.log("pld data is "+docSnap.data()[parseInt(this.pl5)][5])
-
-console.log("this tobesigned holds"+this.pltobesigned)    
-this.holderstatus="fetched system data"
-this.addMessage('success')
 } else {
-// docSnap.data() will be undefined in this case
-console.log("No such amm document!");
-this.holderstatus="no such data"
+  // docSnap.data() will be undefined in this case
+  console.log("No such document!");
 }
 
-
-
+    this.holderstatus="clicked"
+    
 } catch (error) {
-
-this.addMessage(error)
-this.holderstatus="error in the second"
+    
+    this.holderstatus="error in the first"
 }
+
+// below is for each respective data of amm procedure
+
+
+
+
+///////////
+
+
+
 
 
 },
@@ -1371,38 +1421,34 @@ this.addMessage('success')
 
                async updatesystem(){
 
-this.holderstatus="";
-try{
+                this.holderstatus="";
+    try{
 
-    const washingtonRef = doc(db, "data", "airbussystem");
+        const washingtonRef = doc(db, "data", "system-"+this.aircraftstatus);
+        
     
-
-    // Set the "capital" field of the city 'DC'
-    await updateDoc(washingtonRef, {
-       [this.pl5]:[this.pl1,this.pl2,this.pl3,this.pl4,this.pl5,this.pltobesigned,this.systemimagelink]
-    });
-
-    if(parseInt(this.pl5)<=parseInt(this.lastsystemdata)){
-
-    }else{
+        // Set the "capital" field of the city 'DC'
         await updateDoc(washingtonRef, {
-       lastsystemdata:this.pl5
-    });
-    this.lastsystemdata=this.pl5
+           [this.arrayhead]:[this.input1,this.input6,this.input2,this.input3,this.input4,this.input5,this.arrayhead,this.pdflink]
+        });
+            console.log("array head caled by "+this.arrayhead)
+        if(parseInt(this.arrayhead)<=parseInt(this.lastpldata)){
+
+        }else{
+            await updateDoc(washingtonRef, {
+           lastdata:this.arrayhead
+        });
+        this.lastpldata=this.arrayhead
+        }
+       
+    this.holderstatus=this.success
+    this.addMessage('success')
+    }catch(e){
+        
+        this.holderstatus=this.error
+        this.addMessage('error')
     }
-   
-this.holderstatus=this.success
-this.addMessage('success')
-}catch(e){
-    this.addMessage('error')
-    this.holderstatus=this.error
-
-}
-  
-
-
-
-
+      
 
            },
 
@@ -1887,6 +1933,8 @@ if (docSnap.exists() && parseInt(this.arrayhead)) {
     data(){
     
         return{
+          profilename:"",
+          photourl:"",
           systemimagelink:"",
           notificationone:"",
           notificationtwo:"",

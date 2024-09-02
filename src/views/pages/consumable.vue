@@ -19,8 +19,9 @@
                         <Button severity="primary" label="Ok" @click="close()" icon="pi pi-check"  />
                     </template>
                 </Dialog>
+                <h3 class="red">ALWAYS DOUBLE CHECK WITH THE MANUAL AND  MAINTENIX </h3>
                              <div class="col-12 mb-2 lg:col-4 lg:mb-0">
-        
+               
     <h1 >{{  Object.keys(filteredBlogs).length }} result </h1>
                             <InputText v-model="search" type="text" placeholder="Search"></InputText>
                           
@@ -589,5 +590,8 @@ this.showSuccess(a)
    }
    #text2{
     color: white !important;
+   }
+   .red{
+    color:red;
    }
     </style>

@@ -1,8 +1,40 @@
 <script setup>
-import { ref } from 'vue';
-
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
+import { getAuth, isSignInWithEmailLink,onAuthStateChanged, signInWithEmailLink,signInWithEmailAndPassword } from "firebase/auth";
 import AppMenuItem from './AppMenuItem.vue';
-
+import db from './firebase.js'
+const model2=ref([
+{
+       
+        items: [
+          //  {
+             //   label: 'Landing',
+             //   icon: 'pi pi-fw pi-globe',
+             //   to: '/landing'
+           // },
+          
+           
+           
+          //  {
+          //      label: 'Not Found',
+          //      icon: 'pi pi-fw pi-exclamation-circle',
+           //     to: '/pages/notfound'
+           // },
+           // {
+           //     label: 'Empty',
+           //     icon: 'pi pi-fw pi-circle-off',
+           //     to: '/pages/empty'
+           // },
+            {
+                label: 'Main control',
+                icon: 'pi pi-fw pi-bookmark',
+                to: '/pages/maincontrol'
+            },
+            
+           
+        ]
+    },
+])
 const model = ref([
     {
         label: 'Home',
@@ -68,11 +100,7 @@ const model = ref([
            //     icon: 'pi pi-fw pi-circle-off',
            //     to: '/pages/empty'
            // },
-            {
-                label: 'Main control',
-                icon: 'pi pi-fw pi-bookmark',
-                to: '/pages/maincontrol'
-            },
+            
              {
                 label: 'Manual',
                 icon:'pi pi-fw pi-exclamation-circle',
@@ -151,15 +179,45 @@ const model = ref([
     },*/ 
   
 ]);
+const email=ref("");
+onMounted(() => {
+   
+  
+   auth();
+});
+
+async function auth(){
+    const auth = getAuth();
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    
+    email.value=auth.currentUser.email
+    console.log(email.value)
+    // ...
+  } else {
+ 
+  }
+});
+
+}
 </script>
 
 <template>
     <ul class="layout-menu">
         <template v-for="(item, i) in model" :key="item">
+            
             <app-menu-item v-if="!item.separator" :item="item" :index="i"></app-menu-item>
             <li v-if="item.separator" class="menu-separator"></li>
         </template>
-      
+        <div v-if="email=='dawit@gmail.com'">
+            <template  v-for="(item, i) in model2" :key="item">
+            
+            <app-menu-item v-if="!item.separator" :item="item" :index="i"></app-menu-item>
+            <li v-if="item.separator" class="menu-separator"></li>
+        </template>
+        </div>
+       
+       
     </ul>
 </template>
 
