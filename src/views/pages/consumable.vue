@@ -6,7 +6,7 @@
                       
                         <div v-if="display">
                             <Dialog overlay-color="black" header="Explanation" v-model:visible="dialogshow" :breakpoints="{ '960px': '75vw' }" :style="{ width: '60vw' }" :modal="true">
-                                <h5>consumable Image</h5>
+                                <h5>id = {{ dialogid }}</h5>
                 <div >
                     <Image  v-if="dialogimage != ' ' && dialogimage != ''  && dialogimage != null " class="profile" :src="dialogimage" alt="Image" width="250" preview />
                 </div>
@@ -19,7 +19,9 @@
                         <Button severity="primary" label="Ok" @click="close()" icon="pi pi-check"  />
                     </template>
                 </Dialog>
-                <h3 class="red">ALWAYS DOUBLE CHECK WITH THE MANUAL AND  MAINTENIX </h3>
+                <Message severity="error" :closable=false>ALWAYS DOUBLE CHECK WITH THE MANUAL AND  MAINTENIX  </Message>
+              
+                
                              <div class="col-12 mb-2 lg:col-4 lg:mb-0">
                
     <h1 >{{  Object.keys(filteredBlogs).length }} result </h1>
@@ -34,25 +36,22 @@
                          <br/>
                         <div  v-for="blog in filteredBlogs"  class="filteredblogs">
                <div v-if="(blog.specificid <= second && blog.specificid > first )||search!=''">
-                            <div   class="card " c>
+                            <div   class="card" >
                     <div class="">
                         
-                        <div >
-                            <div>
-    
-                                
-                            </div>
-                      
-                        <p> id ={{ blog.specificid }} </p> 
-                            <h3 > <span id="text"  class=" text-500 font-medium mb-3 white">{{ blog.ammtitle }}</span> </h3>
-                            <span id="text2" class="block text-500 font-medium mb-3">{{ blog.amm }}</span>
+                
                           
-                        </div>
+                      
+                       
+                            <h6  > <span id="text"  >{{ blog.ammtitle }}</span> </h6>
+                            <span id="text2" class="block text-100 font-small mb-3">{{ blog.amm }}</span>
+                          
+                       
                        
                     </div>
                    
     
- <Button @click="show(blog.tobesigned,blog.sd)" label="more info"  severity="violet"  raised class="mb-2 mr-2" /> 
+ <Button @click="show(blog.tobesigned,blog.sd,blog.specificid)" label="more info" class="button"  severity="violet"  raised size="small" /> 
                     
                     
                  
@@ -61,8 +60,7 @@
                   
                     
                  
-                   
-                <br/>
+              
                    
                 </div>
                </div>
@@ -392,9 +390,10 @@
     
     },
     methods :{ 
-        show(data,image){
+        show(data,image,id){
            this.dialogdata=data
            this.dialogimage=image
+           this.dialogid=id
            this.dialogshow=true
         },
         close(){
@@ -500,6 +499,7 @@ this.showSuccess(a)
     data(){
     
         return{
+            dialogid:"",
             dialogimage:"",
             dialogdata:"",
             dialogshow:false,
@@ -563,8 +563,8 @@ this.showSuccess(a)
         clear:both;
     }
     .filteredblogs{
-
-        margin-bottom: 10px;
+        
+        margin-bottom: 3px;
     }
     .buttoncolor{
 
@@ -581,17 +581,25 @@ this.showSuccess(a)
     margin-left: 30%;
    }
    .card{
-    
-    background-color: rgb(88, 141, 88);
+    font-size: 90%;
+    background-color: rgb(153, 83, 83);
     color:white !important;
+    padding: 2%;
    }
    #text{
     color: white !important;
+    
    }
    #text2{
     color: white !important;
+    font-size: 95%;
    }
    .red{
     color:red;
    }
+   .id{
+    border: 1px solid red;
+   
+   }
+   
     </style>

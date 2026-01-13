@@ -16,7 +16,7 @@ const signedin=ref(false);
 const calendarValue = ref(null);
 const router = useRouter();
 const headvalue=ref("");
-const email=ref("");
+const email=ref("null");
 const name=ref("");
 const photourl=ref("");
 const emailfinal=ref("");
@@ -162,20 +162,20 @@ const isOutsideClicked = (event) => {
                 </div>
 
                 </Dialog>
-        <button class="p-link layout-menu-button layout-topbar-button" @click="onMenuToggle()">
+        <button  class="p-link layout-menu-button layout-topbar-button" @click="onMenuToggle()">
             <i class="pi pi-bars"></i>
         </button>
       
-        <button class="p-link layout-topbar-menu-button layout-topbar-button" @click="onTopBarMenuButton()">
+        <button v-if="email!='null'" class="p-link layout-topbar-menu-button layout-topbar-button" @click="onTopBarMenuButton()">
             <i class="pi pi-ellipsis-v"></i>
         </button>
 
         <div   class="layout-topbar-menu" :class="topbarMenuClasses">
-            <div @click="open()" class="flex align-items-center flex-column sm:flex-row">
+            <div v-if="email!='null'" @click="open()" class="flex align-items-center flex-column sm:flex-row">
                     <Chip :label=name :image=photourl class="mr-2 mb-2" ></Chip>
  </div>
           
-            <button @click="onProfile()" class="p-link layout-topbar-button">
+            <button v-if="email!='null'" @click="onProfile()" class="p-link layout-topbar-button">
                 <i class="pi pi-user"></i>
                 <span>Profile</span>
             </button>

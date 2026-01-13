@@ -29,7 +29,7 @@ const model2=ref([
                 label: 'Main control',
                 icon: 'pi pi-fw pi-bookmark',
                 to: '/pages/maincontrol'
-            },
+            }
             
            
         ]
@@ -106,9 +106,14 @@ const model = ref([
                 icon:'pi pi-fw pi-exclamation-circle',
                 to: '/pages/manual'
             },{
-                label: 'PL (level 1)',
+                label: 'PL (airbus)',
                 icon:'pi pi-fw pi-exclamation-circle',
                 to: '/pages/pl'
+            }
+            ,{
+                label: 'PL (boeing 777)',
+                icon:'pi pi-fw pi-exclamation-circle',
+                to: '/pages/plboeing'
             },{
                 label: 'System ( advanced )',
                 icon:'pi pi-fw pi-exclamation-circle',
@@ -129,7 +134,12 @@ const model = ref([
                 label: 'consumable',
                 icon:'pi pi-fw pi-exclamation-circle',
                 to: '/pages/consumable'
-            }
+            },
+            {
+                label: 'About',
+                icon: 'pi pi-fw pi-bookmark',
+                to: '/pages/landing'
+            },
            
         ]
     },
@@ -179,7 +189,7 @@ const model = ref([
     },*/ 
   
 ]);
-const email=ref("");
+const email=ref("null");
 onMounted(() => {
    
   
@@ -206,7 +216,7 @@ onAuthStateChanged(auth, (user) => {
     <ul class="layout-menu">
         <template v-for="(item, i) in model" :key="item">
             
-            <app-menu-item v-if="!item.separator" :item="item" :index="i"></app-menu-item>
+            <app-menu-item v-if="!item.separator && email!='null'" :item="item" :index="i"></app-menu-item>
             <li v-if="item.separator" class="menu-separator"></li>
         </template>
         <div v-if="email=='dawit@gmail.com'">
@@ -219,6 +229,10 @@ onAuthStateChanged(auth, (user) => {
        
        
     </ul>
+   
 </template>
+
+  
+
 
 <style lang="scss" scoped></style>

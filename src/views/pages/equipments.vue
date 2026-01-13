@@ -6,7 +6,7 @@
                       
                         <div v-if="display">
                             <Dialog header="Explanation" v-model:visible="dialogshow" :breakpoints="{ '960px': '75vw' }" :style="{ width: '60vw' }" :modal="true">
-                                <h5>Equipment Image</h5>
+                                <h5>id = {{ dialogid }}</h5>
                 <div >
                     <Image  v-if="dialogimage != ' ' && dialogimage != ''  && dialogimage != null " class="profile" :src="dialogimage" alt="Image" width="250" preview />
                 </div>
@@ -42,16 +42,17 @@
                                 
                             </div>
                       
-                        <p> id ={{ blog.specificid }} </p> 
-                            <h3 > <span class=" text-500 font-medium mb-3">{{ blog.ammtitle }}</span> </h3>
-                            <span class="block text-500 font-medium mb-3">{{ blog.amm }}</span>
+                     
+                            
+                        <h6  > <span id="text"  >{{ blog.ammtitle }}</span> </h6>
+                        <span id="text2" class="block text-500 font-small mb-3">{{ blog.amm }}</span>
                           
                         </div>
                        
                     </div>
                    
     
- <Button @click="show(blog.tobesigned,blog.sd)" label="how to use the equipment"  severity="info"  raised class="mb-2 mr-2" /> 
+ <Button @click="show(blog.tobesigned,blog.sd,blog.specificid)" label="how to use the equipment"  severity="info"  raised class="mb-2 mr-2" /> 
                     
                     
                  
@@ -391,9 +392,10 @@
     
     },
     methods :{ 
-        show(data,image){
+        show(data,image,id){
            this.dialogdata=data
            this.dialogimage=image
+           this.dialogid=id
            this.dialogshow=true
         },
         close(){
@@ -499,6 +501,7 @@ this.showSuccess(a)
     data(){
     
         return{
+            dialogid:"",
             dialogimage:"",
             dialogdata:"",
             dialogshow:false,
@@ -579,5 +582,19 @@ this.showSuccess(a)
    
     margin-left: 30%;
    }
-   
+   #text{
+    color: white !important;
+    
+   }
+   #text2{
+    color: white !important;
+    font-size: 95%;
+   }
+   .card{
+    font-size: 90%;
+    background-color: rgb(88, 141, 88);
+    color:white !important;
+    padding: 0.3%;
+    padding-left: 1%;
+   }
     </style>

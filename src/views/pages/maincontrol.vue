@@ -43,6 +43,12 @@
                             <label for="option3">detailmanual</label>
                         </div>
                     </div>
+                     <div class="col-12 md:col-4">
+                        <div class="field-radiobutton mb-0">
+                            <RadioButton id="option3" name="option" value="addplboeing" v-model="radioValue" />
+                            <label for="option3">addplboeing</label>
+                        </div>
+                    </div>
                     <div class="col-12 md:col-4">
                         <div class="field-radiobutton mb-0">
                             <RadioButton id="option3" name="option" value="addpl" v-model="radioValue" />
@@ -152,9 +158,9 @@
                 <h3>total {{ this.lastdata }}</h3> 
                         <Textarea v-model="arrayhead"  placeholder="arrayhead" :autoResize="true" rows="1" cols="30" />
                      
-                       <Textarea v-model="input6"  placeholder="head title" :autoResize="true" rows="1" cols="30" />
+                       <Textarea v-model="input6"  placeholder="title" :autoResize="true" rows="1" cols="30" />
            
-                <Textarea v-model="input1"  placeholder="mma title" :autoResize="true" rows="1" cols="30" />
+                <Textarea v-model="input1"  placeholder="search data logic" :autoResize="true" rows="1" cols="30" />
    
 
 
@@ -162,11 +168,9 @@
                 
                 <Textarea v-model="input3"  placeholder="amm link" :autoResize="true" rows="1" cols="30" />
                 
-                <Textarea v-model="input4"  placeholder="mipdlink" :autoResize="true" rows="1" cols="30" />
+                <Textarea v-model="input4"  placeholder="voice link" :autoResize="true" rows="1" cols="30" />
                
-                <Textarea v-model="input5"  placeholder="sd link" :autoResize="true" rows="1" cols="30" />
-                <Textarea v-model="arrayhead"  placeholder="specificid" :autoResize="true" rows="1" cols="30" />
-                <Textarea v-model="pdflink"  placeholder="pdflink" :autoResize="true" rows="1" cols="30" />
+                  <Textarea v-model="pdflink"  placeholder="pdflink" :autoResize="true" rows="1" cols="30" />
    
                 <br/>
                 <Button @click="adddata()" label="send" raised class="mb-2 mr-2" />
@@ -190,8 +194,7 @@
                 
         <h1>ipd</h1>
                 <h3>total {{ this.lastpldata }}</h3> 
-                        <Textarea v-model="arrayhead"  placeholder="arrayhead" :autoResize="true" rows="1" cols="30" />
-                     
+                       
                        <Textarea v-model="input6"  placeholder="head title remember to put partno" :autoResize="true" rows="1" cols="30" />
            
                 <Textarea v-model="input1"  placeholder="ipd title to be searched" :autoResize="true" rows="1" cols="30" />
@@ -258,6 +261,28 @@
                     <Message v-for="msg of message" :severity="msg.severity" :key="msg.content">{{ msg.content }}</Message>
                 </transition-group>
             </div>
+               <div v-if="radioValue=='addplboeing'">
+                <h1>pl boeing</h1>
+                <h3>total {{ this.lastpldata }}</h3> 
+                <Textarea v-model="pl1"  placeholder="plname" :autoResize="true" rows="5" cols="30" />
+               <Textarea v-model="pl2"  placeholder="pltitle" :autoResize="true" rows="5" cols="30" />
+                 <Textarea v-model="pl3"  placeholder="plamm" :autoResize="true" rows="5" cols="30" />
+                 <Textarea v-model="pl6"  placeholder="discription" :autoResize="true" rows="1" cols="30" />
+                
+                <Textarea v-model="pl4"  placeholder="voice link" :autoResize="true" rows="5" cols="30" />
+                 <Textarea v-model="pl5"  placeholder="plid" :autoResize="true" rows="5" cols="30" />
+                 <Textarea v-model="pltobesigned"  placeholder="ptobesigned" :autoResize="true" rows="5" cols="30" />
+                <br/>
+                <Button @click="fetchplboeing()" label="fetchpl" raised class="mb-2 mr-2" />
+                <Button @click="updateplboeing()" label="updatepl" raised class="mb-2 mr-2" />
+                <Button @click="clear()" label="clear" raised class="mb-2 mr-2" />
+               
+                <transition-group name="p-message" tag="div">
+                    <Message v-for="msg of message" :severity="msg.severity" :key="msg.content">{{ msg.content }}</Message>
+                </transition-group>
+
+            </div>
+
                  <div v-if="radioValue=='addpl'">
                 <h1>pl</h1>
                 <h3>total {{ this.lastpldata }}</h3> 
@@ -266,7 +291,7 @@
                  <Textarea v-model="pl3"  placeholder="plamm" :autoResize="true" rows="5" cols="30" />
                  <Textarea v-model="pl6"  placeholder="discription" :autoResize="true" rows="1" cols="30" />
                 
-                <Textarea v-model="pl4"  placeholder="plsd" :autoResize="true" rows="5" cols="30" />
+                <Textarea v-model="pl4"  placeholder="voice link" :autoResize="true" rows="5" cols="30" />
                  <Textarea v-model="pl5"  placeholder="plid" :autoResize="true" rows="5" cols="30" />
                  <Textarea v-model="pltobesigned"  placeholder="ptobesigned" :autoResize="true" rows="5" cols="30" />
                 <br/>
@@ -294,11 +319,11 @@
 
                 <Textarea v-model="input2"  placeholder="short discription" :autoResize="true" rows="1" cols="30" />
                 
-                <Textarea v-model="input3"  placeholder="mipd link" :autoResize="true" rows="1" cols="30" />
+                <Textarea v-model="input3"  placeholder="sd chapter link" :autoResize="true" rows="1" cols="30" />
                 
                 <Textarea v-model="input4"  placeholder="discription detail" :autoResize="true" rows="1" cols="30" />
                
-                <Textarea v-model="input5"  placeholder="sd link this means image" :autoResize="true" rows="1" cols="30" />
+                <Textarea v-model="input5"  placeholder="voice" :autoResize="true" rows="1" cols="30" />
                 <Textarea v-model="arrayhead"  placeholder="specificid" :autoResize="true" rows="1" cols="30" />
                 <Textarea v-model="pdflink"  placeholder="pdflink" :autoResize="true" rows="1" cols="30" />
    
@@ -1008,6 +1033,44 @@ if (docSnap.exists() && parseInt(this.arrayhead)) {
 
 
 },
+async fetchplboeing(){
+
+    try {
+
+const docRef = doc(db, "data","plboeing");
+const docSnap = await getDoc(docRef);
+
+if (docSnap.exists() && parseInt(this.pl5)) {
+this.lastpldata=parseInt(docSnap.data().lastpldata)
+    this.pl1=docSnap.data()[parseInt(this.pl5)][0];
+    this.pl2=docSnap.data()[parseInt(this.pl5)][1];
+    this.pl3=docSnap.data()[parseInt(this.pl5)][2];
+    this.pl4=docSnap.data()[parseInt(this.pl5)][3];
+    this.pl6=docSnap.data()[parseInt(this.pl5)][6];
+    
+    this.pltobesigned=docSnap.data()[parseInt(this.pl5)][5];
+    
+ console.log("pld data is "+docSnap.data()[parseInt(this.pl5)][5])
+
+ console.log("this tobesigned holds"+this.tobesigned)    
+    this.holderstatus="fetched pl data"
+    this.addMessage('success')
+} else {
+// docSnap.data() will be undefined in this case
+console.log("No such amm document!");
+this.holderstatus="no such data"
+}
+
+
+
+} catch (error) {
+
+    this.addMessage('error')
+this.holderstatus="error in the second"
+}
+
+
+},
 async fetchpl(){
 
     try {
@@ -1273,6 +1336,43 @@ console.log(error)
 }
 this.uploading=false
 },
+
+async updateplboeing(){
+
+    this.holderstatus="";
+    try{
+
+        const washingtonRef = doc(db, "data", "plboeing");
+        
+    
+        // Set the "capital" field of the city 'DC'
+        await updateDoc(washingtonRef, {
+           [this.pl5]:[this.pl1,this.pl2,this.pl3,this.pl4,this.pl5,this.pltobesigned,this.pl6]
+        });
+
+        if(parseInt(this.pl5)<=parseInt(this.lastpldata)){
+
+        }else{
+            await updateDoc(washingtonRef, {
+           lastpldata:this.pl5
+        });
+        this.lastpldata=this.pl5
+        }
+       
+    this.holderstatus=this.success
+    this.addMessage('success')
+    }catch(e){
+        this.addMessage('error')
+        this.holderstatus=this.error
+
+    }
+      
+
+
+
+
+
+               },
 async updatepl(){
 
     this.holderstatus="";

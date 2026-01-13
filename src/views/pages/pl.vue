@@ -47,15 +47,10 @@
                   
                     
                  
-                 
-                <Button v-if="blog.sd !=' ' && blog.sd !='null' && blog.sd !=''"  label="SD"  severity="info" @click="signsd(blog.amm)"  raised class="mb-2 mr-2" /> 
-                  
-                    
-                    <RouterLink :to="`/pages/pldetail/${blog.specificid}`" target="_blank">
-                        <Button label="MORE"   raised class="mb-2 mr-2 buttoncolor" />
-    
-                    </RouterLink>
                
+                 
+                <a v-if="blog.sd != ' ' && blog.sd !='null' && blog.sd!='' " :href= blog.sd target="_blank"> <Button label="voice" severity="info"     raised class="mb-2 mr-2" /> </a>
+            
                     <Button v-if="blog.tobesigned != ' ' && blog.tobesigned != 'null' && blog.tobesigned != 'NULL'" icon="pi  pi-copy" @click="signpl(blog.tobesigned)" label="copy" raised class="mb-2 mr-2" />
                    
                   

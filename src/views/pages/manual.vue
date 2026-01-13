@@ -27,24 +27,22 @@
                             
                         </div>
                     <p> id ={{ blog.specificid }} </p> 
-                       <h3 > <span class="block text-500 font-medium mb-3">{{ blog.ammtitle }}</span> </h3>
-                        <span class="block text-500 font-medium mb-3">{{ blog.abbrivation }}</span>
+                    <h6  > <span id="text"  >{{ blog.ammtitle }}</span> </h6>
+                    <span id="text2" class="block text-100 font-small mb-3">{{ blog.abbrivation }}</span>
+                         
                        
                     </div>
                    
                 </div>
-                 <Button v-if="blog.amm !=' ' && blog.amm !='null' && blog.amm !=''" label="AMM" @click="signamm(blog.amm)" severity="danger"  raised class="mb-2 mr-2" /> 
+                 <Button v-if="blog.amm !=' ' && blog.amm !='null' && blog.amm !=''" label="AMM" @click="signamm(blog.amm)" severity="danger" size="small"  raised class="mb-2 mr-2" /> 
                 
                   
-                <Button v-if="blog.sd !=' ' && blog.sd !='null' && blog.sd !=''"  label="SD"  severity="info" @click="signsd(blog.amm)"  raised class="mb-2 mr-2" /> 
+                <Button v-if="blog.sd !=' ' && blog.sd !='null' && blog.sd !=''"  label="SD"  severity="info" @click="signsd(blog.amm)"  size="small"  raised class="mb-2 mr-2" /> 
                 
                 
-                <RouterLink v-if="blog.specificid != ' ' && blog.specificid !='null' && blog.specificid !='' && blog.pdf != ' ' && blog.pdf !='null' && blog.pdf !='' " :to="`/pages/detailmma/${blog.specificid}`" target="_blank">
-                    <Button  label="MORE" severity="primary"  raised class="mb-2 mr-2 buttoncolor" />
-
-                </RouterLink>
-
-                <a v-if="blog.pdf != ' ' && blog.pdf !='null' && blog.pdf !='' " :href= blog.pdf target="_blank"> <Button label="pdf" severity="warning"   raised class="mb-2 mr-2" /> </a>
+           
+                <a v-if="blog.pdf != ' ' && blog.mipd !='null' && blog.mipd !='' " :href= blog.mipd target="_blank"> <Button label="Voice" severity="info"  size="small"   raised class="mb-2 mr-2" /> </a>
+                <a v-if="blog.pdf != ' ' && blog.pdf !='null' && blog.pdf !='' " :href= blog.pdf target="_blank"> <Button label="pdf" severity="warning"  size="small"   raised class="mb-2 mr-2" /> </a>
               
             <br/>
                
@@ -453,4 +451,20 @@ button{
 
         margin-bottom: 10px;
     }
+
+    .card{
+    font-size: 90%;
+    background-color: rgb(51, 89, 114);
+    color:white !important;
+    padding: 0.5%;
+    padding-left: 1%;
+   }
+   #text{
+    color: white !important;
+    
+   }
+   #text2{
+    color: white !important;
+    font-size: 95%;
+   }
 </style>

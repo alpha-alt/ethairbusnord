@@ -5,8 +5,10 @@
                         </div>
                       
                         <div v-if="display">
+                         
                             <Dialog header="Explanation" v-model:visible="dialogshow" :breakpoints="{ '960px': '75vw' }" :style="{ width: '60vw' }" :modal="true">
-                    <p class="line-height-3 m-0">
+                              <h4> id = {{ dialogid }}</h4>
+                                <p class="line-height-3 m-0">
                         {{ dialogdata }}
                      </p>
                     
@@ -37,20 +39,21 @@
                                 
                             </div>
                            
-                        <p> id ={{ blog.specificid }} </p> 
-                           <h3 > <span class=" text-500 font-medium mb-3">{{ blog.ammtitle }}</span> </h3>
-                            <span class="block text-500 font-medium mb-3">{{ blog.amm }}</span>
+                    
+                        <h6  > <span id="text"  >{{ blog.ammtitle }}</span> </h6>
+                        <span id="text2" class="block text-500 font-small mb-3">{{ blog.amm }}</span>
                           
                         </div>
                        
                     </div>
                    
     
-                    <Button label="Fault Discripiton" @click="show(blog.tobesigned)" severity="danger"  raised class="mb-2 mr-2" />                 
-  <Button label="Fault Isolation"  severity="primary"  raised class="mb-2 mr-2" /> 
+                    <Button label="Fault Discripiton" @click="show(blog.tobesigned,blog.specificid)" severity="danger" size="small" raised class="mb-2 mr-2" />                 
+
+  <Button v-if="blog.sd !=' ' && blog.sd !='null' && blog.sd !='' && aircraftstatus=='airbus' " label="airbus "   severity="pink" @click="signsd(blog.sd)" size="small" raised class="mb-2 mr-2" />              
                     
-                    
-                 
+  <Button v-else label="boeing "   severity="pink" @click="signsd(blog.sd)" size="small" raised class="mb-2 mr-2" />              
+             
       
 
                   
@@ -75,13 +78,16 @@
     import { collection,getDocs,doc,getDoc,addDoc,updateDoc, query, where, onSnapshot,setDoc} from "firebase/firestore";
     import Paginator from 'primevue/paginator';
     import { useToast } from 'primevue/usetoast';
+    import { getAuth, isSignInWithEmailLink,onAuthStateChanged, signInWithEmailLink,signInWithEmailAndPassword } from "firebase/auth";
 
+  
+    
   
     export default {
     
     created (){
-    
-
+        this.checkAuthentication() 
+        
        this.interval=setInterval(this.testInterval,200)
     //this.aircrafttype()
     this.click()
@@ -389,6 +395,48 @@
     
     },
     methods :{ 
+
+        
+        signsd(a){
+          
+
+            navigator.clipboard.writeText(a.toUpperCase())
+            if(this.aircraftstatus=='airbus')
+            {  this.toast.add({ severity: 'info', summary:"now paste to airbusworld or airnav mp", detail: '', life: 3000 });
+    
+
+            }else{
+                this.toast.add({ severity: 'warn', summary:"now paste to toolbox aipc", detail: '', life: 3000 });
+    
+            }
+        },
+            checkAuthentication(){
+            const auth = getAuth();
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    this.email=auth.currentUser.email
+   
+    
+    // User is signed in, see docs for a list of available properties
+    // https://firebase.google.com/docs/reference/js/auth.user
+    const uid = user.uid;
+    console.log("usser dat is "+this.email.split('@')[0]
+    )
+    this.emailfinal=this.email.split('@')[0]
+    this.isLoggedIn=true
+    this.interval=setInterval(this.testInterval,200)
+this.aircrafttype()
+    // ...
+  } else {
+    // User is signed out
+    // ...
+    this.isLoggedIn=false
+    this.$router.replace('/pages/login2')
+    this.showError()
+  }
+});
+
+        },
         scrolltoend(){
             this.$refs.bottomEl?.scrollIntoView({ behavior: 'smooth' });
         },
@@ -427,26 +475,29 @@ this.showSuccess(a)
             }
             this.value = newValue;
        }, 
-       show(data){
+       show(data,id){
         this.dialogdata=data
+        this.dialogid=id
            this.dialogshow=true
        },
         async aircrafttype(){
-        try{
-            const washingtonRef = doc(db, "data", "aircraft");
-            const docSnap = await getDoc(washingtonRef);
-    
-    if (docSnap.exists()) {
-      this.aircraftstatus=docSnap.data().status
-      this.click()
-    } else {
-      // docSnap.data() will be undefined in this case
-      console.log("No such document!");
+            console.log("aircraft type called")
+    try{
+        const washingtonRef = doc(db, "data","users");
+        const docSnap = await getDoc(washingtonRef);
+
+if (docSnap.exists()) {
+    console.log("god the document with data " +docSnap.data()[this.email])
+  this.aircraftstatus=docSnap.data()[this.emailfinal]
+  this.click()
+} else {
+  // docSnap.data() will be undefined in this case
+  console.log("No such document!");
+}
+  
+    }catch(e){
+       this.holderstatus=e
     }
-      
-        }catch(e){
-           this.holderstatus=e
-        }
     },
     close(){
            this.dialogshow=false
@@ -496,6 +547,7 @@ this.showSuccess(a)
     data(){
     
         return{
+            dialogid:"",
             dialogshow:false,
             dialogdata:"",
              toast : useToast(),
@@ -570,6 +622,21 @@ this.showSuccess(a)
 
     margin-left: 2%;
    
+   }
+   #text{
+    color: white !important;
+    
+   }
+   #text2{
+    color: white !important;
+    font-size: 95%;
+   }
+   .card{
+    font-size: 90%;
+    background-color: rgb(103, 82, 129);
+    color:white !important;
+    padding: 0.5%;
+    padding-left: 1%;
    }
    
     </style>

@@ -13,7 +13,7 @@ const router = createRouter({
 
                     
                     name: 'dashboard',
-                    component: () => import('@/views/Dashboard.vue')
+                    component: () => import('@/views/pages/NotFound.vue')
                 },
                 {
                     path: '/uikit/formlayout',
@@ -39,6 +39,11 @@ const router = createRouter({
                     path: '/pages/mipd',
                     name: 'mipd',
                     component: () => import('@/views/pages/mipd.vue')
+                },
+                {
+                    path: '/pages/plboeing',
+                    name: 'pl boeing',
+                    component: () => import('@/views/pages/plboeing.vue')
                 },
                 {
                     path: '/pages/equipments',
@@ -215,7 +220,7 @@ const router = createRouter({
             ]
         },
         {
-            path: '/landing',
+            path: '/pages/landing',
             name: 'landing',
             component: () => import('@/views/pages/Landing.vue')
         },

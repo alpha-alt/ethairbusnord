@@ -75,7 +75,7 @@ const getSeverity = (status) => {
 
         <div class="col-12">
             <div class="card">
-                <h5>AMT batch 239</h5>
+                <h5> <del>AMT </del> LHM batch 239</h5>
                 <Galleria :value="images" :responsiveOptions="galleriaResponsiveOptions" :numVisible="7"
                     :circular="true"     :showThumbnails="false" :showIndicators="true" containerStyle="max-width: 800px; margin: auto">
                     <template #item="slotProps">

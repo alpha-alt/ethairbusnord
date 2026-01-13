@@ -4,10 +4,8 @@
                         </div>
                         <div v-if="display">
                             <Dialog header="Explanation" v-model:visible="dialogshow" :breakpoints="{ '960px': '75vw' }" :style="{ width: '60vw' }" :modal="true">
-                                <h5>component Image</h5>
-                <div >
-                    <Image  v-if="dialogimage != ' ' && dialogimage != ''  && dialogimage != null " class="profile" :src="dialogimage" alt="Image" width="150" height="100" preview />
-                </div>
+                                <h5>id = {{ dialogid }}</h5>
+                
                                 <p class="line-height-3 m-0">
                         {{ dialogdata }}
                        
@@ -37,26 +35,24 @@
     
                                 
                             </div>
-                        <p> id ={{ blog.specificid }} </p> 
-                           <h3 > <span class="block text-500 font-medium mb-3">{{ blog.ammtitle }}</span> </h3>
-                            <span class="block text-500 font-medium mb-3">{{ blog.abbrivation }}</span>
+                        
+                        <h6  > <span id="text"  >{{ blog.ammtitle }}</span> </h6>
+                        <span id="text2" class="block text-500 font-small mb-3">{{ blog.abbrivation }}</span>
                            
                         </div>
                        
                     </div>
-                     <Button v-if="blog.amm !=' ' && blog.amm !='null' && blog.amm !=''" label="More"  @click="show(blog.mipd,blog.sd)" severity="green"  raised class="mb-2 mr-2" /> 
+                     <Button v-if="blog.mipd !=' ' && blog.mipd !='null' && blog.mipd !=''" label="More"  @click="show(blog.mipd,blog.sd,blog.specificid)" severity="green" size="small" raised class="mb-2 mr-2" /> 
            
                     
                       
                     
-                    <Button v-if="blog.sd !=' ' && blog.sd !='null' && blog.sd !='' && this.aircraftstatus=='airbus'"  label="airbus sd"  severity="info" @click="signsd(blog.amm)"  raised class="mb-2 mr-2" /> 
+                    <Button v-if="blog.amm !=' ' && blog.amm !='null' && blog.amm !='' && this.aircraftstatus=='airbus'"  label="airbus sd"  severity="pink" @click="signsd(blog.amm)" size="small" raised class="mb-2 mr-2" /> 
                     
-                    <Button v-if="blog.sd !=' ' && blog.sd !='null' && blog.sd !='' && (this.aircraftstatus=='boeing300'||this.aircraftstatus=='boeingf'||this.aircraftstatus=='boeing200')"  label="toolbox ipd"  severity="info" @click="signsd(blog.amm)"  raised class="mb-2 mr-2" /> 
+                    <Button v-if="blog.amm !=' ' && blog.amm !='null' && blog.amm !='' && (this.aircraftstatus=='boeing300'||this.aircraftstatus=='boeingf'||this.aircraftstatus=='boeing200')" size="small"  label="toolbox ipd"  severity="info" @click="signsd(blog.amm)"  raised class="mb-2 mr-2" /> 
                 
-                    <RouterLink v-if="blog.specificid != ' ' && blog.specificid !='null' && blog.specificid !='' && blog.pdf != ' ' && blog.pdf !='null' && blog.pdf !='' " :to="`/pages/detailmma/${blog.specificid}`" target="_blank">
-                        <Button  label="MORE" severity="primary"  raised class="mb-2 mr-2 buttoncolor" />
-    
-                    </RouterLink>
+                    <a v-if="blog.sd != ' ' && blog.sd !='null' && blog.sd !='' " :href= blog.sd target="_blank"> <Button label="voice" severity="info"   raised class="mb-2 mr-2" /> </a>
+                  
     
                     <a v-if="blog.pdf != ' ' && blog.pdf !='null' && blog.pdf !='' " :href= blog.pdf target="_blank"> <Button label="pdf" severity="warning"   raised class="mb-2 mr-2" /> </a>
                   
@@ -247,9 +243,10 @@
     
     },
     methods :{
-        show(data,image){
+        show(data,image,id){
            this.dialogdata=data
            this.dialogimage=image
+           this.dialogid=id
            this.dialogshow=true
         },
         close(){
@@ -408,6 +405,7 @@
     data(){
     
         return{
+            dialogid:"",
             message:[],
             dialogdata:"",
             dialogimage:"",
@@ -496,5 +494,19 @@
     border-radius: 20px;
     padding:2px;
     background-color: red;
-  }
+  } .card{
+    font-size: 90%;
+    background-color: rgb(52, 167, 100);
+    color:white !important;
+    padding: 0.5%;
+    padding-left: 1%;
+   }
+   #text{
+    color: white !important;
+    
+   }
+   #text2{
+    color: white !important;
+    font-size: 95%;
+   }
     </style>
